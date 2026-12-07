@@ -1,0 +1,232 @@
+edition: 2026
+category: small-choir
+seri: B
+dates: "20–22 November 2026"
+venue:
+  jemaat: GMIM Bukit Zaitun Kumelembuai
+  wilayah: Tomohon V
+results:
+  - nomor_urut: 1
+    jemaat_id: gmim-nafiri-pangolombian
+    score: 80.814
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-bukit-sion-tounelet-satu
+    score: 80.689
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-damai-tondegesan
+    score: 79.890
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-anugrah-asabri-girian-weru
+    score: 80.727
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-bukit-sion-kanonang-dua
+    score: 84.360
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-sion-picuan
+    score: 80.427
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-imanuel-tincep
+    score: 80.653
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-eben-haezer-treman
+    score: 81.310
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-alfa-omega-tumpaan
+    score: 81.432
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-eben-haezer-kombi
+    score: 82.362
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-galilea-amurang
+    score: 82.149
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-mahanaim-wewelen
+    score: 81.880
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-eben-haezer-motoling
+    score: 83.596
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-imanuel-pinokalan-indah
+    score: 82.770
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-sion-raanan-baru
+    score: 81.195
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-makedonia-lopana
+    score: 83.038
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-elim-pangu
+    score: 84.231
+    status: active
+  - nomor_urut: 18
+    jemaat_id: gmim-alfa-omega-rumengkor
+    score: 82.522
+    status: active
+  - nomor_urut: 19
+    jemaat_id: gmim-sentrum-airmadidi
+    score: 81.417
+    status: active
+  - nomor_urut: 20
+    jemaat_id: gmim-eben-haezer-kombos
+    score: 82.713
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-yarden-dendengan-dalam
+    score: 84.240
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-bukit-maesa-karombasan-winangun
+    score: 81.422
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-daniel-kiawa
+    score: 82.693
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-eben-haezer-panasen
+    score: 82.450
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-yordan-tombatu-tiga
+    score: 82.110
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-imanuel-picuan-baru
+    score: 81.739
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-bukit-moria-tikala-baru
+    score: 83.191
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-immanuel-pinapalangkow
+    score: 82.892
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-golgota-tondangow
+    score: 83.766
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-betania-teling-tingkulu
+    score: 83.618
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-exodus-paniki-ii
+    score: 83.653
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-providensia-parepei
+    score: 82.104
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-eben-haezer-winangun
+    score: 82.930
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-sentrum-bitung
+    score: 84.434
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-pniel-tulap
+    score: 83.511
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-imanuel-tumaluntung
+    score: 82.691
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-betlehem-maruasei-malalayang-ii
+    score: 84.301
+    status: active
+  - nomor_urut: 18
+    jemaat_id: gmim-damai-lahendong
+    score: 83.716
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-elim-malalayang-satu-barat
+    score: 84.364
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-eben-haezer-koha
+    score: 83.239
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-siloam-tara-tara
+    score: 83.949
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-efrata-sentrum-sonder
+    score: 81.529
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-matius-pineleng
+    score: 81.743
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-kinorkor-sarongsong-ii
+    score: 82.003
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-paulus-twm
+    score: 83.328
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-kalvari-talaitad
+    score: 81.806
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-imanuel-klabat
+    score: 82.342
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-setia-kudus-pondang
+    score: 84.167
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-sion-tounelet
+    score: 83.757
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-tabita-sarongsong-satu
+    score: 81.114
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-imanuel-lolah
+    score: 83.471
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-syaloom-tondegesan
+    score: 84.305
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-lotta-pineleng
+    score: 80.875
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-efrata-ii-kakenturan-i
+    score: 83.844
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-zaitun-kiawa
+    score: 83.769
+    status: active
+  - nomor_urut: 18
+    jemaat_id: gmim-damai-sola-fide-uner
+    score: 83.623
+    status: active

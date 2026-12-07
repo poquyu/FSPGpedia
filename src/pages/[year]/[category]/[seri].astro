@@ -1,0 +1,839 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import EditionNav from '../../../components/EditionNav.astro';
+import {
+  CATEGORIES,
+  SERI_LIST,
+  getCategoryMeta,
+  getSeriMetaBySlug,
+  withBase,
+  type CategorySlug,
+  type SeriSlug,
+} from '../../../lib/constants';
+import {
+  buildJemaatMap,
+  computeEventStandings,
+  formatScore,
+} from '../../../lib/stats';
+
+export async function getStaticPaths() {
+  const jemaatEntries = await getCollection('jemaat');
+  const eventEntries = await getCollection('events');
+  const jemaatMap = buildJemaatMap(jemaatEntries);
+
+  const years = [2026];
+  const paths = [];
+
+  for (const year of years) {
+    const eventsForYear = eventEntries.filter((e) => e.data.edition === year);
+    const populatedCategories = Array.from(
+      new Set(eventsForYear.map((e) => e.data.category))
+    );
+
+    for (const cat of CATEGORIES) {
+      const eventsForCategory = eventsForYear.filter(
+        (e) => e.data.category === cat.slug
+      );
+      const populatedSerisForCategory = eventsForCategory.map((e) => e.data.seri);
+
+      for (const seri of SERI_LIST) {
+        const matchedEvent = eventsForCategory.find(
+          (e) => e.data.seri === seri.code
+        );
+
+        const computed = matchedEvent
+          ? computeEventStandings(matchedEvent.data, jemaatMap)
+          : null;
+
+        paths.push({
+          params: {
+            year: String(year),
+            category: cat.slug,
+            seri: seri.slug,
+          },
+          props: {
+            year,
+            categorySlug: cat.slug as CategorySlug,
+            seriSlug: seri.slug as SeriSlug,
+            populatedCategories,
+            populatedSerisForCategory,
+            computed,
+          },
+        });
+      }
+    }
+  }
+
+  return paths;
+}
+
+const {
+  year,
+  categorySlug,
+  seriSlug,
+  populatedCategories,
+  populatedSerisForCategory,
+  computed,
+} = Astro.props;
+
+const categoryMeta = getCategoryMeta(categorySlug);
+const seriMeta = getSeriMetaBySlug(seriSlug);
+const categoryLabel = categoryMeta?.label ?? categorySlug;
+const seriLabel = seriMeta?.label ?? seriSlug;
+
+const pageTitle = `FSPG ${year} · ${categoryLabel} · ${seriLabel} — FSPGpedia`;
+
+const podiumEntries = computed
+  ? computed.results.filter((r) => r.rank !== null && r.rank <= 3).slice(0, 3)
+  : [];
+
+const podiumStyles: Record<
+  number,
+  { border: string; badge: string; label: string }
+> = {
+  1: {
+    border: 'border-t-4 border-t-amber-400 border-amber-200 bg-amber-50/30',
+    badge: 'bg-amber-100 text-amber-900 border-amber-300',
+    label: 'Juara 1',
+  },
+  2: {
+    border: 'border-t-4 border-t-slate-400 border-slate-200 bg-slate-50/60',
+    badge: 'bg-slate-200 text-slate-800 border-slate-300',
+    label: 'Juara 2',
+  },
+  3: {
+    border: 'border-t-4 border-t-orange-400 border-orange-200 bg-orange-50/30',
+    badge: 'bg-orange-100 text-orange-900 border-orange-300',
+    label: 'Juara 3',
+  },
+};
+
+const instagramLink = computed?.event.links?.instagram;
+const livestreamLinks = computed?.event.links?.livestreams ?? [];
+const announcementsByOrder = new Map(
+  (computed?.event.announcements ?? []).map((a) => [a.after_nomor_urut, a])
+);
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={`Hasil lomba, nilai akhir, dan rekap statistik FSPG ${year} kategori ${categoryLabel} ${seriLabel}.`}
+>
+  <EditionNav
+    year={year}
+    activeCategory={categorySlug}
+    activeSeriSlug={seriSlug}
+    populatedCategories={populatedCategories}
+    populatedSerisForCategory={populatedSerisForCategory}
+  />
+
+  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+    {
+      computed ? (
+        <div class="space-y-6">
+          {/* Page Title Header */}
+          <div class="flex flex-col gap-2 border-b border-slate-200 pb-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center rounded bg-slate-900 px-2 py-0.5 text-xs font-bold text-white">
+                  FSPG {year}
+                </span>
+                <span class="inline-flex items-center rounded border border-blue-200 bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-800">
+                  {categoryLabel}
+                </span>
+                <span class="inline-flex items-center rounded border border-slate-200 bg-white px-2 py-0.5 text-xs font-semibold text-slate-700">
+                  {seriLabel}
+                </span>
+              </div>
+              <h1 class="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                {categoryLabel} — {seriLabel} ({year})
+              </h1>
+              <p class="mt-1 text-xs text-slate-600 sm:text-sm">
+                Tuan Rumah: <strong class="font-semibold text-slate-800">{computed.event.venue.jemaat}</strong>
+                {' '}· Wilayah {computed.event.venue.wilayah} · {computed.event.dates}
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 tabular-nums">
+              {computed.stageOrder.length > 0 && (
+                <a
+                  href="#urutan-naik-panggung"
+                  class="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
+                >
+                  ↓ Urutan Naik Panggung
+                </a>
+              )}
+              <span>
+                Total tercatat: <strong class="font-semibold text-slate-800">{computed.stats.total_participants}</strong> peserta aktif
+              </span>
+            </div>
+          </div>
+
+          {/* Partial / Editorial Notes Callout */}
+          {computed.event.notes && (
+            <div
+              role="note"
+              class="flex items-start gap-3 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-900 sm:text-sm"
+            >
+              <svg
+                class="mt-0.5 h-4 w-4 shrink-0 text-amber-600"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              <div>
+                <span class="font-semibold">Catatan Arsip:</span> {computed.event.notes}
+              </div>
+            </div>
+          )}
+
+          {/* Top-3 Podium Highlight Cards */}
+          {podiumEntries.length > 0 && (
+            <section aria-labelledby="heading-podium">
+              <h2 id="heading-podium" class="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+                Podium Teratas ({seriLabel})
+              </h2>
+              <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+                {podiumEntries.map((entry) => {
+                  const style = podiumStyles[entry.rank ?? 1] ?? podiumStyles[3];
+                  return (
+                    <div
+                      class:list={[
+                        'rounded-xl border p-4 shadow-xs transition-shadow',
+                        style.border,
+                      ]}
+                    >
+                      <div class="flex items-center justify-between gap-2">
+                        <span
+                          class:list={[
+                            'inline-flex items-center rounded border px-2 py-0.5 text-xs font-bold',
+                            style.badge,
+                          ]}
+                        >
+                          {style.label}
+                        </span>
+                        <span class="text-lg font-bold tracking-tight text-slate-900 tabular-nums">
+                          {formatScore(entry.score)}
+                        </span>
+                      </div>
+                      <h3 class="mt-2.5 text-base font-bold text-slate-900 leading-snug">
+                        {entry.jemaat_name}
+                      </h3>
+                      <p class="mt-0.5 text-xs text-slate-600">
+                        Wilayah {entry.wilayah}
+                      </p>
+                      <div class="mt-3 flex items-center justify-between border-t border-slate-200/70 pt-2 text-[11px] text-slate-500">
+                        <span class="tabular-nums">
+                          No. Urut: {entry.nomor_urut ?? '—'}
+                        </span>
+                        <span class="font-semibold text-amber-800">
+                          {entry.medal ?? '—'}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+          {/* Two-Column Wiki Body: Infobox + Links (above on mobile, sticky right on desktop) + Main Content */}
+          <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+            {/* Wiki Infobox (Recap) + Links Panel */}
+            <aside
+              aria-label="Rekap dan Tautan Kompetisi"
+              class="order-1 lg:order-2 lg:col-span-4 xl:col-span-3 lg:sticky lg:top-6 space-y-4"
+            >
+              {/* Infobox Kompetisi — Rekap */}
+              <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+                <div class="border-b border-slate-200 bg-slate-900 px-4 py-3 text-white">
+                  <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+                    Rekap Kompetisi
+                  </div>
+                  <div class="mt-0.5 text-sm font-bold">
+                    FSPG {year} · {categoryLabel} ({seriLabel})
+                  </div>
+                </div>
+
+                <dl class="divide-y divide-slate-100 text-xs">
+                  <div class="grid grid-cols-5 gap-2 px-4 py-2.5">
+                    <dt class="col-span-2 font-semibold text-slate-500">Tuan Rumah</dt>
+                    <dd class="col-span-3 font-medium text-slate-900 text-right">
+                      {computed.event.venue.jemaat}
+                    </dd>
+                  </div>
+                  <div class="grid grid-cols-5 gap-2 px-4 py-2.5">
+                    <dt class="col-span-2 font-semibold text-slate-500">Wilayah</dt>
+                    <dd class="col-span-3 font-medium text-slate-900 text-right">
+                      {computed.event.venue.wilayah}
+                    </dd>
+                  </div>
+                  <div class="grid grid-cols-5 gap-2 px-4 py-2.5">
+                    <dt class="col-span-2 font-semibold text-slate-500">Tanggal</dt>
+                    <dd class="col-span-3 font-medium text-slate-900 text-right">
+                      {computed.event.dates}
+                    </dd>
+                  </div>
+                  <div class="grid grid-cols-5 gap-2 px-4 py-2.5 bg-slate-50/60">
+                    <dt class="col-span-2 font-semibold text-slate-500">Jumlah Peserta</dt>
+                    <dd class="col-span-3 font-bold text-slate-900 text-right tabular-nums">
+                      {computed.stats.total_participants} Jemaat
+                    </dd>
+                  </div>
+                  <div class="grid grid-cols-5 gap-2 px-4 py-2.5">
+                    <dt class="col-span-2 font-semibold text-slate-500">Nilai Tertinggi</dt>
+                    <dd class="col-span-3 font-bold text-slate-900 text-right tabular-nums">
+                      {formatScore(computed.stats.highest_score)}
+                    </dd>
+                  </div>
+                  <div class="grid grid-cols-5 gap-2 px-4 py-2.5">
+                    <dt class="col-span-2 font-semibold text-slate-500">Rata-Rata Nilai</dt>
+                    <dd class="col-span-3 font-bold text-blue-700 text-right tabular-nums">
+                      {formatScore(computed.stats.mean_score)}
+                    </dd>
+                  </div>
+                  <div class="grid grid-cols-5 gap-2 px-4 py-2.5">
+                    <dt class="col-span-2 font-semibold text-slate-500">Nilai Terendah</dt>
+                    <dd class="col-span-3 font-semibold text-slate-700 text-right tabular-nums">
+                      {formatScore(computed.stats.lowest_score)}
+                    </dd>
+                  </div>
+                  <div class="px-4 py-3 bg-slate-50/60">
+                    <dt class="font-semibold text-slate-500 mb-2">Distribusi Medali</dt>
+                    <dd class="flex flex-wrap justify-end gap-1.5">
+                      <span class="inline-flex items-center gap-1 rounded border border-amber-300 bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-900 tabular-nums">
+                        Gold: {computed.stats.gold_count}
+                      </span>
+                      <span class="inline-flex items-center gap-1 rounded border border-slate-300 bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-800 tabular-nums">
+                        Silver: {computed.stats.silver_count}
+                      </span>
+                      <span class="inline-flex items-center gap-1 rounded border border-orange-300 bg-orange-100 px-2 py-0.5 text-[11px] font-semibold text-orange-900 tabular-nums">
+                        Bronze: {computed.stats.bronze_count}
+                      </span>
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              {/* Links Panel (Static, no switching tabs) */}
+              <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+                <div class="border-b border-slate-200 bg-slate-50 px-4 py-2.5">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-700">
+                    Tautan &amp; Siaran
+                  </span>
+                </div>
+
+                <div class="divide-y divide-slate-100 text-xs">
+                  {/* Instagram Panitia Lokal */}
+                  <div class="px-4 py-3">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                      Instagram Panitia Lokal
+                    </div>
+                    {instagramLink?.url ? (
+                      <a
+                        href={instagramLink.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex w-full items-center justify-between gap-2 rounded-lg border border-pink-200 bg-pink-50/50 px-3 py-2 font-semibold text-pink-900 hover:bg-pink-50 transition-colors"
+                      >
+                        <span class="truncate">{instagramLink.label}</span>
+                        <span class="shrink-0 text-[11px] text-pink-700">↗</span>
+                      </a>
+                    ) : (
+                      <div class="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-500">
+                        {instagramLink?.label ?? 'Belum ada tautan Instagram Panitia Lokal.'}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Livestream Links (Multiple Supported) */}
+                  <div class="px-4 py-3">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                        Livestream
+                      </span>
+                      {livestreamLinks.length > 0 && (
+                        <span class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 tabular-nums">
+                          {livestreamLinks.length} siaran
+                        </span>
+                      )}
+                    </div>
+                    {livestreamLinks.length > 0 ? (
+                      <ul class="space-y-1.5">
+                        {livestreamLinks.map((stream) => (
+                          <li>
+                            {stream.url ? (
+                              <a
+                                href={stream.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex w-full items-center justify-between gap-2 rounded-lg border border-blue-200 bg-blue-50/50 px-3 py-2 font-semibold text-blue-900 hover:bg-blue-50 transition-colors"
+                              >
+                                <span class="truncate">{stream.label}</span>
+                                <span class="shrink-0 text-[11px] text-blue-700">↗</span>
+                              </a>
+                            ) : (
+                              <div class="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-500">
+                                {stream.label}
+                              </div>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <div class="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-500">
+                        Tautan livestream belum ditambahkan.
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            {/* Left Column: Results Table + Urutan Naik Panggung */}
+            <div class="order-2 lg:order-1 lg:col-span-8 xl:col-span-9 w-full min-w-0 space-y-6">
+              {/* Results Table & Interactive Filter Toolbar */}
+              <section
+                aria-labelledby="heading-hasil"
+                class="w-full min-w-0"
+                data-results-root
+              >
+                <div class="w-full rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+                  {/* Filter Toolbar */}
+                  <div class="border-b border-slate-200 bg-slate-50/70 p-4 space-y-3">
+                    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                      <h2 id="heading-hasil" class="text-base font-bold text-slate-900">
+                        Tabel Hasil &amp; Peringkat
+                      </h2>
+                      <span
+                        id="table-match-counter"
+                        class="text-xs font-medium text-slate-500 tabular-nums"
+                      >
+                        Menampilkan {computed.results.length} dari {computed.results.length} peserta
+                      </span>
+                    </div>
+
+                    {/* Search Input */}
+                    <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+                      <div class="relative flex-1">
+                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path
+                              fill-rule="evenodd"
+                              d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z"
+                              clip-rule="evenodd"
+                            />
+                          </svg>
+                        </div>
+                        <input
+                          id="table-search-input"
+                          type="search"
+                          autocomplete="off"
+                          placeholder="Filter jemaat atau wilayah..."
+                          class="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        id="reset-filters-btn"
+                        class="hidden shrink-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                      >
+                        Reset Filter
+                      </button>
+                    </div>
+
+                    {/* Medal Filter Pills */}
+                    <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                      <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Filter Medali">
+                        <span class="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                          Medali:
+                        </span>
+                        <button
+                          type="button"
+                          data-filter-medal="all"
+                          class="filter-pill rounded-md border border-slate-900 bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white"
+                        >
+                          Semua
+                        </button>
+                        <button
+                          type="button"
+                          data-filter-medal="Gold"
+                          class="filter-pill rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 tabular-nums"
+                        >
+                          Gold ({computed.stats.gold_count})
+                        </button>
+                        <button
+                          type="button"
+                          data-filter-medal="Silver"
+                          class="filter-pill rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 tabular-nums"
+                        >
+                          Silver ({computed.stats.silver_count})
+                        </button>
+                        <button
+                          type="button"
+                          data-filter-medal="Bronze"
+                          class="filter-pill rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 tabular-nums"
+                        >
+                          Bronze ({computed.stats.bronze_count})
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Scrollable Results Table with stable column widths */}
+                  <div class="w-full overflow-x-auto">
+                    <table class="w-full min-w-[700px] border-collapse text-left text-xs sm:text-sm">
+                      <thead>
+                        <tr class="border-b border-slate-200 bg-slate-100/80 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                          <th scope="col" class="w-24 whitespace-nowrap px-3.5 py-2.5 text-center">Peringkat</th>
+                          <th scope="col" class="w-24 whitespace-nowrap px-3 py-2.5 text-center">No. Urut</th>
+                          <th scope="col" class="min-w-[240px] whitespace-nowrap px-3.5 py-2.5">Jemaat</th>
+                          <th scope="col" class="min-w-[160px] whitespace-nowrap px-3.5 py-2.5">Wilayah</th>
+                          <th scope="col" class="w-28 whitespace-nowrap px-3.5 py-2.5 text-right">Nilai Akhir</th>
+                          <th scope="col" class="w-24 whitespace-nowrap px-3.5 py-2.5 text-center">Medali</th>
+                        </tr>
+                      </thead>
+                      <tbody id="results-table-body" class="divide-y divide-slate-100">
+                        {computed.results.map((row) => {
+                          const searchBlob = `${row.jemaat_name} ${row.wilayah}`.toLowerCase();
+                          return (
+                            <tr
+                              data-result-row
+                              data-search={searchBlob}
+                              data-medal={row.medal ?? row.status}
+                              class="hover:bg-slate-50 transition-colors"
+                            >
+                              <td class="whitespace-nowrap px-3.5 py-2.5 text-center font-bold text-slate-900 tabular-nums">
+                                {row.rank !== null ? (
+                                  <span
+                                    class:list={[
+                                      'inline-flex h-6 min-w-6 items-center justify-center rounded px-1.5 text-xs',
+                                      row.rank === 1
+                                        ? 'bg-amber-100 text-amber-900'
+                                        : row.rank === 2
+                                          ? 'bg-slate-200 text-slate-800'
+                                          : row.rank === 3
+                                            ? 'bg-orange-100 text-orange-900'
+                                            : 'text-slate-700',
+                                    ]}
+                                  >
+                                    {row.rank}
+                                  </span>
+                                ) : (
+                                  '—'
+                                )}
+                              </td>
+                              <td class="whitespace-nowrap px-3 py-2.5 text-center text-slate-500 tabular-nums">
+                                {row.nomor_urut ?? '—'}
+                              </td>
+                              <td class="whitespace-nowrap px-3.5 py-2.5 font-semibold text-slate-900">
+                                {row.jemaat_name}
+                              </td>
+                              <td class="whitespace-nowrap px-3.5 py-2.5 text-slate-600">
+                                {row.wilayah}
+                              </td>
+                              <td class="whitespace-nowrap px-3.5 py-2.5 text-right font-bold text-slate-900 tabular-nums">
+                                {formatScore(row.score)}
+                              </td>
+                              <td class="whitespace-nowrap px-3.5 py-2.5 text-center">
+                                {row.medal === 'Gold' && (
+                                  <span class="inline-flex items-center rounded border border-amber-300 bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">
+                                    Gold
+                                  </span>
+                                )}
+                                {row.medal === 'Silver' && (
+                                  <span class="inline-flex items-center rounded border border-slate-300 bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
+                                    Silver
+                                  </span>
+                                )}
+                                {row.medal === 'Bronze' && (
+                                  <span class="inline-flex items-center rounded border border-orange-300 bg-orange-100 px-2 py-0.5 text-[11px] font-bold text-orange-900">
+                                    Bronze
+                                  </span>
+                                )}
+                                {row.medal === null && (
+                                  <span class="inline-flex items-center rounded border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-semibold uppercase text-slate-500">
+                                    {row.status}
+                                  </span>
+                                )}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                        <tr id="table-empty-row" class="hidden">
+                          <td colspan="6" class="px-4 py-8 text-center text-xs text-slate-500">
+                            Tidak ada peserta yang sesuai dengan filter saat ini.
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+
+              {/* Daftar Nomor Urut Naik Panggung (rendered when stage schedule exists) */}
+              {computed.stageOrder.length > 0 && (
+                <section
+                  id="urutan-naik-panggung"
+                  aria-labelledby="heading-urutan-panggung"
+                  class="w-full min-w-0"
+                >
+                  <div class="w-full rounded-xl border border-slate-200 bg-white shadow-xs overflow-hidden">
+                    <div class="border-b border-slate-200 bg-slate-50/70 p-4">
+                      <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                        <div>
+                          <h2 id="heading-urutan-panggung" class="text-base font-bold text-slate-900">
+                            Daftar Nomor Urut Naik Panggung
+                          </h2>
+                          <p class="mt-0.5 text-xs text-slate-500">
+                            Alur: Persiapan A/B (40 mnt) → Meditasi (20 mnt) → On Stage (25 mnt) → Verifikasi (20 mnt)
+                          </p>
+                        </div>
+                        <span class="text-xs font-medium text-slate-500 tabular-nums">
+                          {computed.stageOrder.length} peserta terjadwal
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="w-full overflow-x-auto">
+                      <table class="w-full min-w-[820px] border-collapse text-left text-xs">
+                        <thead>
+                          <tr class="border-b border-slate-200 bg-slate-100/80 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                            <th scope="col" class="w-16 whitespace-nowrap px-3 py-2.5 text-center">No. Urut</th>
+                            <th scope="col" class="min-w-[200px] whitespace-nowrap px-3.5 py-2.5">Jemaat</th>
+                            <th scope="col" class="min-w-[140px] whitespace-nowrap px-3.5 py-2.5">Wilayah</th>
+                            <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-center">Persiapan A</th>
+                            <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-center">Persiapan B</th>
+                            <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-center">Meditasi</th>
+                            <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-center">On Stage</th>
+                            <th scope="col" class="whitespace-nowrap px-3 py-2.5 text-center">Verifikasi</th>
+                          </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                          {computed.stageOrder.map((item) => {
+                            const announcement = announcementsByOrder.get(item.nomor_urut);
+                            return (
+                              <>
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                  <td class="whitespace-nowrap px-3 py-2 text-center font-bold text-slate-900 tabular-nums">
+                                    {item.nomor_urut}
+                                  </td>
+                                  <td class="whitespace-nowrap px-3.5 py-2 font-semibold text-slate-900">
+                                    {item.jemaat_name}
+                                  </td>
+                                  <td class="whitespace-nowrap px-3.5 py-2 text-slate-600">
+                                    {item.wilayah}
+                                  </td>
+                                  <td class="whitespace-nowrap px-3 py-2 text-center text-slate-700 tabular-nums">
+                                    {item.stage.persiapan_a ?? '—'}
+                                  </td>
+                                  <td class="whitespace-nowrap px-3 py-2 text-center text-slate-700 tabular-nums">
+                                    {item.stage.persiapan_b ?? '—'}
+                                  </td>
+                                  <td class="whitespace-nowrap px-3 py-2 text-center text-slate-700 tabular-nums">
+                                    {item.stage.meditasi}
+                                  </td>
+                                  <td class="whitespace-nowrap px-3 py-2 text-center font-bold text-blue-800 tabular-nums">
+                                    {item.stage.on_stage}
+                                  </td>
+                                  <td class="whitespace-nowrap px-3 py-2 text-center text-slate-700 tabular-nums">
+                                    {item.stage.verifikasi}
+                                  </td>
+                                </tr>
+                                {announcement && (
+                                  <tr class="bg-purple-900/90 text-white">
+                                    <td colspan="5" class="whitespace-nowrap px-3.5 py-2 text-[11px] font-bold uppercase tracking-wider">
+                                      {announcement.label}
+                                    </td>
+                                    <td colspan="3" class="whitespace-nowrap px-3.5 py-2 text-right text-[11px] font-semibold tabular-nums">
+                                      {announcement.time}
+                                    </td>
+                                  </tr>
+                                )}
+                              </>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+
+                    {computed.event.stage_notes && (
+                      <div class="border-t border-slate-200 bg-amber-50/70 px-4 py-2.5 text-[11px] text-amber-900">
+                        <strong class="font-semibold">Catatan:</strong> {computed.event.stage_notes}
+                      </div>
+                    )}
+                  </div>
+                </section>
+              )}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div class="mx-auto max-w-3xl py-6">
+          {/* Empty / Unpopulated Category or Tier Wiki Notice */}
+          <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+            <div class="flex items-start gap-4">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 text-slate-500">
+                <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path
+                    fill-rule="evenodd"
+                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
+                    FSPG {year}
+                  </span>
+                  <span class="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
+                    {categoryLabel}
+                  </span>
+                  <span class="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
+                    {seriLabel}
+                  </span>
+                </div>
+                <h1 class="mt-2.5 text-xl font-bold text-slate-900">
+                  Belum Ada Data
+                </h1>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">
+                  Hasil lomba untuk kategori <strong class="font-semibold text-slate-800">{categoryLabel} — {seriLabel} ({year})</strong> belum ada.
+                </p>
+
+                <div class="mt-5 flex flex-wrap items-center gap-2.5">
+                  <a
+                    href={withBase(`/2026/small-choir/${seriSlug}`)}
+                    class="inline-flex items-center rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700 transition-colors"
+                  >
+                    Lihat Small Choir · {seriLabel}
+                  </a>
+                  <a
+                    href={withBase('/')}
+                    class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                  >
+                    Kembali ke Beranda
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )
+    }
+  </div>
+
+  <script is:inline>
+    (() => {
+      const root = document.querySelector('[data-results-root]');
+      if (!root) return;
+
+      const searchInput = document.getElementById('table-search-input');
+      const resetBtn = document.getElementById('reset-filters-btn');
+      const counterEl = document.getElementById('table-match-counter');
+      const emptyRow = document.getElementById('table-empty-row');
+      const rows = Array.from(root.querySelectorAll('[data-result-row]'));
+
+      let activeMedal = 'all';
+      let fromQueryParam = false;
+
+      function setPillGroupActive(attr, activeVal) {
+        const buttons = root.querySelectorAll(`[${attr}]`);
+        buttons.forEach((btn) => {
+          const isMatch = btn.getAttribute(attr) === activeVal;
+          btn.classList.toggle('bg-slate-900', isMatch);
+          btn.classList.toggle('border-slate-900', isMatch);
+          btn.classList.toggle('text-white', isMatch);
+
+          btn.classList.toggle('bg-white', !isMatch);
+          btn.classList.toggle('border-slate-200', !isMatch);
+          btn.classList.toggle('text-slate-700', !isMatch);
+        });
+      }
+
+      function applyFilters() {
+        const query = (searchInput?.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        rows.forEach((row) => {
+          const blob = row.getAttribute('data-search') || '';
+          const rowMedal = row.getAttribute('data-medal') || '';
+
+          const matchesQuery = !query || blob.includes(query);
+          const matchesMedal = activeMedal === 'all' || rowMedal === activeMedal;
+
+          const visible = matchesQuery && matchesMedal;
+
+          row.classList.toggle('hidden', !visible);
+
+          const highlight = visible && query.length > 0 && fromQueryParam;
+          row.classList.toggle('bg-sky-50', highlight);
+          row.classList.toggle('ring-1', highlight);
+          row.classList.toggle('ring-inset', highlight);
+          row.classList.toggle('ring-sky-300', highlight);
+
+          if (visible) visibleCount += 1;
+        });
+
+        if (counterEl) {
+          counterEl.textContent = `Menampilkan ${visibleCount} dari ${rows.length} peserta`;
+        }
+
+        if (emptyRow) {
+          emptyRow.classList.toggle('hidden', visibleCount > 0);
+        }
+
+        const isFiltered = query.length > 0 || activeMedal !== 'all';
+        if (resetBtn) {
+          resetBtn.classList.toggle('hidden', !isFiltered);
+        }
+      }
+
+      root.querySelectorAll('[data-filter-medal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeMedal = btn.getAttribute('data-filter-medal') || 'all';
+          setPillGroupActive('data-filter-medal', activeMedal);
+          applyFilters();
+        });
+      });
+
+      searchInput?.addEventListener('input', () => {
+        fromQueryParam = false;
+        applyFilters();
+      });
+
+      resetBtn?.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        activeMedal = 'all';
+        fromQueryParam = false;
+        setPillGroupActive('data-filter-medal', 'all');
+
+        const url = new URL(window.location.href);
+        if (url.searchParams.has('q')) {
+          url.searchParams.delete('q');
+          window.history.replaceState({}, '', url.toString());
+        }
+        applyFilters();
+      });
+
+      // Read ?q= URL parameter on load to auto-filter and highlight matched congregation
+      const params = new URLSearchParams(window.location.search);
+      const qParam = params.get('q');
+      if (qParam && searchInput) {
+        searchInput.value = qParam;
+        fromQueryParam = true;
+        applyFilters();
+        const firstVisible = rows.find((r) => !r.classList.contains('hidden'));
+        if (firstVisible) {
+          firstVisible.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    })();
+  </script>
+</BaseLayout>

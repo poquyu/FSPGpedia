@@ -1,0 +1,178 @@
+edition: 2026
+category: small-choir
+seri: A1
+dates: "21 November 2026"
+venue:
+  jemaat: GMIM Elim Kolongan
+  wilayah: Tomohon I
+stage_notes: "Setiap jemaat hanya menggunakan Persiapan A atau Persiapan B. Waktu Persiapan dan Meditasi disesuaikan dengan jadwal On Stage masing-masing. Pengumuman 45 menit dilakukan setelah urutan tampil 10 dan 18 (atau peserta terakhir)."
+announcements:
+  - after_nomor_urut: 10
+    label: Pengumuman Hasil Peserta 1–10
+    time: "16.10 - 16.55 (45 menit)"
+  - after_nomor_urut: 18
+    label: Pengumuman Hasil Peserta 11–18
+    time: "21.15 - 22.00 (45 menit)"
+results:
+  - nomor_urut: 1
+    jemaat_id: gmim-musoma-tosuraya-barat
+    score: 84.876
+    status: active
+    stage:
+      persiapan_a: "11.00 - 11.40"
+      meditasi: "11.40 - 12.00"
+      on_stage: "12.00 - 12.25"
+      verifikasi: "12.25 - 12.45"
+  - nomor_urut: 2
+    jemaat_id: gmim-kanaan-perum-asabri-kolongan
+    score: 83.765
+    status: active
+    stage:
+      persiapan_b: "11.25 - 12.05"
+      meditasi: "12.05 - 12.25"
+      on_stage: "12.25 - 12.50"
+      verifikasi: "12.50 - 13.10"
+  - nomor_urut: 3
+    jemaat_id: gmim-siloam-sosonopan
+    score: 84.560
+    status: active
+    stage:
+      persiapan_a: "11.50 - 12.30"
+      meditasi: "12.30 - 12.50"
+      on_stage: "12.50 - 13.15"
+      verifikasi: "13.15 - 13.35"
+  - nomor_urut: 4
+    jemaat_id: gmim-syalom-karombasan
+    score: 85.945
+    status: active
+    stage:
+      persiapan_b: "12.15 - 12.55"
+      meditasi: "12.55 - 13.15"
+      on_stage: "13.15 - 13.40"
+      verifikasi: "13.40 - 14.00"
+  - nomor_urut: 5
+    jemaat_id: gmim-imanuel-walian
+    score: 84.476
+    status: active
+    stage:
+      persiapan_a: "12.40 - 13.20"
+      meditasi: "13.20 - 13.40"
+      on_stage: "13.40 - 14.05"
+      verifikasi: "14.05 - 14.25"
+  - nomor_urut: 6
+    jemaat_id: gmim-sentrum-dame-tosuraya
+    score: 85.448
+    status: active
+    stage:
+      persiapan_b: "13.05 - 13.45"
+      meditasi: "13.45 - 14.05"
+      on_stage: "14.05 - 14.30"
+      verifikasi: "14.30 - 14.50"
+  - nomor_urut: 7
+    jemaat_id: gmim-sion-rambunan
+    score: 85.162
+    status: active
+    stage:
+      persiapan_a: "13.30 - 14.10"
+      meditasi: "14.10 - 14.30"
+      on_stage: "14.30 - 14.55"
+      verifikasi: "14.55 - 15.15"
+  - nomor_urut: 8
+    jemaat_id: gmim-eben-haezer-watutumou
+    score: 85.714
+    status: active
+    stage:
+      persiapan_b: "13.55 - 14.35"
+      meditasi: "14.35 - 14.55"
+      on_stage: "14.55 - 15.20"
+      verifikasi: "15.20 - 15.40"
+  - nomor_urut: 9
+    jemaat_id: gmim-betlehem-kawangkoan-baru
+    score: 84.965
+    status: active
+    stage:
+      persiapan_a: "14.20 - 15.00"
+      meditasi: "15.00 - 15.20"
+      on_stage: "15.20 - 15.45"
+      verifikasi: "15.45 - 16.05"
+  - nomor_urut: 10
+    jemaat_id: gmim-moria-kali
+    score: 84.582
+    status: active
+    stage:
+      persiapan_b: "14.45 - 15.25"
+      meditasi: "15.25 - 15.45"
+      on_stage: "15.45 - 16.10"
+      verifikasi: "16.10 - 16.30"
+  - nomor_urut: 11
+    jemaat_id: gmim-eben-haezer-woloan
+    score: 85.417
+    status: active
+    stage:
+      persiapan_a: "15.55 - 16.35"
+      meditasi: "16.35 - 16.55"
+      on_stage: "16.55 - 17.20"
+      verifikasi: "17.20 - 17.40"
+  - nomor_urut: 12
+    jemaat_id: gmim-taar-era-rumoong-atas
+    score: 85.123
+    status: active
+    stage:
+      persiapan_b: "16.20 - 17.00"
+      meditasi: "17.00 - 17.20"
+      on_stage: "17.20 - 17.45"
+      verifikasi: "17.45 - 18.05"
+  - nomor_urut: 13
+    jemaat_id: gmim-golgota-bukit-ranomuut-permai
+    score: 85.474
+    status: active
+    stage:
+      persiapan_a: "16.45 - 17.25"
+      meditasi: "17.25 - 17.45"
+      on_stage: "17.45 - 18.10"
+      verifikasi: "18.10 - 18.30"
+  - nomor_urut: 14
+    jemaat_id: gmim-betani-sindulang-singkil
+    score: 85.807
+    status: active
+    stage:
+      persiapan_b: "17.10 - 17.50"
+      meditasi: "17.50 - 18.10"
+      on_stage: "18.10 - 18.35"
+      verifikasi: "18.35 - 18.55"
+  - nomor_urut: 15
+    jemaat_id: gmim-moria-towuntu
+    score: 85.178
+    status: active
+    stage:
+      persiapan_a: "17.35 - 18.15"
+      meditasi: "18.15 - 18.35"
+      on_stage: "18.35 - 19.00"
+      verifikasi: "19.00 - 19.20"
+  - nomor_urut: 16
+    jemaat_id: gmim-bukit-moria-winangun
+    score: 85.986
+    status: active
+    stage:
+      persiapan_b: "18.00 - 18.40"
+      meditasi: "18.40 - 19.00"
+      on_stage: "19.00 - 19.25"
+      verifikasi: "19.25 - 19.45"
+  - nomor_urut: 17
+    jemaat_id: gmim-petra-sario-tumpaan
+    score: 84.739
+    status: active
+    stage:
+      persiapan_a: "18.25 - 19.05"
+      meditasi: "19.05 - 19.25"
+      on_stage: "19.25 - 19.50"
+      verifikasi: "19.50 - 20.10"
+  - nomor_urut: 18
+    jemaat_id: gmim-baitlahim-kauneran
+    score: 85.510
+    status: active
+    stage:
+      persiapan_b: "18.50 - 19.30"
+      meditasi: "19.30 - 19.50"
+      on_stage: "19.50 - 20.15"
+      verifikasi: "20.15 - 20.35"

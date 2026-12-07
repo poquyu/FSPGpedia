@@ -1,0 +1,64 @@
+edition: 2026
+category: small-choir
+seri: S
+dates: "24–25 November 2026"
+venue:
+  jemaat: GMIM Elim Kolongan
+  wilayah: Tomohon I
+results:
+  - nomor_urut: 11
+    jemaat_id: gmim-logos-kilu-permai
+    score: 88.464
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-petra-ranomuut
+    score: 87.783
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-mapakamang-tosuraya-selatan
+    score: 87.419
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-victory-minanga-indah
+    score: 87.109
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-solagratia-tikala
+    score: 86.954
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-imanuel-tolombukan
+    score: 86.588
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-sion-malalayang
+    score: 86.495
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-imanuel-wanea
+    score: 86.413
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-musafir-kleak
+    score: 86.264
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-bethel-teling-atas
+    score: 85.919
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-yesus-memberkati-citraland
+    score: 85.874
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-bethel-winangun
+    score: 85.832
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-sion-ranomuut
+    score: 85.818
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-petra-kinilow
+    score: 84.899
+    status: active

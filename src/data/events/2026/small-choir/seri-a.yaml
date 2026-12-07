@@ -1,0 +1,96 @@
+edition: 2026
+category: small-choir
+seri: A
+dates: "20 November 2026"
+venue:
+  jemaat: GMIM Baitani Matani
+  wilayah: Tomohon I
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-zaitun-karoweru
+    score: 85.896
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-tataaran-ii
+    score: 85.848
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sion-taraitak
+    score: 85.555
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-kinamang-kamanga
+    score: 85.359
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-eben-haezer-paslaten
+    score: 85.313
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-zaitun-taraitak
+    score: 85.240
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-eben-haezer-tombasian-bawah
+    score: 85.184
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-syalom-paniki-atas
+    score: 85.091
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-imanuel-buntong
+    score: 84.756
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-getsemani-teep
+    score: 84.329
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-pniel-bahu
+    score: 84.239
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-koka
+    score: 83.795
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-baitel-ritey
+    score: 83.738
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-imanuel-koya
+    score: 83.709
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-viadolorosa-kairagi-ii
+    score: 83.677
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-sion-tompaso-ii
+    score: 83.589
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-eirene-kema-i
+    score: 83.385
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-bukit-karmel-kakenturan
+    score: 83.371
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-bukit-karmel-sarongsong
+    score: 83.208
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-efrata-kolongan-tetempangan
+    score: 83.089
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-bahu
+    score: 82.905
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-imanuel-sawangan
+    score: 82.877
+    status: active

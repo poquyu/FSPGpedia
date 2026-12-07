@@ -1,0 +1,452 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  CATEGORIES,
+  EDITIONS,
+  SERI_LIST,
+  getCategoryMeta,
+  getSeriSlugFromCode,
+  withBase,
+} from '../lib/constants';
+import {
+  buildJemaatMap,
+  computeEventStandings,
+  formatScore,
+} from '../lib/stats';
+
+const jemaatEntries = await getCollection('jemaat');
+const eventEntries = await getCollection('events');
+const jemaatMap = buildJemaatMap(jemaatEntries);
+
+const events2026 = eventEntries.filter((e) => e.data.edition === 2026);
+
+// Compute standings per event for 2026
+const computedByKey = new Map<string, ReturnType<typeof computeEventStandings>>();
+for (const entry of events2026) {
+  const computed = computeEventStandings(entry.data, jemaatMap);
+  computedByKey.set(`${entry.data.category}:${entry.data.seri}`, computed);
+}
+
+// Build search index across all indexed congregations & their event appearances
+interface SearchAppearance {
+  edition: number;
+  categoryLabel: string;
+  seriLabel: string;
+  rank: number | null;
+  score: string;
+  medal: string | null;
+  url: string;
+}
+
+interface SearchItem {
+  id: string;
+  name: string;
+  wilayah: string;
+  appearances: SearchAppearance[];
+}
+
+const appearancesByJemaat = new Map<string, SearchAppearance[]>();
+
+for (const entry of eventEntries) {
+  const computed = computeEventStandings(entry.data, jemaatMap);
+  const catMeta = getCategoryMeta(entry.data.category);
+  const seriSlug = getSeriSlugFromCode(entry.data.seri);
+  for (const row of computed.results) {
+    const list = appearancesByJemaat.get(row.jemaat_id) ?? [];
+    list.push({
+      edition: entry.data.edition,
+      categoryLabel: catMeta?.label ?? entry.data.category,
+      seriLabel: `Seri ${entry.data.seri}`,
+      rank: row.rank,
+      score: formatScore(row.score),
+      medal: row.medal,
+      url: withBase(`/${entry.data.edition}/${entry.data.category}/${seriSlug}?q=${encodeURIComponent(row.jemaat_name)}`),
+    });
+    appearancesByJemaat.set(row.jemaat_id, list);
+  }
+}
+
+const searchIndex: SearchItem[] = jemaatEntries
+  .map((j) => ({
+    id: j.data.id,
+    name: j.data.name,
+    wilayah: j.data.wilayah,
+    appearances: appearancesByJemaat.get(j.data.id) ?? [],
+  }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+const totalWilayah = new Set(jemaatEntries.map((j) => j.data.wilayah)).size;
+
+const smallChoirTiers = SERI_LIST.map((seri) => {
+  const computed = computedByKey.get(`small-choir:${seri.code}`);
+  return {
+    ...seri,
+    count: computed?.stats.total_participants ?? 0,
+    venue: computed?.event.venue.jemaat ?? null,
+    highest: computed ? formatScore(computed.stats.highest_score) : null,
+  };
+});
+
+const secondaryMutedCategories = CATEGORIES.filter(
+  (c) => c.slug !== 'small-choir'
+);
+---
+
+<BaseLayout title="FSPGpedia — Ensiklopedia & Arsip FSPG GMIM">
+  <!-- Hero Section -->
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
+      <div class="max-w-3xl">
+        <div class="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-800">
+          <span class="h-1.5 w-1.5 rounded-full bg-blue-600"></span>
+          Ensiklopedia Digital &amp; Arsip Historis
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          FSPGpedia
+        </h1>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+          Arsip hasil lomba, nilai akhir, perolehan medali, dan informasi tuan rumah
+          <strong class="font-semibold text-slate-800">Festival Seni Pemuda Gereja (FSPG) GMIM</strong>.
+          Saat ini memuat hasil <strong class="font-semibold text-slate-800">FSPG 2026 — Small Choir</strong>.
+        </p>
+
+        <!-- Quick Stats Strip -->
+        <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500">
+          <span>
+            <strong class="font-semibold text-slate-800 tabular-nums">{jemaatEntries.length}</strong> Jemaat Terindeks
+          </span>
+          <span aria-hidden="true" class="text-slate-300">•</span>
+          <span>
+            <strong class="font-semibold text-slate-800 tabular-nums">{totalWilayah}</strong> Wilayah GMIM
+          </span>
+          <span aria-hidden="true" class="text-slate-300">•</span>
+          <span>
+            <strong class="font-semibold text-slate-800 tabular-nums">{events2026.length}</strong> Seri Aktif (2026)
+          </span>
+        </div>
+      </div>
+
+      <!-- Global Live Search -->
+      <div class="mt-6 max-w-2xl" data-global-search-root>
+        <label for="global-jemaat-search" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+          Pencarian Cepat Jemaat &amp; Wilayah
+        </label>
+        <div class="relative">
+          <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </div>
+          <input
+            id="global-jemaat-search"
+            type="search"
+            autocomplete="off"
+            placeholder="Cari nama jemaat atau wilayah (contoh: Logos, Ranomuut, Tomohon, Kawangkoan)..."
+            class="w-full rounded-lg border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-10 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+          />
+          <button
+            type="button"
+            id="global-search-clear"
+            class="hidden absolute inset-y-0 right-0 items-center pr-3 text-xs font-medium text-slate-400 hover:text-slate-700"
+          >
+            Hapus
+          </button>
+        </div>
+
+        <div
+          id="global-search-results"
+          class="hidden mt-2 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-md"
+        >
+          <div id="global-search-header" class="border-b border-slate-100 bg-slate-50 px-3.5 py-2 text-xs font-medium text-slate-500"></div>
+          <ul id="global-search-list" class="max-h-80 divide-y divide-slate-100 overflow-y-auto"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Portal Content -->
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-10">
+    <!-- Archive Editions Bar -->
+    <section id="edisi-arsip" aria-labelledby="heading-edisi">
+      <div class="mb-3 flex items-center justify-between gap-2">
+        <h2 id="heading-edisi" class="text-sm font-bold uppercase tracking-wider text-slate-700">
+          Edisi Arsip FSPG
+        </h2>
+        <span class="text-xs text-slate-500">Pilih tahun penyelenggaraan</span>
+      </div>
+      <div class="flex items-center gap-2.5 overflow-x-auto pb-1 whitespace-nowrap">
+        {
+          EDITIONS.map((ed) =>
+            ed.status === 'active' ? (
+              <a
+                href={withBase('/2026/small-choir/seri-s')}
+                class="inline-flex shrink-0 items-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 shadow-xs hover:border-blue-400 hover:bg-blue-50/40 transition-colors"
+              >
+                <span>FSPG {ed.year}</span>
+              </a>
+            ) : (
+              <div
+                class="inline-flex shrink-0 items-center rounded-lg border border-slate-200 bg-slate-100 px-4 py-2.5 text-sm font-medium text-slate-400 opacity-75 cursor-not-allowed"
+                aria-disabled="true"
+              >
+                <span>FSPG {ed.year}</span>
+              </div>
+            )
+          )
+        }
+      </div>
+    </section>
+
+    <!-- FSPG 2026 Category Grid -->
+    <section aria-labelledby="heading-kategori-2026">
+      <div class="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 id="heading-kategori-2026" class="text-lg font-bold tracking-tight text-slate-900">
+            FSPG 2026 — Kategori Lomba
+          </h2>
+          <p class="text-xs text-slate-500">
+            Navigasi kategori dan tingkatan seri pada edisi FSPG 2026.
+          </p>
+        </div>
+        <a
+          href={withBase('/2026/small-choir/seri-s')}
+          class="text-xs font-semibold text-blue-700 hover:underline"
+        >
+          Buka Tabel Hasil Small Choir →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <!-- Active Category Card: Small Choir -->
+        <div class="lg:col-span-6 rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="text-xl font-bold text-slate-900">
+                <a href={withBase('/2026/small-choir/seri-s')} class="hover:text-blue-700 transition-colors">
+                  Small Choir
+                </a>
+              </h3>
+              <p class="mt-1 text-xs text-slate-500">
+                Paduan Suara Kategori Kecil · 4 Tingkatan Seri
+              </p>
+            </div>
+            <a
+              href={withBase('/2026/small-choir/seri-s')}
+              class="shrink-0 rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 transition-colors"
+            >
+              Lihat Semua
+            </a>
+          </div>
+
+          <div class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {
+              smallChoirTiers.map((tier) => (
+                <a
+                  href={withBase(`/2026/small-choir/${tier.slug}`)}
+                  class="group flex flex-col justify-between rounded-lg border border-slate-200 bg-slate-50/70 p-3 hover:border-blue-300 hover:bg-blue-50/40 transition-colors"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-slate-900 group-hover:text-blue-700">
+                      {tier.label}
+                    </span>
+                    <span class="rounded bg-white px-2 py-0.5 text-xs font-semibold text-slate-700 border border-slate-200 tabular-nums">
+                      {tier.count} Peserta
+                    </span>
+                  </div>
+                  <div class="mt-2 flex flex-col gap-0.5 text-[11px] text-slate-500">
+                    {tier.venue && (
+                      <span class="truncate text-slate-600" title={`Tuan Rumah: ${tier.venue}`}>
+                        Tuan Rumah: {tier.venue}
+                      </span>
+                    )}
+                    {tier.highest && (
+                      <span class="font-medium text-slate-700 tabular-nums">
+                        Tertinggi: {tier.highest}
+                      </span>
+                    )}
+                  </div>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Muted Unpopulated Category Cards -->
+        <div class="lg:col-span-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {
+            secondaryMutedCategories.map((cat) => (
+              <a
+                href={withBase(`/2026/${cat.slug}/seri-s`)}
+                class="group flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-100 p-4 text-slate-400 opacity-70 hover:opacity-100 hover:border-slate-300 transition-all"
+              >
+                <div>
+                  <h3 class="text-base font-bold text-slate-500 group-hover:text-slate-700">
+                    {cat.label}
+                  </h3>
+                </div>
+                <div class="mt-6 flex items-center justify-between border-t border-slate-200/80 pt-2.5 text-xs font-medium text-slate-400 group-hover:text-slate-600">
+                  <span>Lihat halaman</span>
+                  <span>→</span>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Solo Project Caution Notice -->
+    <section
+      role="note"
+      class="rounded-xl border border-amber-200 bg-amber-50/70 p-4 sm:p-5"
+    >
+      <div class="flex items-start gap-3">
+        <svg
+          class="mt-0.5 h-5 w-5 shrink-0 text-amber-600"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z"
+            clip-rule="evenodd"
+          />
+        </svg>
+        <p class="max-w-3xl text-xs leading-relaxed text-amber-900 sm:text-sm">
+          FSPGpedia dikelola secara independen oleh satu pengelola dengan penginputan data secara manual, sehingga tidak menutup kemungkinan adanya kesalahan pengetikan atau perbedaan angka. Untuk ketepatan dan keabsahan hasil, harap tetap mengacu pada pengumuman resmi panitia pelaksana dan KPPS GMIM.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script
+    type="application/json"
+    id="fspg-search-index"
+    data-fallback-url={withBase('/2026/small-choir/seri-s')}
+    set:html={JSON.stringify(searchIndex)}
+  />
+
+  <script is:inline>
+    (() => {
+      const dataEl = document.getElementById('fspg-search-index');
+      const input = document.getElementById('global-jemaat-search');
+      const clearBtn = document.getElementById('global-search-clear');
+      const panel = document.getElementById('global-search-results');
+      const header = document.getElementById('global-search-header');
+      const list = document.getElementById('global-search-list');
+
+      if (!dataEl || !input || !clearBtn || !panel || !header || !list) return;
+
+      const items = JSON.parse(dataEl.textContent || '[]');
+
+      function renderResults(rawQuery) {
+        const query = rawQuery.trim().toLowerCase();
+        clearBtn.classList.toggle('hidden', query.length === 0);
+        clearBtn.classList.toggle('flex', query.length > 0);
+
+        if (!query) {
+          panel.classList.add('hidden');
+          list.replaceChildren();
+          return;
+        }
+
+        const matches = items.filter(
+          (item) =>
+            item.name.toLowerCase().includes(query) ||
+            item.wilayah.toLowerCase().includes(query)
+        );
+
+        panel.classList.remove('hidden');
+        header.textContent =
+          matches.length > 0
+            ? `Ditemukan ${matches.length} jemaat untuk "${rawQuery.trim()}"`
+            : `Tidak ada jemaat atau wilayah yang cocok dengan "${rawQuery.trim()}"`;
+
+        list.replaceChildren();
+
+        if (matches.length === 0) {
+          const emptyLi = document.createElement('li');
+          emptyLi.className = 'px-4 py-4 text-xs text-slate-500';
+          emptyLi.textContent =
+            'Coba kata kunci lain seperti nama jemaat (Logos, Petra, Elim) atau wilayah (Tomohon, Manado, Kawangkoan).';
+          list.appendChild(emptyLi);
+          return;
+        }
+
+        for (const item of matches.slice(0, 15)) {
+          const li = document.createElement('li');
+          const primaryApp = item.appearances[0];
+
+          const link = document.createElement('a');
+          link.href = primaryApp ? primaryApp.url : (dataEl.getAttribute('data-fallback-url') || '/');
+          link.className =
+            'flex flex-col gap-1 px-4 py-3 hover:bg-blue-50/50 transition-colors sm:flex-row sm:items-center sm:justify-between';
+
+          const left = document.createElement('div');
+          const nameEl = document.createElement('div');
+          nameEl.className = 'text-sm font-semibold text-slate-900';
+          nameEl.textContent = item.name;
+
+          const wilayahEl = document.createElement('div');
+          wilayahEl.className = 'text-xs text-slate-500';
+          wilayahEl.textContent = `Wilayah ${item.wilayah}`;
+
+          left.appendChild(nameEl);
+          left.appendChild(wilayahEl);
+
+          const right = document.createElement('div');
+          right.className = 'flex flex-wrap items-center gap-1.5';
+
+          if (primaryApp) {
+            const tierBadge = document.createElement('span');
+            tierBadge.className =
+              'rounded border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700';
+            tierBadge.textContent = `${primaryApp.edition} · ${primaryApp.categoryLabel} · ${primaryApp.seriLabel}`;
+            right.appendChild(tierBadge);
+
+            if (primaryApp.rank !== null) {
+              const scoreBadge = document.createElement('span');
+              scoreBadge.className =
+                'rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800 tabular-nums';
+              scoreBadge.textContent = `#${primaryApp.rank} · ${primaryApp.score}`;
+              right.appendChild(scoreBadge);
+            }
+          }
+
+          link.appendChild(left);
+          link.appendChild(right);
+          li.appendChild(link);
+          list.appendChild(li);
+        }
+      }
+
+      input.addEventListener('input', (e) => {
+        renderResults(e.target.value);
+      });
+
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        renderResults('');
+        input.focus();
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          input.value = '';
+          renderResults('');
+        } else if (e.key === 'Enter') {
+          const firstLink = list.querySelector('a');
+          if (firstLink) {
+            window.location.href = firstLink.href;
+          }
+        }
+      });
+    })();
+  </script>
+</BaseLayout>
