@@ -1,0 +1,321 @@
+edition: 2026
+category: ccpg
+seri: B
+dates: "20–22 November 2026"
+venue:
+  jemaat: GMIM Kakaskasen Bait-El
+  wilayah: Kakaskasen
+links:
+  instagram:
+    label: "@panlokfspg.ccpg2026"
+notes: "Format CCPG menggunakan sistem babak gugur/poin (Perempat Final 9 Besar → Semi Final 3 Besar → Final), bukan nilai paduan suara 0–100. Total terdaftar: 94 jemaat (122 tim). Skor pada podium adalah poin babak Final (pts). Data lengkap daftar peserta dan tiap babak tersimpan pada field participants dan rounds di arsip YAML."
+format: bracket
+score_unit: pts
+participants:
+  - jemaat_id: gmim-abraham-sawangan
+    teams: 1
+  - jemaat_id: gmim-agape-malendeng
+    teams: 1
+  - jemaat_id: gmim-alfa-omega-kumaraka
+    teams: 1
+  - jemaat_id: gmim-alfa-omega-pangu-dua
+    teams: 1
+  - jemaat_id: gmim-anugerah-patar-koka
+    teams: 2
+  - jemaat_id: gmim-anugerah-touliang
+    teams: 2
+  - jemaat_id: gmim-baitel-ritey
+    teams: 2
+  - jemaat_id: gmim-baitel-tuutu
+    teams: 1
+  - jemaat_id: gmim-baitlahim-kauneran
+    teams: 2
+  - jemaat_id: gmim-betania-mahakeret-timur
+    teams: 1
+  - jemaat_id: gmim-betania-teling-tingkulu
+    teams: 2
+  - jemaat_id: gmim-bethel-winangun
+    teams: 2
+  - jemaat_id: gmim-bethesda-ranotana
+    teams: 1
+  - jemaat_id: gmim-betlehem-tataaran-ii
+    teams: 2
+  - jemaat_id: gmim-betlehem-winuangan-paal-ii
+    teams: 1
+  - jemaat_id: gmim-citra-anugerah-manembo-nembo
+    teams: 1
+  - jemaat_id: gmim-damai-sejahtera-lahendong
+    teams: 1
+  - jemaat_id: gmim-daniel-karumengan
+    teams: 1
+  - jemaat_id: gmim-eben-haezer-bumi-beringin
+    teams: 1
+  - jemaat_id: gmim-eben-haezer-camar-buha
+    teams: 1
+  - jemaat_id: gmim-eben-haezer-manembo
+    teams: 1
+  - jemaat_id: gmim-eben-haezer-paslaten
+    teams: 1
+  - jemaat_id: gmim-eben-haezar-talikuran
+    teams: 2
+  - jemaat_id: gmim-efrata-sentrum-tompaso
+    teams: 1
+  - jemaat_id: gmim-efrata-kamasi-i
+    teams: 1
+  - jemaat_id: gmim-eirene-kema-i
+    teams: 2
+  - jemaat_id: gmim-elim-liba-tompaso
+    teams: 2
+  - jemaat_id: gmim-getsemani-griya-kembuan-asri
+    teams: 1
+  - jemaat_id: gmim-getsemani-madidir
+    teams: 1
+  - jemaat_id: gmim-getsemani-sario-kotabaru
+    teams: 2
+  - jemaat_id: gmim-getsemani-senduk
+    teams: 2
+  - jemaat_id: gmim-getsemani-sumompo
+    teams: 2
+  - jemaat_id: gmim-getsemani-tonsewer
+    teams: 1
+  - jemaat_id: gmim-imanuel-bahu
+    teams: 1
+  - jemaat_id: gmim-imanuel-kinali
+    teams: 2
+  - jemaat_id: gmim-imanuel-maumbi
+    teams: 1
+  - jemaat_id: gmim-imanuel-sendangan
+    teams: 2
+  - jemaat_id: gmim-imanuel-tara-tara
+    teams: 2
+  - jemaat_id: gmim-imanuel-tatengesan-makalu
+    teams: 1
+  - jemaat_id: gmim-imanuel-tolok
+    teams: 1
+  - jemaat_id: gmim-imanuel-toraget
+    teams: 1
+  - jemaat_id: gmim-imanuel-tumaluntung
+    teams: 1
+  - jemaat_id: gmim-kakaskasen-maranatha
+    teams: 1
+  - jemaat_id: gmim-kalvari-malalayang
+    teams: 1
+  - jemaat_id: gmim-kalvari-munte
+    teams: 1
+  - jemaat_id: gmim-kalvari-pineleng
+    teams: 1
+  - jemaat_id: gmim-kalvari-tombasian-atas
+    teams: 1
+  - jemaat_id: gmim-karunia-sea-satu
+    teams: 2
+  - jemaat_id: gmim-kinamang-kiawa
+    teams: 1
+  - jemaat_id: gmim-kolam-betesda-tikala
+    teams: 1
+  - jemaat_id: gmim-logos-kilu-permai
+    teams: 2
+  - jemaat_id: gmim-lotta-pineleng
+    teams: 1
+  - jemaat_id: gmim-matius-pineleng
+    teams: 1
+  - jemaat_id: gmim-metanoia-wioi
+    teams: 1
+  - jemaat_id: gmim-moria-darunu
+    teams: 2
+  - jemaat_id: gmim-moria-girian-indah
+    teams: 1
+  - jemaat_id: gmim-musafir-kleak
+    teams: 1
+  - jemaat_id: gmim-nafiri-tempang
+    teams: 1
+  - jemaat_id: gmim-nazaret-touliang-oki
+    teams: 1
+  - jemaat_id: gmim-nazareth-velden-de-cappelan
+    teams: 2
+  - jemaat_id: gmim-papokeian-pakuure-i
+    teams: 1
+  - jemaat_id: gmim-paulus-kauditan
+    teams: 1
+  - jemaat_id: gmim-petra-mahakeret
+    teams: 1
+  - jemaat_id: gmim-petra-sario-tumpaan
+    teams: 1
+  - jemaat_id: gmim-petra-tountimomor
+    teams: 2
+  - jemaat_id: gmim-petra-wangurer-barat
+    teams: 1
+  - jemaat_id: gmim-rondor-paniki-bawah
+    teams: 1
+  - jemaat_id: gmim-sesawi-watutumou
+    teams: 1
+  - jemaat_id: gmim-setia-kudus-pondang
+    teams: 1
+  - jemaat_id: gmim-silo-watuliney
+    teams: 1
+  - jemaat_id: gmim-siloam-dendengan-luar
+    teams: 1
+  - jemaat_id: gmim-sion-lobu
+    teams: 2
+  - jemaat_id: gmim-sion-madidir-ure
+    teams: 1
+  - jemaat_id: gmim-sion-raanan-baru
+    teams: 1
+  - jemaat_id: gmim-sion-sentrum-sendangan
+    teams: 1
+  - jemaat_id: gmim-sion-taraitak
+    teams: 1
+  - jemaat_id: gmim-sion-tempang
+    teams: 1
+  - jemaat_id: gmim-sion-warembungan
+    teams: 1
+  - jemaat_id: gmim-smirna-batulubang
+    teams: 1
+  - jemaat_id: gmim-solafide-saptamarga-perkamil
+    teams: 1
+  - jemaat_id: gmim-damai-sola-fide-uner
+    teams: 2
+  - jemaat_id: gmim-solagratia-karondoran
+    teams: 1
+  - jemaat_id: gmim-sola-gratia-rerewokan
+    teams: 1
+  - jemaat_id: gmim-solagratia-tikala
+    teams: 1
+  - jemaat_id: gmim-syalom-tompaso
+    teams: 1
+  - jemaat_id: gmim-syaloom-tondegesan
+    teams: 2
+  - jemaat_id: gmim-syalom-dendengan-dalam
+    teams: 1
+  - jemaat_id: gmim-tabita-sarongsong-satu
+    teams: 1
+  - jemaat_id: gmim-tesalonika-mapanget
+    teams: 2
+  - jemaat_id: gmim-trifena-karegesan
+    teams: 1
+  - jemaat_id: gmim-yarden-singkil-kampung-islam
+    teams: 2
+  - jemaat_id: gmim-zaitun-karoweru
+    teams: 2
+  - jemaat_id: gmim-zaitun-kiawa
+    teams: 2
+  - jemaat_id: gmim-zaitun-sumalangka
+    teams: 1
+rounds:
+  perempat_final:
+    - slot: 1
+      team: Anavah
+      jemaat_id: gmim-getsemani-sario-kotabaru
+      points: 500
+    - slot: 2
+      team: Constantine
+      jemaat_id: gmim-zaitun-sumalangka
+      points: 300
+    - slot: 3
+      team: Emet
+      jemaat_id: gmim-logos-kilu-permai
+      points: 500
+    - slot: 4
+      team: Khavav
+      jemaat_id: gmim-logos-kilu-permai
+      points: 300
+    - slot: 5
+      team: Haleluyah
+      jemaat_id: gmim-karunia-sea-satu
+      points: 300
+    - slot: 6
+      team: Hosanah
+      jemaat_id: gmim-karunia-sea-satu
+      points: 100
+    - slot: 7
+      team: Faith
+      jemaat_id: gmim-petra-wangurer-barat
+      points: 500
+    - slot: 8
+      team: Coramdeo
+      jemaat_id: gmim-betlehem-tataaran-ii
+      points: 300
+    - slot: 9
+      team: Arise
+      jemaat_id: gmim-bethel-winangun
+      points: 500
+  semi_final:
+    - slot: 1
+      team: Arise
+      jemaat_id: gmim-bethel-winangun
+      points: 400
+    - slot: 2
+      team: Anavah
+      jemaat_id: gmim-getsemani-sario-kotabaru
+      points: 1100
+    - slot: 3
+      team: Emet
+      jemaat_id: gmim-logos-kilu-permai
+      points: 200
+  final:
+    - placement: Champion
+      team: Arise
+      jemaat_id: gmim-bethel-winangun
+      points: 575
+    - placement: Runner Up 1
+      team: Emet
+      jemaat_id: gmim-logos-kilu-permai
+      points: 550
+    - placement: Runner Up 2
+      team: Anavah
+      jemaat_id: gmim-getsemani-sario-kotabaru
+      points: 350
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-bethel-winangun
+    team: Arise
+    round_reached: Final (Champion)
+    score: 575
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-logos-kilu-permai
+    team: Emet
+    round_reached: Final (Runner Up 1)
+    score: 550
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    team: Anavah
+    round_reached: Final (Runner Up 2)
+    score: 350
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-petra-wangurer-barat
+    team: Faith
+    round_reached: Semi Final (9 Besar)
+    score: null
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-zaitun-sumalangka
+    team: Constantine
+    round_reached: Semi Final (9 Besar)
+    score: null
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-logos-kilu-permai
+    team: Khavav
+    round_reached: Semi Final (9 Besar)
+    score: null
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-karunia-sea-satu
+    team: Haleluyah
+    round_reached: Semi Final (9 Besar)
+    score: null
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-tataaran-ii
+    team: Coramdeo
+    round_reached: Semi Final (9 Besar)
+    score: null
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-karunia-sea-satu
+    team: Hosanah
+    round_reached: Semi Final (9 Besar)
+    score: null
+    status: active

@@ -1,0 +1,100 @@
+edition: 2026
+category: vocal-group
+seri: A1
+dates: "22 November 2026"
+venue:
+  jemaat: GMIM Bait-El Kamasi
+  wilayah: Tomohon Sentrum
+results:
+  - nomor_urut: 3
+    jemaat_id: gmim-betlehem-tataaran-i
+    score: 87.870
+    status: active
+  - nomor_urut: 23
+    jemaat_id: gmim-hidup-baru-maesa-unima
+    score: 87.805
+    status: active
+  - nomor_urut: 22
+    jemaat_id: gmim-imanuel-tara-tara
+    score: 87.675
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-baitel-tendeki
+    score: 87.670
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-imanuel-maumbi
+    score: 87.669
+    status: active
+  - nomor_urut: 19
+    jemaat_id: gmim-tabita-sarongsong-satu
+    score: 87.663
+    status: active
+  - nomor_urut: 21
+    jemaat_id: gmim-paulus-kauditan
+    score: 87.567
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-kinilow-yerusalem
+    score: 87.524
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-lembah-kasih-tataaran-ii
+    score: 87.453
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-eben-haezer-kombi
+    score: 87.434
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-filadelfia-tinoor
+    score: 87.352
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-eben-haezer-treman
+    score: 87.249
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-nafiri-malalayang
+    score: 87.248
+    status: active
+  - nomor_urut: 18
+    jemaat_id: gmim-musafir-kleak
+    score: 87.044
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-zaitun-mahakeret
+    score: 87.028
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-pniel-kairagi-i
+    score: 87.004
+    status: active
+  - nomor_urut: 20
+    jemaat_id: gmim-lotta-pineleng
+    score: 86.954
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-efrata-paal-2
+    score: 86.812
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-baitel-eris
+    score: 86.680
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-eben-haezer-ampreng
+    score: 86.657
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-pniel-bahu
+    score: 86.237
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-sola-gratia-rerewokan
+    score: 86.206
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-tumoutou-kendis
+    score: 86.011
+    status: active

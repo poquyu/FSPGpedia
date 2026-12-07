@@ -1,66 +1,154 @@
-export const CATEGORIES = [
+export interface TierOption {
+  slug: string;
+  code: 'S' | 'A1' | 'A' | 'B' | 'Umum' | 'Male' | 'Female';
+  label: string;
+}
+
+export const TIERS = {
+  S: { slug: 'seri-s', code: 'S', label: 'Seri S' },
+  A1: { slug: 'seri-a1', code: 'A1', label: 'Seri A1' },
+  A: { slug: 'seri-a', code: 'A', label: 'Seri A' },
+  B: { slug: 'seri-b', code: 'B', label: 'Seri B' },
+  Umum: { slug: 'umum', code: 'Umum', label: 'Umum' },
+  Male: { slug: 'male', code: 'Male', label: 'Male' },
+  Female: { slug: 'female', code: 'Female', label: 'Female' },
+} as const satisfies Record<string, TierOption>;
+
+export type TierCode = keyof typeof TIERS;
+export type TierSlug = (typeof TIERS)[TierCode]['slug'];
+
+export interface CategoryMeta {
+  slug:
+    | 'small-choir'
+    | 'big-choir'
+    | 'vocal-group'
+    | 'equal-choir'
+    | 'ccpg'
+    | 'tarian-kreatif'
+    | 'rebana'
+    | 'youth-singer';
+  label: string;
+  description?: string;
+  group: 'pinned' | 'secondary';
+  divisionLabel: string;
+  divisionSummary?: string;
+  tiers: readonly TierOption[];
+}
+
+export const CATEGORIES: readonly CategoryMeta[] = [
   {
     slug: 'small-choir',
     label: 'Small Choir',
-    shortLabel: 'Small Choir',
-    group: 'pinned' as const,
+    description: '20–40 penyanyi (+ 1 dirigen/pengiring) · Paduan suara campuran (SATB)',
+    group: 'pinned',
+    divisionLabel: 'Seri',
+    divisionSummary: 'Seri S · A1 · A · B',
+    tiers: [TIERS.S, TIERS.A1, TIERS.A, TIERS.B],
   },
   {
     slug: 'big-choir',
     label: 'Big Choir',
-    shortLabel: 'Big Choir',
-    group: 'pinned' as const,
+    description: '41–80 penyanyi (+ 1 dirigen/pengiring) · Paduan suara campuran (SATB)',
+    group: 'pinned',
+    divisionLabel: 'Seri',
+    divisionSummary: 'Seri S · A · B',
+    tiers: [TIERS.S, TIERS.A, TIERS.B],
   },
   {
     slug: 'vocal-group',
     label: 'Vocal Group',
-    shortLabel: 'Vocal Group',
-    group: 'pinned' as const,
+    description: 'Maks. 12 penyanyi (+ maks. 3 pengiring) · Male / Female / Mix',
+    group: 'pinned',
+    divisionLabel: 'Seri',
+    divisionSummary: 'Seri S · A1 · A · B',
+    tiers: [TIERS.S, TIERS.A1, TIERS.A, TIERS.B],
   },
   {
-    slug: 'band-rohani',
-    label: 'Band Rohani',
-    shortLabel: 'Band Rohani',
-    group: 'secondary' as const,
+    slug: 'equal-choir',
+    label: 'Equal Choir',
+    group: 'secondary',
+    divisionLabel: 'Kategori',
+    tiers: [TIERS.Umum],
   },
   {
     slug: 'ccpg',
     label: 'CCPG',
-    shortLabel: 'CCPG',
-    group: 'secondary' as const,
+    description: 'Cerdas Cermat Pemuda Gereja · Sistem babak gugur (9 Besar → 3 Besar → Final)',
+    group: 'pinned',
+    divisionLabel: 'Seri',
+    divisionSummary: 'Seri A · B',
+    tiers: [TIERS.A, TIERS.B],
+  },
+  {
+    slug: 'tarian-kreatif',
+    label: 'Tarian Kreatif',
+    group: 'secondary',
+    divisionLabel: 'Seri',
+    divisionSummary: 'Seri A · B',
+    tiers: [TIERS.A, TIERS.B],
+  },
+  {
+    slug: 'rebana',
+    label: 'Rebana',
+    group: 'secondary',
+    divisionLabel: 'Seri',
+    divisionSummary: 'Seri A · B',
+    tiers: [TIERS.A, TIERS.B],
+  },
+  {
+    slug: 'youth-singer',
+    label: 'Youth Singer',
+    group: 'secondary',
+    divisionLabel: 'Kategori',
+    divisionSummary: 'Male · Female',
+    tiers: [TIERS.Male, TIERS.Female],
   },
 ] as const;
 
-export type CategorySlug = (typeof CATEGORIES)[number]['slug'];
+export type CategorySlug = CategoryMeta['slug'];
 
-export const SERI_LIST = [
-  { slug: 'seri-s', code: 'S', label: 'Seri S' },
-  { slug: 'seri-a1', code: 'A1', label: 'Seri A1' },
-  { slug: 'seri-a', code: 'A', label: 'Seri A' },
-  { slug: 'seri-b', code: 'B', label: 'Seri B' },
-] as const;
-
-export type SeriSlug = (typeof SERI_LIST)[number]['slug'];
-export type SeriCode = (typeof SERI_LIST)[number]['code'];
+export const SERI_LIST = [TIERS.S, TIERS.A1, TIERS.A, TIERS.B] as const;
 
 export const EDITIONS = [
-  { year: 2026, status: 'active' as const, label: '2026 (Aktif)' },
+  { year: 2026, status: 'active' as const, label: '2026' },
   { year: 2025, status: 'pending' as const, label: '2025' },
   { year: 2024, status: 'pending' as const, label: '2024' },
   { year: 2023, status: 'pending' as const, label: '2023' },
 ] as const;
 
-export function getCategoryMeta(slug: string) {
+export function getCategoryMeta(slug: string): CategoryMeta | undefined {
   return CATEGORIES.find((c) => c.slug === slug);
 }
 
-export function getSeriMetaBySlug(slug: string) {
-  return SERI_LIST.find((s) => s.slug === slug);
+export function getTierMetaForCategory(
+  categorySlug: string,
+  tierSlug: string
+): TierOption | undefined {
+  const cat = getCategoryMeta(categorySlug);
+  return cat?.tiers.find((t) => t.slug === tierSlug);
 }
 
-export function getSeriSlugFromCode(code: string): SeriSlug {
-  const match = SERI_LIST.find((s) => s.code === code);
+export function getTierSlugFromCode(code: string): string {
+  const match = Object.values(TIERS).find((t) => t.code === code);
   return match ? match.slug : 'seri-s';
+}
+
+export function getDefaultTierSlug(categorySlug: string): string {
+  const cat = getCategoryMeta(categorySlug);
+  return cat?.tiers[0]?.slug ?? 'seri-s';
+}
+
+export function resolveCategoryTierHref(
+  year: number,
+  targetCategorySlug: string,
+  preferredTierSlug?: string
+): string {
+  const cat = getCategoryMeta(targetCategorySlug);
+  const matchedTier =
+    preferredTierSlug && cat?.tiers.some((t) => t.slug === preferredTierSlug)
+      ? preferredTierSlug
+      : getDefaultTierSlug(targetCategorySlug);
+  return withBase(`/${year}/${targetCategorySlug}/${matchedTier}`);
 }
 
 export function withBase(path: string): string {

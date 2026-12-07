@@ -1,0 +1,48 @@
+edition: 2026
+category: big-choir
+seri: S
+dates: "22 November 2026"
+venue:
+  jemaat: GMIM Maranatha Paslaten
+  wilayah: Tomohon I
+results:
+  - nomor_urut: 7
+    jemaat_id: gmim-bethesda-ranotana
+    score: 87.554
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-imanuel-tara-tara
+    score: 86.950
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-bukit-moria-rike
+    score: 86.683
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-alfa-omega-kumaraka
+    score: 86.152
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-damai-sejahtera-lahendong
+    score: 86.058
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-kalvari-pineleng
+    score: 85.958
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-syaloom-tumatangtang
+    score: 85.875
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-sion-teling
+    score: 85.423
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-efata-rumoong-bawah
+    score: 85.241
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-baitel-ranoiapo
+    score: 83.585
+    status: active

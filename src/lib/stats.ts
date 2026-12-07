@@ -18,6 +18,8 @@ export interface RankedResult {
   jemaat_id: string;
   jemaat_name: string;
   wilayah: string;
+  team?: string;
+  round_reached?: string;
   pelatih?: string;
   score: number | null;
   status: 'active' | 'dna' | 'absent';
@@ -33,8 +35,40 @@ export interface StageOrderRow {
   stage: StageSchedule;
 }
 
+export interface EnrichedParticipant {
+  jemaat_id: string;
+  jemaat_name: string;
+  wilayah: string;
+  teams: number;
+}
+
+export interface EnrichedRoundSlot {
+  slot: number;
+  team: string;
+  jemaat_id: string;
+  jemaat_name: string;
+  wilayah: string;
+  points: number;
+}
+
+export interface EnrichedFinalEntry {
+  placement: 'Champion' | 'Runner Up 1' | 'Runner Up 2';
+  team: string;
+  jemaat_id: string;
+  jemaat_name: string;
+  wilayah: string;
+  points: number;
+}
+
+export interface EnrichedRounds {
+  perempat_final: EnrichedRoundSlot[];
+  semi_final: EnrichedRoundSlot[];
+  final: EnrichedFinalEntry[];
+}
+
 export interface EventStats {
   total_participants: number;
+  total_teams: number | null;
   highest_score: number | null;
   lowest_score: number | null;
   mean_score: number | null;
@@ -45,9 +79,17 @@ export interface EventStats {
 
 export interface ComputedEvent {
   event: EventData;
+  isBracket: boolean;
+  scoreUnit?: string;
   results: RankedResult[];
   stageOrder: StageOrderRow[];
+  participants: EnrichedParticipant[];
+  rounds: EnrichedRounds | null;
   stats: EventStats;
+}
+
+export function isBracketEvent(event: EventData): boolean {
+  return event.format === 'bracket' || event.score_unit === 'pts' || event.category === 'ccpg';
 }
 
 export function getMedal(score: number): Medal {
@@ -56,9 +98,33 @@ export function getMedal(score: number): Medal {
   return 'Bronze';
 }
 
-export function formatScore(score: number | null): string {
+export function formatScore(score: number | null, scoreUnit?: string): string {
   if (score === null || Number.isNaN(score)) return '—';
+  if (scoreUnit === 'pts') {
+    return `${Number.isInteger(score) ? score : score.toFixed(0)} pts`;
+  }
   return score.toFixed(3);
+}
+
+export function getPlacementBadge(roundReached?: string): {
+  label: string;
+  tone: 'champion' | 'runner1' | 'runner2' | 'semifinal' | 'default';
+} | null {
+  if (!roundReached) return null;
+  const lower = roundReached.toLowerCase();
+  if (lower.includes('champion')) {
+    return { label: 'Champion', tone: 'champion' };
+  }
+  if (lower.includes('runner up 1')) {
+    return { label: 'Runner Up 1', tone: 'runner1' };
+  }
+  if (lower.includes('runner up 2')) {
+    return { label: 'Runner Up 2', tone: 'runner2' };
+  }
+  if (lower.includes('9 besar') || lower.includes('semi final')) {
+    return { label: '9 Besar', tone: 'semifinal' };
+  }
+  return { label: roundReached, tone: 'default' };
 }
 
 export function buildJemaatMap(
@@ -71,30 +137,41 @@ export function buildJemaatMap(
   return map;
 }
 
+function resolveCongregation(
+  jemaatId: string,
+  jemaatMap: Map<string, JemaatRecord>,
+  contextLabel: string
+): JemaatRecord {
+  const congregation = jemaatMap.get(jemaatId);
+  if (!congregation) {
+    throw new Error(`Unknown jemaat_id "${jemaatId}" in ${contextLabel}`);
+  }
+  return congregation;
+}
+
 export function computeEventStandings(
   event: EventData,
   jemaatMap: Map<string, JemaatRecord>
 ): ComputedEvent {
-  const enriched = event.results.map((row) => {
-    const congregation = jemaatMap.get(row.jemaat_id);
-    if (!congregation) {
-      throw new Error(
-        `Unknown jemaat_id "${row.jemaat_id}" in ${event.edition}/${event.category}/Seri ${event.seri}`
-      );
-    }
+  const contextLabel = `${event.edition}/${event.category}/Seri ${event.seri}`;
+  const bracketMode = isBracketEvent(event);
+  const scoreUnit = event.score_unit ?? (bracketMode ? 'pts' : undefined);
 
+  const enriched = event.results.map((row, idx) => {
+    const congregation = resolveCongregation(row.jemaat_id, jemaatMap, contextLabel);
     const isScoredActive = row.status === 'active' && row.score !== null;
-    const medal = isScoredActive ? getMedal(row.score!) : null;
+    const medal = !bracketMode && isScoredActive ? getMedal(row.score!) : null;
 
     return {
       ...row,
+      _idx: idx,
       jemaat_name: congregation.name,
       wilayah: congregation.wilayah,
       medal,
     };
   });
 
-  // Sort active scored entries by score descending; place dna/absent at the bottom.
+  // Sort active scored entries by score descending; place unscored / dna / absent below in original order.
   const sorted = [...enriched].sort((a, b) => {
     const aActive = a.status === 'active' && a.score !== null;
     const bActive = b.status === 'active' && b.score !== null;
@@ -102,21 +179,26 @@ export function computeEventStandings(
     if (aActive && !bActive) return -1;
     if (!aActive && bActive) return 1;
     if (!aActive && !bActive) {
+      if (bracketMode) return a._idx - b._idx;
       const aOrder = a.nomor_urut ?? Number.MAX_SAFE_INTEGER;
       const bOrder = b.nomor_urut ?? Number.MAX_SAFE_INTEGER;
-      return aOrder - bOrder;
+      if (aOrder !== bOrder) return aOrder - bOrder;
+      return a._idx - b._idx;
     }
 
     const scoreDiff = (b.score ?? 0) - (a.score ?? 0);
     if (scoreDiff !== 0) return scoreDiff;
-    return (a.nomor_urut ?? Number.MAX_SAFE_INTEGER) - (b.nomor_urut ?? Number.MAX_SAFE_INTEGER);
+    const aOrder = a.nomor_urut ?? Number.MAX_SAFE_INTEGER;
+    const bOrder = b.nomor_urut ?? Number.MAX_SAFE_INTEGER;
+    if (aOrder !== bOrder) return aOrder - bOrder;
+    return a._idx - b._idx;
   });
 
   let activeIndex = 0;
   let lastScore: number | null = null;
   let lastRank = 0;
 
-  const rankedResults: RankedResult[] = sorted.map((row) => {
+  const rankedResults: RankedResult[] = sorted.map(({ _idx: _, ...row }) => {
     if (row.status !== 'active' || row.score === null) {
       return {
         ...row,
@@ -149,18 +231,81 @@ export function computeEventStandings(
       stage: r.stage,
     }));
 
+  const participants: EnrichedParticipant[] = (event.participants ?? [])
+    .map((p) => {
+      const congregation = resolveCongregation(p.jemaat_id, jemaatMap, contextLabel);
+      return {
+        jemaat_id: p.jemaat_id,
+        jemaat_name: congregation.name,
+        wilayah: congregation.wilayah,
+        teams: p.teams,
+      };
+    })
+    .sort((a, b) => a.jemaat_name.localeCompare(b.jemaat_name));
+
+  const rounds: EnrichedRounds | null = event.rounds
+    ? {
+        perempat_final: (event.rounds.perempat_final ?? [])
+          .map((item) => {
+            const c = resolveCongregation(item.jemaat_id, jemaatMap, contextLabel);
+            return {
+              slot: item.slot,
+              team: item.team,
+              jemaat_id: item.jemaat_id,
+              jemaat_name: c.name,
+              wilayah: c.wilayah,
+              points: item.points,
+            };
+          })
+          .sort((a, b) => a.slot - b.slot),
+        semi_final: (event.rounds.semi_final ?? [])
+          .map((item) => {
+            const c = resolveCongregation(item.jemaat_id, jemaatMap, contextLabel);
+            return {
+              slot: item.slot,
+              team: item.team,
+              jemaat_id: item.jemaat_id,
+              jemaat_name: c.name,
+              wilayah: c.wilayah,
+              points: item.points,
+            };
+          })
+          .sort((a, b) => a.slot - b.slot),
+        final: (event.rounds.final ?? []).map((item) => {
+          const c = resolveCongregation(item.jemaat_id, jemaatMap, contextLabel);
+          return {
+            placement: item.placement,
+            team: item.team,
+            jemaat_id: item.jemaat_id,
+            jemaat_name: c.name,
+            wilayah: c.wilayah,
+            points: item.points,
+          };
+        }),
+      }
+    : null;
+
   const activeScores = rankedResults
     .filter((r): r is RankedResult & { score: number } => r.status === 'active' && r.score !== null)
     .map((r) => r.score);
 
-  const total_participants = activeScores.length;
-  const highest_score = total_participants > 0 ? Math.max(...activeScores) : null;
-  const lowest_score = total_participants > 0 ? Math.min(...activeScores) : null;
+  const hasRegisteredParticipants = participants.length > 0;
+  const total_participants = hasRegisteredParticipants
+    ? participants.length
+    : activeScores.length;
+  const total_teams = hasRegisteredParticipants
+    ? participants.reduce((acc, p) => acc + p.teams, 0)
+    : null;
+
+  const highest_score =
+    !bracketMode && activeScores.length > 0 ? Math.max(...activeScores) : null;
+  const lowest_score =
+    !bracketMode && activeScores.length > 0 ? Math.min(...activeScores) : null;
   const mean_score =
-    total_participants > 0
+    !bracketMode && activeScores.length > 0
       ? Number(
           (
-            activeScores.reduce((acc, val) => acc + val, 0) / total_participants
+            activeScores.reduce((acc, val) => acc + val, 0) / activeScores.length
           ).toFixed(3)
         )
       : null;
@@ -168,18 +313,25 @@ export function computeEventStandings(
   let gold_count = 0;
   let silver_count = 0;
   let bronze_count = 0;
-  for (const row of rankedResults) {
-    if (row.medal === 'Gold') gold_count += 1;
-    else if (row.medal === 'Silver') silver_count += 1;
-    else if (row.medal === 'Bronze') bronze_count += 1;
+  if (!bracketMode) {
+    for (const row of rankedResults) {
+      if (row.medal === 'Gold') gold_count += 1;
+      else if (row.medal === 'Silver') silver_count += 1;
+      else if (row.medal === 'Bronze') bronze_count += 1;
+    }
   }
 
   return {
     event,
+    isBracket: bracketMode,
+    scoreUnit,
     results: rankedResults,
     stageOrder,
+    participants,
+    rounds,
     stats: {
       total_participants,
+      total_teams,
       highest_score,
       lowest_score,
       mean_score,

@@ -1,18 +1,17 @@
 ---
 import {
   CATEGORIES,
-  SERI_LIST,
   getCategoryMeta,
-  getSeriMetaBySlug,
+  getTierMetaForCategory,
+  resolveCategoryTierHref,
   withBase,
   type CategorySlug,
-  type SeriSlug,
 } from '../lib/constants';
 
 interface Props {
   year: number;
   activeCategory: CategorySlug;
-  activeSeriSlug: SeriSlug;
+  activeSeriSlug: string;
   populatedCategories: string[];
   populatedSerisForCategory?: string[];
 }
@@ -25,11 +24,10 @@ const {
   populatedSerisForCategory = [],
 } = Astro.props;
 
-const pinnedCategories = CATEGORIES.filter((c) => c.group === 'pinned');
-const secondaryCategories = CATEGORIES.filter((c) => c.group === 'secondary');
 const currentCategory = getCategoryMeta(activeCategory);
-const currentSeri = getSeriMetaBySlug(activeSeriSlug);
-const isSecondaryActive = secondaryCategories.some((c) => c.slug === activeCategory);
+const currentTiers = currentCategory?.tiers ?? [];
+const currentTier = getTierMetaForCategory(activeCategory, activeSeriSlug);
+const isSingleDivision = currentTiers.length <= 1;
 ---
 
 <section class="border-b border-slate-200 bg-white">
@@ -40,36 +38,46 @@ const isSecondaryActive = secondaryCategories.some((c) => c.slug === activeCateg
       <span aria-hidden="true" class="text-slate-300">/</span>
       <a href={withBase('/#edisi-arsip')} class="hover:text-blue-700 hover:underline">FSPG {year}</a>
       <span aria-hidden="true" class="text-slate-300">/</span>
-      <a
-        href={withBase(`/${year}/${activeCategory}/seri-s`)}
-        class="hover:text-blue-700 hover:underline"
-      >
-        {currentCategory?.label ?? activeCategory}
-      </a>
-      <span aria-hidden="true" class="text-slate-300">/</span>
-      <span class="font-semibold text-slate-800">
-        {currentSeri?.label ?? activeSeriSlug}
-      </span>
+      {
+        isSingleDivision ? (
+          <span class="font-semibold text-slate-800">
+            {currentCategory?.label ?? activeCategory}
+          </span>
+        ) : (
+          <>
+            <a
+              href={resolveCategoryTierHref(year, activeCategory)}
+              class="hover:text-blue-700 hover:underline"
+            >
+              {currentCategory?.label ?? activeCategory}
+            </a>
+            <span aria-hidden="true" class="text-slate-300">/</span>
+            <span class="font-semibold text-slate-800">
+              {currentTier?.label ?? activeSeriSlug}
+            </span>
+          </>
+        )
+      }
     </nav>
 
-    <!-- Row 1: Overarching Pinned Competitions + Secondary Dropdown -->
-    <div class="flex items-center justify-between gap-2 border-b border-slate-200">
+    <!-- Row 1: All Competition Switcher Tabs -->
+    <div class="border-b border-slate-200">
       <div
-        class="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto whitespace-nowrap pb-px"
+        class="flex min-w-0 items-center gap-1 overflow-x-auto whitespace-nowrap pb-px"
         role="tablist"
         aria-label="Kategori Lomba"
       >
         {
-          pinnedCategories.map((cat) => {
+          CATEGORIES.map((cat) => {
             const isActive = cat.slug === activeCategory;
             const isPopulated = populatedCategories.includes(cat.slug);
             return (
               <a
-                href={withBase(`/${year}/${cat.slug}/${activeSeriSlug}`)}
+                href={resolveCategoryTierHref(year, cat.slug, activeSeriSlug)}
                 role="tab"
                 aria-selected={isActive ? 'true' : 'false'}
                 class:list={[
-                  'inline-flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-medium transition-colors',
+                  'inline-flex shrink-0 items-center border-b-2 px-3 py-2.5 text-sm font-medium transition-colors',
                   isActive
                     ? 'border-blue-600 text-blue-700 bg-blue-50/50 rounded-t-md'
                     : isPopulated
@@ -83,136 +91,44 @@ const isSecondaryActive = secondaryCategories.some((c) => c.slug === activeCateg
           })
         }
       </div>
+    </div>
 
-      <!-- Secondary Categories Dropdown (outside overflow-x-auto so menu never clips) -->
-      <div class="relative shrink-0 pb-1" data-secondary-dropdown>
-        <button
-          type="button"
-          data-dropdown-toggle
-          aria-expanded="false"
-          aria-haspopup="true"
-          class:list={[
-            'inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors',
-            isSecondaryActive
-              ? 'border-blue-300 bg-blue-50 text-blue-700'
-              : 'border-slate-200 bg-slate-50 text-slate-500 hover:bg-slate-100',
-          ]}
-        >
-          <span>
-            {isSecondaryActive ? currentCategory?.label : 'Kategori Lain'}
-          </span>
-          <svg
-            class="h-3.5 w-3.5 text-slate-500"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path
-              fill-rule="evenodd"
-              d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-              clip-rule="evenodd"
-            />
-          </svg>
-        </button>
-
+    <!-- Row 2: Seri / Division Switcher Tabs (only shown when category has multiple divisions) -->
+    {
+      !isSingleDivision && (
         <div
-          data-dropdown-menu
-          class="hidden absolute right-0 z-30 mt-1.5 w-48 rounded-md border border-slate-200 bg-white py-1 shadow-lg"
-          role="menu"
+          class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap py-2.5"
+          role="tablist"
+          aria-label="Pembagian Kategori"
         >
-          <div class="px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-            Cabang Lomba Lain
-          </div>
+          <span class="mr-1 shrink-0 text-xs font-semibold uppercase tracking-wider text-slate-400">
+            {currentCategory?.divisionLabel ?? 'Seri'}:
+          </span>
           {
-            secondaryCategories.map((cat) => {
-              const isActive = cat.slug === activeCategory;
-              const isPopulated = populatedCategories.includes(cat.slug);
+            currentTiers.map((tier) => {
+              const isActive = tier.slug === activeSeriSlug;
+              const hasData = populatedSerisForCategory.includes(tier.code);
               return (
                 <a
-                  href={withBase(`/${year}/${cat.slug}/${activeSeriSlug}`)}
-                  role="menuitem"
+                  href={withBase(`/${year}/${activeCategory}/${tier.slug}`)}
+                  role="tab"
+                  aria-selected={isActive ? 'true' : 'false'}
                   class:list={[
-                    'flex items-center justify-between px-3 py-2 text-sm transition-colors',
+                    'inline-flex shrink-0 items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors',
                     isActive
-                      ? 'bg-blue-50 font-semibold text-blue-700'
-                      : isPopulated
-                        ? 'text-slate-700 hover:bg-slate-50'
-                        : 'text-slate-400 hover:bg-slate-50 hover:text-slate-600',
+                      ? 'border-slate-900 bg-slate-900 text-white shadow-xs'
+                      : hasData
+                        ? 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-slate-100'
+                        : 'border-slate-200 bg-slate-100/70 text-slate-400 hover:text-slate-600',
                   ]}
                 >
-                  <span>{cat.label}</span>
+                  <span>{tier.label}</span>
                 </a>
               );
             })
           }
         </div>
-      </div>
-    </div>
-
-    <!-- Row 2: Tier Switcher Tabs -->
-    <div
-      class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap py-2.5"
-      role="tablist"
-      aria-label="Tingkatan Seri"
-    >
-      <span class="mr-1 shrink-0 text-xs font-semibold uppercase tracking-wider text-slate-400">
-        Tingkat:
-      </span>
-      {
-        SERI_LIST.map((seri) => {
-          const isActive = seri.slug === activeSeriSlug;
-          const hasData = populatedSerisForCategory.includes(seri.code);
-          return (
-            <a
-              href={withBase(`/${year}/${activeCategory}/${seri.slug}`)}
-              role="tab"
-              aria-selected={isActive ? 'true' : 'false'}
-              class:list={[
-                'inline-flex shrink-0 items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors',
-                isActive
-                  ? 'border-slate-900 bg-slate-900 text-white shadow-xs'
-                  : hasData
-                    ? 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-slate-100'
-                    : 'border-slate-200 bg-slate-100/70 text-slate-400 hover:text-slate-600',
-              ]}
-            >
-              <span>{seri.label}</span>
-            </a>
-          );
-        })
-      }
-    </div>
+      )
+    }
   </div>
 </section>
-
-<script is:inline>
-  (() => {
-    const wrappers = document.querySelectorAll('[data-secondary-dropdown]');
-    wrappers.forEach((wrapper) => {
-      const btn = wrapper.querySelector('[data-dropdown-toggle]');
-      const menu = wrapper.querySelector('[data-dropdown-menu]');
-      if (!btn || !menu) return;
-
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isOpen = !menu.classList.contains('hidden');
-        menu.classList.toggle('hidden', isOpen);
-        btn.setAttribute('aria-expanded', String(!isOpen));
-      });
-
-      document.addEventListener('click', (e) => {
-        if (!wrapper.contains(e.target)) {
-          menu.classList.add('hidden');
-          btn.setAttribute('aria-expanded', 'false');
-        }
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          menu.classList.add('hidden');
-          btn.setAttribute('aria-expanded', 'false');
-        }
-      });
-    });
-  })();
-</script>

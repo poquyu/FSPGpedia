@@ -22,10 +22,37 @@ const stageScheduleSchema = z.object({
 const eventResultSchema = z.object({
   nomor_urut: z.number().int().positive().nullable(),
   jemaat_id: z.string(),
+  team: z.string().optional(),
+  round_reached: z.string().optional(),
   pelatih: z.string().optional(),
   score: z.number().nullable(),
   status: z.enum(['active', 'dna', 'absent']),
   stage: stageScheduleSchema.optional(),
+});
+
+const eventParticipantSchema = z.object({
+  jemaat_id: z.string(),
+  teams: z.number().int().positive(),
+});
+
+const roundSlotEntrySchema = z.object({
+  slot: z.number().int().positive(),
+  team: z.string(),
+  jemaat_id: z.string(),
+  points: z.number(),
+});
+
+const finalRoundEntrySchema = z.object({
+  placement: z.enum(['Champion', 'Runner Up 1', 'Runner Up 2']),
+  team: z.string(),
+  jemaat_id: z.string(),
+  points: z.number(),
+});
+
+const eventRoundsSchema = z.object({
+  perempat_final: z.array(roundSlotEntrySchema).optional(),
+  semi_final: z.array(roundSlotEntrySchema).optional(),
+  final: z.array(finalRoundEntrySchema).optional(),
 });
 
 const eventLinksSchema = z.object({
@@ -59,19 +86,26 @@ const events = defineCollection({
       'small-choir',
       'big-choir',
       'vocal-group',
-      'band-rohani',
+      'equal-choir',
       'ccpg',
+      'tarian-kreatif',
+      'rebana',
+      'youth-singer',
     ]),
-    seri: z.enum(['S', 'A1', 'A', 'B']),
+    seri: z.enum(['S', 'A1', 'A', 'B', 'Umum', 'Male', 'Female']),
     dates: z.string(),
     venue: z.object({
       jemaat: z.string(),
       wilayah: z.string(),
     }),
+    format: z.enum(['table', 'bracket']).optional(),
+    score_unit: z.string().optional(),
     notes: z.string().optional(),
     links: eventLinksSchema.optional(),
     stage_notes: z.string().optional(),
     announcements: z.array(stageAnnouncementSchema).optional(),
+    participants: z.array(eventParticipantSchema).optional(),
+    rounds: eventRoundsSchema.optional(),
     results: z.array(eventResultSchema),
   }),
 });

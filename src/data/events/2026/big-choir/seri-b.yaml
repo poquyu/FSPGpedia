@@ -1,0 +1,69 @@
+edition: 2026
+category: big-choir
+seri: B
+dates: "21 November 2026"
+venue:
+  jemaat: GMIM Maranatha Paslaten
+  wilayah: Tomohon I
+notes: "Nomor urut tampil 5 (GMIM Sion Warembungan) dan 6 (GMIM Imanuel Toraget) mengikuti papan Perolehan Nilai resmi (bertukar dari daftar hasil Technical Meeting)."
+results:
+  - nomor_urut: 1
+    jemaat_id: gmim-nafiri-walewangko
+    score: 84.683
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-elim-pinaras
+    score: 85.005
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-imanuel-sumarayar
+    score: 82.457
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-efrata-kalasey-satu
+    score: 83.697
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-sion-warembungan
+    score: 82.973
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-imanuel-toraget
+    score: 83.075
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-baitel-girian-atas
+    score: 83.056
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-salomo-tumaluntung-satu
+    score: 78.557
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-sarongsong-tumatangtang
+    score: 84.968
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-imanuel-kinali
+    score: 84.836
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-imanuel-leilem
+    score: 85.209
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-pinaesaan-griya-paniki-indah
+    score: 84.456
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-sion-sentrum-sendangan
+    score: 85.010
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-eben-haezar-talikuran
+    score: 85.373
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-kinamang-kiawa
+    score: 84.582
+    status: active
