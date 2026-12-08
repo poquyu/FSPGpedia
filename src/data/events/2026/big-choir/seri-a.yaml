@@ -1,0 +1,93 @@
+edition: 2026
+category: big-choir
+seri: A
+dates: "20–21 November 2026"
+venue:
+  jemaat: GMIM Nazaret Matani
+  wilayah: Tomohon I
+results:
+  - nomor_urut: 11
+    jemaat_id: gmim-getsemani-lansot
+    score: 87.316
+    jury_scores: [86.993, 87.485, 87.471]
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-gloria-taratara
+    score: 87.243
+    jury_scores: [87.250, 87.198, 87.281]
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-baitlahim-talete
+    score: 86.975
+    jury_scores: [87.085, 86.750, 87.090]
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-imanuel-kawangkoan-bawah
+    score: 86.884
+    jury_scores: [86.904, 86.700, 87.050]
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-kalvari-tombasian-atas
+    score: 86.842
+    jury_scores: [86.822, 86.690, 87.015]
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-sion-tempang
+    score: 86.730
+    jury_scores: [86.660, 86.715, 86.816]
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-rut-woloan-satu
+    score: 86.438
+    jury_scores: [86.581, 86.340, 86.394]
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-kakaskasen-maranatha
+    score: 86.372
+    jury_scores: [86.209, 86.450, 86.459]
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-baitel-wailan
+    score: 86.050
+    jury_scores: [86.087, 86.050, 86.013]
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-kakaskasen-eben-haezer
+    score: 86.038
+    jury_scores: [85.895, 86.220, 86.000]
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    score: 85.998
+    jury_scores: [85.994, 86.000, 86.000]
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-nafiri-tempang
+    score: 85.860
+    jury_scores: [85.931, 85.830, 85.819]
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-bukit-moria-malalayang
+    score: 85.741
+    jury_scores: [85.725, 85.708, 85.792]
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-efrata-kanonang
+    score: 85.708
+    jury_scores: [85.691, 85.650, 85.784]
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-sion-woloan
+    score: 85.657
+    jury_scores: [85.598, 85.600, 85.775]
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-pniel-liwutung
+    score: 85.420
+    jury_scores: [85.480, 85.295, 85.485]
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-pniel-kayawu
+    score: 84.869
+    jury_scores: [84.835, 84.859, 84.914]
+    status: active

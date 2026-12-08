@@ -57,7 +57,7 @@ export const CATEGORIES: readonly CategoryMeta[] = [
   {
     slug: 'vocal-group',
     label: 'Vocal Group',
-    description: 'Maks. 12 penyanyi (+ maks. 3 pengiring) · Male / Female / Mix',
+    description: '6–12 penyanyi (+ 1–3 pengiring) · Male / Female / Mix',
     group: 'pinned',
     divisionLabel: 'Seri',
     divisionSummary: 'Seri S · A1 · A · B',
@@ -66,6 +66,7 @@ export const CATEGORIES: readonly CategoryMeta[] = [
   {
     slug: 'equal-choir',
     label: 'Equal Choir',
+    description: '20–40 penyanyi (+ 1 dirigen/pengiring) · Paduan suara sejenis (TTBB / SSAA)',
     group: 'secondary',
     divisionLabel: 'Kategori',
     tiers: [TIERS.Umum],
@@ -73,7 +74,7 @@ export const CATEGORIES: readonly CategoryMeta[] = [
   {
     slug: 'ccpg',
     label: 'CCPG',
-    description: 'Cerdas Cermat Pemuda Gereja · Sistem babak gugur (9 Besar → 3 Besar → Final)',
+    description: 'Cerdas Cermat Pemuda GMIM · Maks. 3 orang/regu (maks. 2 regu/jemaat)',
     group: 'pinned',
     divisionLabel: 'Seri',
     divisionSummary: 'Seri A · B',
@@ -82,6 +83,7 @@ export const CATEGORIES: readonly CategoryMeta[] = [
   {
     slug: 'tarian-kreatif',
     label: 'Tarian Kreatif',
+    description: '4–6 penari/tim (maks. 2 tim/jemaat) · Tarian kreatif rohani tangan kosong',
     group: 'secondary',
     divisionLabel: 'Seri',
     divisionSummary: 'Seri A · B',
@@ -90,18 +92,19 @@ export const CATEGORIES: readonly CategoryMeta[] = [
   {
     slug: 'rebana',
     label: 'Rebana',
+    description: '3–5 penari/tim · Rebana & Banners (lagu disediakan panitia)',
     group: 'secondary',
-    divisionLabel: 'Seri',
-    divisionSummary: 'Seri A · B',
-    tiers: [TIERS.A, TIERS.B],
+    divisionLabel: 'Kategori',
+    tiers: [TIERS.Umum],
   },
   {
     slug: 'youth-singer',
     label: 'Youth Singer',
+    description: 'Bintang Vokalia Putra & Putri · Penyisihan a cappella (10 Besar) → Final',
     group: 'secondary',
     divisionLabel: 'Kategori',
-    divisionSummary: 'Male · Female',
-    tiers: [TIERS.Male, TIERS.Female],
+    divisionSummary: '10 Besar Putra · 10 Besar Putri',
+    tiers: [TIERS.Umum],
   },
 ] as const;
 

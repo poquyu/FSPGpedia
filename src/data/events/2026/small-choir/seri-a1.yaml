@@ -5,6 +5,17 @@ dates: "21 November 2026"
 venue:
   jemaat: GMIM Elim Kolongan
   wilayah: Tomohon I
+  location: Wale Syalom
+  maps_url: "https://maps.app.goo.gl/8icJ4bEQXiWQg9oY8"
+links:
+  instagram:
+    label: "@fspg2026_smallchoira1s"
+    url: "https://www.instagram.com/fspg2026_smallchoira1s/"
+  livestreams:
+    - label: "21 Nov (Part 1)"
+      url: "https://www.youtube.com/watch?v=TWhIsMVMeZc"
+    - label: "21 Nov (Part 2)"
+      url: "https://www.youtube.com/watch?v=Cwimys8_8hg"
 stage_notes: "Setiap jemaat hanya menggunakan Persiapan A atau Persiapan B. Waktu Persiapan dan Meditasi disesuaikan dengan jadwal On Stage masing-masing. Pengumuman 45 menit dilakukan setelah urutan tampil 10 dan 18 (atau peserta terakhir)."
 announcements:
   - after_nomor_urut: 10

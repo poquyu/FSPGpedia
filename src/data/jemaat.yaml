@@ -663,3 +663,246 @@
 - id: gmim-yarden-singkil-kampung-islam
   name: GMIM Yarden Singkil Kampung Islam
   wilayah: Manado Utara I
+
+# Tarian Kreatif Seri A & B (19 baru)
+- id: gmim-betel-sario
+  name: GMIM Betel Sario
+  wilayah: Manado Sario
+- id: gmim-sion-perak-sorong
+  name: GMIM Sion Perak Sorong
+  wilayah: Manado Tenggara
+- id: gmim-getsemani-teling-bawah
+  name: GMIM Getsemani Teling Bawah
+  wilayah: Manado Teling
+- id: gmim-imanuel-kamangta
+  name: GMIM Imanuel Kamangta
+  wilayah: Kembes
+- id: gmim-getsemani-paal-iv
+  name: GMIM Getsemani Paal IV
+  wilayah: Manado Timur IV
+- id: gmim-walinouw-tumaluntung
+  name: GMIM Walinouw Tumaluntung
+  wilayah: Minawerot I
+- id: gmim-efrata-kanonang
+  name: GMIM Efrata Kanonang
+  wilayah: Kawangkoan II
+- id: gmim-torsina-tumumpa
+  name: GMIM Torsina Tumumpa
+  wilayah: Manado Utara III
+- id: gmim-kinamang-kaiwatu
+  name: GMIM Kinamang Kaiwatu
+  wilayah: Manado Timur III
+- id: gmim-nafiri-sion-wuwuk
+  name: GMIM Nafiri Sion Wuwuk
+  wilayah: Tareran III
+- id: gmim-betlehem-koka
+  name: GMIM Betlehem Koka
+  wilayah: Kembes
+- id: gmim-petra-bitung-karangria
+  name: GMIM Petra Bitung Karangria
+  wilayah: Manado Utara II
+- id: gmim-kanaan-pinaling
+  name: GMIM Kanaan Pinaling
+  wilayah: Amurang III
+- id: gmim-abraham-tataaran-patar
+  name: GMIM Abraham Tataaran Patar
+  wilayah: Tondano III
+- id: gmim-galilea-teling
+  name: GMIM Galilea Teling
+  wilayah: Manado Teling
+- id: gmim-ayalon-karombasan
+  name: GMIM Ayalon Karombasan
+  wilayah: Manado Selatan I
+- id: gmim-imanuel-kawangkoan
+  name: GMIM Imanuel Kawangkoan
+  wilayah: Kalawat II
+- id: gmim-trifena-kaasar
+  name: GMIM Trifena Kaasar
+  wilayah: Minawerot I
+- id: gmim-anugerah-tolok-satu
+  name: GMIM Anugerah Tolok Satu
+  wilayah: Tumompaso I
+- id: gmim-eben-haezer-masarang
+  name: GMIM Eben Haezer Masarang
+  wilayah: Tondano II
+- id: gmim-victory-karimbow-talikuran
+  name: GMIM Victory Karimbow Talikuran
+  wilayah: Motoling Timur
+
+# Vocal Group Seri S (7 baru)
+- id: gmim-imanuel-passo
+  name: GMIM Imanuel Passo
+  wilayah: Pinasiowan
+- id: gmim-musafir-sukur
+  name: GMIM Musafir Sukur
+  wilayah: Airmadidi II
+- id: gmim-syalom-toungkuramber
+  name: GMIM Syalom Toungkuramber
+  wilayah: Tondano II
+- id: gmim-rut-suwaan
+  name: GMIM Rut Suwaan
+  wilayah: Kalawat II
+- id: gmim-bukit-hermon-malalayang
+  name: GMIM Bukit Hermon Malalayang
+  wilayah: Manado Malalayang
+- id: gmim-solafide-tinoor
+  name: GMIM Solafide Tinoor
+  wilayah: Lokon Empung
+- id: gmim-tiberias-kiniar
+  name: GMIM Tiberias Kiniar
+  wilayah: Tondano
+- id: gmim-eben-haezer-suwaan
+  name: GMIM Eben Haezer Suwaan
+  wilayah: Kalawat II
+
+# Big Choir Seri A (11 baru)
+- id: gmim-getsemani-lansot
+  name: GMIM Getsemani Lansot
+  wilayah: Tomohon III
+- id: gmim-gloria-taratara
+  name: GMIM Gloria Taratara
+  wilayah: Tomohon II
+- id: gmim-baitlahim-talete
+  name: GMIM Baitlahim Talete
+  wilayah: Tomohon Sentrum
+- id: gmim-imanuel-kawangkoan-bawah
+  name: GMIM Imanuel Kawangkoan Bawah
+  wilayah: Amurang II
+- id: gmim-rut-woloan-satu
+  name: GMIM Rut Woloan Satu
+  wilayah: Tomohon II
+- id: gmim-baitel-wailan
+  name: GMIM Baitel Wailan
+  wilayah: Kakaskasen
+- id: gmim-kakaskasen-eben-haezer
+  name: GMIM Kakaskasen Eben Haezer
+  wilayah: Kakaskasen
+- id: gmim-bukit-moria-malalayang
+  name: GMIM Bukit Moria Malalayang
+  wilayah: Manado Malalayang Timur
+- id: gmim-sion-woloan
+  name: GMIM Sion Woloan
+  wilayah: Tomohon II
+- id: gmim-pniel-liwutung
+  name: GMIM Pniel Liwutung
+  wilayah: Pasan
+- id: gmim-pniel-kayawu
+  name: GMIM Pniel Kayawu
+  wilayah: Kakaskasen
+
+# Vocal Group Seri B (13 baru)
+- id: gmim-humilir-wawali-pasan
+  name: GMIM Humilir Wawali Pasan
+  wilayah: Ratahan
+- id: gmim-nafiri-bitung
+  name: GMIM Nafiri Bitung
+  wilayah: Bitung I
+- id: gmim-alfa-omega-baru-rinegetan
+  name: GMIM Alfa Omega Baru Rinegetan
+  wilayah: Tondano II
+- id: gmim-yohanes-teling-atas
+  name: GMIM Yohanes Teling Atas
+  wilayah: Manado Teling
+- id: gmim-damai-bukit-moria-singkil
+  name: GMIM Damai Bukit Moria Singkil
+  wilayah: Manado Wawonasa Kombos
+- id: gmim-bukit-kalvari-air-hujan
+  name: GMIM Bukit Kalvari Air Hujan
+  wilayah: Bitung XIII
+- id: gmim-zaitun-talikuran
+  name: GMIM Zaitun Talikuran
+  wilayah: Remboken
+- id: gmim-bukit-sion-mapanget
+  name: GMIM Bukit Sion Mapanget
+  wilayah: Mapanget II
+- id: gmim-sobat-kristus
+  name: GMIM Sobat Kristus
+  wilayah: Manado Barat Daya
+- id: gmim-dalo-su-ruata-kombos-timur
+  name: GMIM Dalo Su Ruata Kombos Timur
+  wilayah: Manado Wawonasa Kombos
+- id: gmim-eben-haezer-manembo-nembo
+  name: GMIM Eben Haezer Manembo-Nembo
+  wilayah: Bitung XI
+- id: gmim-sion-eleos
+  name: GMIM Sion Eleos
+  wilayah: Tomohon II
+- id: gmim-imanuel-ranowangko-ii
+  name: GMIM Imanuel Ranowangko II
+  wilayah: Lembean Kombi
+- id: gmim-betel-kembuan
+  name: GMIM Betel Kembuan
+  wilayah: Tondano IV
+- id: gmim-sion-winangun
+  name: GMIM Sion Winangun
+  wilayah: Manado Winangun
+
+# Vocal Group Seri A (16 baru)
+- id: gmim-tasik-wangurer
+  name: GMIM Tasik Wangurer
+  wilayah: Bitung VIII
+- id: gmim-yerusalem-batukota
+  name: GMIM Yerusalem Batukota
+  wilayah: Manado Barat Daya
+- id: gmim-getsemani-perum-rizky-kolongan-tetempangan
+  name: GMIM Getsemani Perum Rizky Kolongan Tetempangan
+  wilayah: Kalawat III
+- id: gmim-bukit-sion-airmadidi-atas
+  name: GMIM Bukit Sion Airmadidi Atas
+  wilayah: Airmadidi III
+- id: gmim-nazareth-talikuran
+  name: GMIM Nazareth Talikuran
+  wilayah: Sonder I
+- id: gmim-syalom-dimembe
+  name: GMIM Syalom Dimembe
+  wilayah: Dimalak
+- id: gmim-solafide-kali
+  name: GMIM Solafide Kali
+  wilayah: Pineleng
+- id: gmim-marturia-roong
+  name: GMIM Marturia Roong
+  wilayah: Tondano II
+- id: gmim-bukit-sion-taas-tikala-baru
+  name: GMIM Bukit Sion Taas Tikala Baru
+  wilayah: Manado Timur IV
+- id: gmim-bukit-sinai-woloan
+  name: GMIM Bukit Sinai Woloan
+  wilayah: Tomohon II
+- id: gmim-exodus-watuliney
+  name: GMIM Exodus Watuliney
+  wilayah: Belang
+- id: gmim-imanuel-ranowangko
+  name: GMIM Imanuel Ranowangko
+  wilayah: Tanawangko II
+- id: gmim-el-roi-dimembe
+  name: GMIM El Roi Dimembe
+  wilayah: Dimalak
+- id: gmim-bukit-karmel-mapanget
+  name: GMIM Bukit Karmel Mapanget
+  wilayah: Mapanget II
+- id: gmim-sion-tumaluntung
+  name: GMIM Sion Tumaluntung
+  wilayah: Minawerot I
+- id: gmim-sentrum-tatelu-warukapas
+  name: GMIM Sentrum Tatelu Warukapas
+  wilayah: Tatelu
+
+# Youth Singer Male & Female (6 baru)
+- id: gmim-baitani-walantakan
+  name: GMIM Baitani Walantakan
+  wilayah: Langowan IV
+- id: gmim-genesaret-watutumou-permai
+  name: GMIM Genesaret Watutumou Permai
+  wilayah: Kalawat III
+- id: gmim-baitani-watudambo
+  name: GMIM Baitani Watudambo
+  wilayah: Minawerot
+- id: gmim-petra-sawangan
+  name: GMIM Petra Sawangan
+  wilayah: Kembes
+- id: gmim-abraham-matungkas
+  name: GMIM Abraham Matungkas
+  wilayah: Dimalak
+- id: gmim-bukit-zaitun-ranomuut
+  name: GMIM Bukit Zaitun Ranomuut
+  wilayah: Manado Timur II

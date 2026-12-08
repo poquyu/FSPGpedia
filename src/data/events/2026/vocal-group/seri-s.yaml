@@ -1,0 +1,94 @@
+edition: 2026
+category: vocal-group
+seri: S
+dates: "22 November 2026"
+venue:
+  jemaat: GMIM Bukit Moria Rurukan
+  wilayah: Tomohon V
+notes: "Dewan Juri: Djendri Pangalila (Juri 1), Dodi Samalo (Juri 2), David Bimbanaung (Juri 3); Inspektur Pertandingan: Pnt. Hanndy Lengkong, S.Pd."
+results:
+  - nomor_urut: 9
+    jemaat_id: gmim-eben-haezer-bumi-beringin
+    score: 88.751
+    jury_scores: [88.760, 88.738, 88.755]
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-pinaesaan-griya-paniki-indah
+    score: 88.734
+    jury_scores: [88.735, 88.736, 88.732]
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-imanuel-passo
+    score: 88.480
+    jury_scores: [88.480, 88.485, 88.475]
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-kalvari-pineleng
+    score: 88.460
+    jury_scores: [88.460, 88.462, 88.458]
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-musafir-sukur
+    score: 88.356
+    jury_scores: [88.355, 88.368, 88.345]
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-syalom-toungkuramber
+    score: 88.345
+    jury_scores: [88.345, 88.347, 88.342]
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-rut-suwaan
+    score: 88.275
+    jury_scores: [88.272, 88.283, 88.270]
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-bukit-moria-rike
+    score: 88.255
+    jury_scores: [88.255, 88.256, 88.254]
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-bukit-moria-tikala-baru
+    score: 88.215
+    jury_scores: [88.215, 88.217, 88.214]
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-bukit-hermon-malalayang
+    score: 88.195
+    jury_scores: [88.195, 88.200, 88.190]
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-solafide-tinoor
+    score: 88.050
+    jury_scores: [88.050, 88.075, 88.025]
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-syalom-dendengan-dalam
+    score: 88.022
+    jury_scores: [88.050, 88.000, 88.015]
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-viadolorosa-kairagi-ii
+    score: 87.878
+    jury_scores: [87.890, 87.853, 87.892]
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-betlehem-tataaran-ii
+    score: 87.853
+    jury_scores: [87.860, 87.854, 87.845]
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-tiberias-kiniar
+    score: 87.817
+    jury_scores: [87.799, 87.850, 87.801]
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-imanuel-koya
+    score: 87.498
+    jury_scores: [87.495, 87.500, 87.498]
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-eben-haezer-suwaan
+    score: 86.295
+    jury_scores: [86.290, 86.301, 86.295]
+    status: active

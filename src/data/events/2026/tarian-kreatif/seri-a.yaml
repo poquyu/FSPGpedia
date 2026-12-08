@@ -1,0 +1,74 @@
+edition: 2026
+category: tarian-kreatif
+seri: A
+dates: "21 November 2026"
+venue:
+  jemaat: GMIM Elim Suluan
+  wilayah: Tomohon V
+notes: "Dewan Juri: Natasha M.M. Palar (Juri I), Gladys E. Schramm (Juri II), Fernando Y. Ratumbanua (Juri III); Inspektur Pertandingan: Shevchenko J. Sundah, S.H. Pada berita acara resmi tercatat sebagai Tarian Rohani Seri A."
+results:
+  - nomor_urut: 13
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    score: 87.162
+    jury_scores: [87.000, 87.100, 87.387]
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-solagratia-tikala
+    score: 86.956
+    jury_scores: [87.000, 86.800, 87.068]
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-betel-sario
+    score: 86.562
+    jury_scores: [86.375, 86.780, 86.531]
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-imanuel-wanea
+    score: 86.539
+    jury_scores: [86.750, 86.775, 86.093]
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-sion-perak-sorong
+    score: 86.092
+    jury_scores: [85.875, 86.500, 85.906]
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-logos-kilu-permai
+    score: 86.042
+    jury_scores: [85.750, 86.750, 85.625]
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-betlehem-tataaran-ii
+    score: 86.006
+    jury_scores: [86.375, 86.050, 85.593]
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-getsemani-teling-bawah
+    score: 85.983
+    jury_scores: [86.750, 85.700, 85.500]
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-imanuel-kamangta
+    score: 85.783
+    jury_scores: [85.250, 85.100, 86.000]
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-getsemani-paal-iv
+    score: 85.781
+    jury_scores: [85.875, 85.950, 85.518]
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-walinouw-tumaluntung
+    score: 85.631
+    jury_scores: [86.250, 85.125, 85.518]
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-efrata-kanonang
+    score: 85.180
+    jury_scores: [85.125, 85.010, 85.406]
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-torsina-tumumpa
+    score: 85.004
+    jury_scores: [85.000, 85.500, 85.012]
+    status: active

@@ -24,6 +24,12 @@ const eventResultSchema = z.object({
   jemaat_id: z.string(),
   team: z.string().optional(),
   round_reached: z.string().optional(),
+  /** Youth Singer: Putra / Putri grouping (ranked separately) */
+  group: z.enum(['Putra', 'Putri']).optional(),
+  /** Youth Singer: participant (singer) name */
+  peserta: z.string().optional(),
+  prelim_no: z.number().int().positive().optional(),
+  prelim_score: z.number().optional(),
   pelatih: z.string().optional(),
   score: z.number().nullable(),
   status: z.enum(['active', 'dna', 'absent']),
@@ -78,6 +84,16 @@ const stageAnnouncementSchema = z.object({
   time: z.string(),
 });
 
+const preliminaryEntrySchema = z.object({
+  no: z.number().int().positive(),
+  session: z.string(),
+  group: z.enum(['Putra', 'Putri']).optional(),
+  jemaat_id: z.string(),
+  team: z.string().optional(),
+  score: z.number(),
+  qualified: z.boolean().optional(),
+});
+
 const events = defineCollection({
   loader: glob({ pattern: '**/*.yaml', base: './src/data/events' }),
   schema: z.object({
@@ -97,6 +113,8 @@ const events = defineCollection({
     venue: z.object({
       jemaat: z.string(),
       wilayah: z.string(),
+      location: z.string().optional(),
+      maps_url: z.string().url().optional(),
     }),
     format: z.enum(['table', 'bracket']).optional(),
     score_unit: z.string().optional(),
@@ -106,6 +124,7 @@ const events = defineCollection({
     announcements: z.array(stageAnnouncementSchema).optional(),
     participants: z.array(eventParticipantSchema).optional(),
     rounds: eventRoundsSchema.optional(),
+    preliminary: z.array(preliminaryEntrySchema).optional(),
     results: z.array(eventResultSchema),
   }),
 });

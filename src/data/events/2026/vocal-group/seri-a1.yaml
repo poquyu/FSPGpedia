@@ -5,6 +5,11 @@ dates: "22 November 2026"
 venue:
   jemaat: GMIM Bait-El Kamasi
   wilayah: Tomohon Sentrum
+  location: Gedung Gereja
+links:
+  instagram:
+    label: "@panlokfspg_baitelkamasi"
+    url: "https://www.instagram.com/panlokfspg_baitelkamasi/"
 results:
   - nomor_urut: 3
     jemaat_id: gmim-betlehem-tataaran-i

@@ -15,6 +15,7 @@ import {
   formatScore,
   getPlacementBadge,
 } from '../lib/stats';
+import { PANDUAN_2026 } from '../lib/panduan';
 
 const jemaatEntries = await getCollection('jemaat');
 const eventEntries = await getCollection('events');
@@ -67,6 +68,8 @@ for (const entry of eventEntries) {
       const placement = getPlacementBadge(row.round_reached);
       const pts = row.score !== null ? formatScore(row.score, computed.scoreUnit) : '';
       badgeText = [placement?.label, pts].filter(Boolean).join(' · ');
+    } else if (computed.isGrouped && row.rank !== null) {
+      badgeText = `${row.group ?? ''} #${row.rank} · ${formatScore(row.score, computed.scoreUnit)}`.trim();
     } else if (row.rank !== null) {
       badgeText = `#${row.rank} · ${formatScore(row.score, computed.scoreUnit)}`;
     }
@@ -118,14 +121,15 @@ const totalWilayah = new Set(jemaatEntries.map((j) => j.data.wilayah)).size;
 const categoryCards2026 = CATEGORIES.map((cat) => {
   const tiers = cat.tiers.map((tier) => {
     const computed = computedByKey.get(`${cat.slug}:${tier.code}`);
+    const officialTier = PANDUAN_2026[cat.slug]?.tiers[tier.code];
     return {
       ...tier,
       hasData: Boolean(computed),
       isBracket: computed?.isBracket ?? false,
       count: computed?.stats.total_participants ?? 0,
       teams: computed?.stats.total_teams ?? null,
-      venue: computed?.event.venue.jemaat ?? null,
-      wilayah: computed?.event.venue.wilayah ?? null,
+      venue: computed?.event.venue.jemaat ?? officialTier?.hostJemaat ?? null,
+      wilayah: computed?.event.venue.wilayah ?? officialTier?.hostWilayah ?? null,
     };
   });
 
@@ -164,7 +168,7 @@ const competitionSearchIndex: SearchCompetition[] = categoryCards2026.flatMap(
         ? [tier.venue, tier.wilayah ? `Wilayah ${tier.wilayah}` : '']
             .filter(Boolean)
             .join(' · ')
-        : 'Belum ada data';
+        : [tier.venue, 'Belum ada data hasil'].filter(Boolean).join(' · ');
       const badge = tier.hasData
         ? tier.teams !== null
           ? `${tier.count} Jemaat · ${tier.teams} Tim`

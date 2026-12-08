@@ -5,6 +5,18 @@ dates: "20–22 November 2026"
 venue:
   jemaat: GMIM Bukit Zaitun Kumelembuai
   wilayah: Tomohon V
+  location: Gedung Gereja
+links:
+  instagram:
+    label: "@panlokfspgsmallchoir2026"
+    url: "https://www.instagram.com/panlokfspgsmallchoir2026/"
+  livestreams:
+    - label: "20 Nov"
+      url: "https://www.youtube.com/watch?v=KzIjqGkw4-U"
+    - label: "21 Nov"
+      url: "https://www.youtube.com/watch?v=8L4FqJ1Gzu4"
+    - label: "22 Nov"
+      url: "https://www.youtube.com/watch?v=ierqpf6JoMo"
 results:
   - nomor_urut: 1
     jemaat_id: gmim-nafiri-pangolombian

@@ -5,24 +5,34 @@ dates: "20 November 2026"
 venue:
   jemaat: GMIM Baitani Matani
   wilayah: Tomohon I
+  location: Gedung Gereja
+links:
+  instagram:
+    label: "@panlokfspg_baitanimatani"
+    url: "https://www.instagram.com/panlokfspg_baitanimatani/"
+  livestreams:
+    - label: "20 Nov (Part 1)"
+      url: "https://www.youtube.com/watch?v=xGadnp3IDeI"
+    - label: "20 Nov (Part 2)"
+      url: "https://www.youtube.com/watch?v=FN3h2hunwII"
 results:
-  - nomor_urut: null
+  - nomor_urut: 19
     jemaat_id: gmim-zaitun-karoweru
     score: 85.896
     status: active
-  - nomor_urut: null
+  - nomor_urut: 18
     jemaat_id: gmim-betlehem-tataaran-ii
     score: 85.848
     status: active
-  - nomor_urut: null
+  - nomor_urut: 20
     jemaat_id: gmim-sion-taraitak
     score: 85.555
     status: active
-  - nomor_urut: 5
+  - nomor_urut: 10
     jemaat_id: gmim-kinamang-kamanga
     score: 85.359
     status: active
-  - nomor_urut: 4
+  - nomor_urut: 9
     jemaat_id: gmim-eben-haezer-paslaten
     score: 85.313
     status: active
@@ -34,7 +44,7 @@ results:
     jemaat_id: gmim-eben-haezer-tombasian-bawah
     score: 85.184
     status: active
-  - nomor_urut: 3
+  - nomor_urut: 8
     jemaat_id: gmim-syalom-paniki-atas
     score: 85.091
     status: active
@@ -50,11 +60,11 @@ results:
     jemaat_id: gmim-pniel-bahu
     score: 84.239
     status: active
-  - nomor_urut: null
+  - nomor_urut: 22
     jemaat_id: gmim-imanuel-koka
     score: 83.795
     status: active
-  - nomor_urut: 1
+  - nomor_urut: 6
     jemaat_id: gmim-baitel-ritey
     score: 83.738
     status: active
@@ -62,7 +72,7 @@ results:
     jemaat_id: gmim-imanuel-koya
     score: 83.709
     status: active
-  - nomor_urut: null
+  - nomor_urut: 16
     jemaat_id: gmim-viadolorosa-kairagi-ii
     score: 83.677
     status: active
@@ -70,11 +80,11 @@ results:
     jemaat_id: gmim-sion-tompaso-ii
     score: 83.589
     status: active
-  - nomor_urut: null
+  - nomor_urut: 21
     jemaat_id: gmim-eirene-kema-i
     score: 83.385
     status: active
-  - nomor_urut: 2
+  - nomor_urut: 7
     jemaat_id: gmim-bukit-karmel-kakenturan
     score: 83.371
     status: active
@@ -86,7 +96,7 @@ results:
     jemaat_id: gmim-efrata-kolongan-tetempangan
     score: 83.089
     status: active
-  - nomor_urut: null
+  - nomor_urut: 17
     jemaat_id: gmim-imanuel-bahu
     score: 82.905
     status: active

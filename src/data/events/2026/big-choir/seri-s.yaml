@@ -5,6 +5,14 @@ dates: "22 November 2026"
 venue:
   jemaat: GMIM Maranatha Paslaten
   wilayah: Tomohon I
+  location: Gedung Gereja
+links:
+  instagram:
+    label: "@panlokfspg_maranathapaslaten"
+    url: "https://www.instagram.com/panlokfspg_maranathapaslaten/"
+  livestreams:
+    - label: "22 Nov (Seri S)"
+      url: "https://www.youtube.com/watch?v=T-te0hsF10M"
 results:
   - nomor_urut: 7
     jemaat_id: gmim-bethesda-ranotana

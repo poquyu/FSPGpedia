@@ -5,6 +5,15 @@ dates: "24–25 November 2026"
 venue:
   jemaat: GMIM Elim Kolongan
   wilayah: Tomohon I
+  location: Wale Syalom
+  maps_url: "https://maps.app.goo.gl/8icJ4bEQXiWQg9oY8"
+links:
+  instagram:
+    label: "@fspg2026_smallchoira1s"
+    url: "https://www.instagram.com/fspg2026_smallchoira1s/"
+  livestreams:
+    - label: "Livestream Seri S"
+      url: "https://www.youtube.com/watch?v=sU-sxVuZmqU"
 results:
   - nomor_urut: 11
     jemaat_id: gmim-logos-kilu-permai

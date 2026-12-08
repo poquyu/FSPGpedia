@@ -1,0 +1,643 @@
+edition: 2026
+category: youth-singer
+seri: Umum
+dates: "21–22 November 2026"
+venue:
+  jemaat: GMIM Elohim Kolongan Satu
+  wilayah: Tomohon I
+  location: Gedung Gereja
+links:
+  instagram:
+    label: "@panlokfspg_elohimkolongansatu"
+    url: "https://www.instagram.com/panlokfspg_elohimkolongansatu/"
+notes: "Babak Final (10 Besar Putra & 10 Besar Putri) dilaksanakan pada 22 November 2026. Tabel utama menampilkan hasil Final 10 Besar Putra dan 10 Besar Putri; daftar nilai babak Penyisihan Sesi 1–4 yang teridentifikasi Putra/Putri tersimpan pada field preliminary (sekitar 36 peserta non-finalis pada postingan Sesi 1–4 belum memiliki label Putra/Putri karena daftar Nomor Urut berada di Instagram Story Highlight yang memerlukan login)."
+results:
+  # 10 Besar Putra (Final)
+  - nomor_urut: null
+    group: Putra
+    jemaat_id: gmim-baitani-walantakan
+    team: A
+    round_reached: Final (Juara 1)
+    prelim_no: 85
+    prelim_score: 88.863
+    score: 88.803
+    status: active
+  - nomor_urut: null
+    group: Putra
+    jemaat_id: gmim-bukit-moria-rike
+    team: B
+    round_reached: Final (Juara 2)
+    prelim_no: 71
+    prelim_score: 88.196
+    score: 88.713
+    status: active
+  - nomor_urut: null
+    group: Putra
+    jemaat_id: gmim-genesaret-watutumou-permai
+    round_reached: Final (Juara 3)
+    prelim_no: 3
+    prelim_score: 87.910
+    score: 88.632
+    status: active
+  - nomor_urut: null
+    group: Putra
+    jemaat_id: gmim-bethesda-ranotana
+    team: A
+    round_reached: Final (Peringkat 4)
+    prelim_no: 8
+    prelim_score: 90.038
+    score: 88.459
+    status: active
+  - nomor_urut: null
+    group: Putra
+    jemaat_id: gmim-bukit-moria-winangun
+    team: B
+    round_reached: Final (Peringkat 5)
+    prelim_no: 12
+    prelim_score: 89.883
+    score: 88.444
+    status: active
+  - nomor_urut: null
+    group: Putra
+    jemaat_id: gmim-humilir-wawali-pasan
+    team: A
+    round_reached: Final (Peringkat 6)
+    prelim_no: 62
+    prelim_score: 88.167
+    score: 88.340
+    status: active
+  - nomor_urut: null
+    group: Putra
+    jemaat_id: gmim-pinaesaan-griya-paniki-indah
+    team: A
+    round_reached: Final (Peringkat 7)
+    prelim_no: 40
+    prelim_score: 87.986
+    score: 88.053
+    status: active
+  - nomor_urut: null
+    group: Putra
+    jemaat_id: gmim-filadelfia-tinoor
+    round_reached: Final (Peringkat 8)
+    prelim_no: 96
+    prelim_score: 88.139
+    score: 87.973
+    status: active
+  - nomor_urut: null
+    group: Putra
+    jemaat_id: gmim-nazareth-talikuran
+    round_reached: Final (Peringkat 9)
+    prelim_no: 94
+    prelim_score: 88.340
+    score: 87.827
+    status: active
+  - nomor_urut: null
+    group: Putra
+    jemaat_id: gmim-baitani-watudambo
+    team: B
+    round_reached: Final (Peringkat 10)
+    prelim_no: 26
+    prelim_score: 88.113
+    score: 87.825
+    status: active
+
+  # 10 Besar Putri (Final)
+  - nomor_urut: null
+    group: Putri
+    jemaat_id: gmim-rondor-paniki-bawah
+    round_reached: Final (Juara 1)
+    prelim_no: 58
+    prelim_score: 88.435
+    score: 88.641
+    status: active
+  - nomor_urut: null
+    group: Putri
+    jemaat_id: gmim-kinamang-kiawa
+    team: C
+    round_reached: Final (Juara 2)
+    prelim_no: 10
+    prelim_score: 88.270
+    score: 88.450
+    status: active
+  - nomor_urut: null
+    group: Putri
+    jemaat_id: gmim-karunia-sea-satu
+    round_reached: Final (Juara 3)
+    prelim_no: 83
+    prelim_score: 87.834
+    score: 88.393
+    status: active
+  - nomor_urut: null
+    group: Putri
+    jemaat_id: gmim-lotta-pineleng
+    round_reached: Final (Peringkat 4)
+    prelim_no: 33
+    prelim_score: 90.473
+    score: 88.330
+    status: active
+  - nomor_urut: null
+    group: Putri
+    jemaat_id: gmim-moria-towuntu
+    team: B
+    round_reached: Final (Peringkat 5)
+    prelim_no: 20
+    prelim_score: 87.830
+    score: 88.216
+    status: active
+  - nomor_urut: null
+    group: Putri
+    jemaat_id: gmim-paulus-twm
+    round_reached: Final (Peringkat 6)
+    prelim_no: 18
+    prelim_score: 87.890
+    score: 88.207
+    status: active
+  - nomor_urut: null
+    group: Putri
+    jemaat_id: gmim-alfa-omega-kumaraka
+    team: A
+    round_reached: Final (Peringkat 7)
+    prelim_no: 51
+    prelim_score: 88.038
+    score: 88.162
+    status: active
+  - nomor_urut: null
+    group: Putri
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    team: B
+    round_reached: Final (Peringkat 8)
+    prelim_no: 32
+    prelim_score: 88.265
+    score: 87.944
+    status: active
+  - nomor_urut: null
+    group: Putri
+    jemaat_id: gmim-petra-sawangan
+    round_reached: Final (Peringkat 9)
+    prelim_no: 2
+    prelim_score: 88.247
+    score: 87.642
+    status: active
+  - nomor_urut: null
+    group: Putri
+    jemaat_id: gmim-solagratia-tikala
+    round_reached: Final (Peringkat 10)
+    prelim_no: 17
+    prelim_score: 87.872
+    score: 87.097
+    status: active
+
+preliminary:
+  - no: 2
+    session: Sesi 1
+    group: Putri
+    jemaat_id: gmim-petra-sawangan
+    score: 88.247
+    qualified: true
+  - no: 3
+    session: Sesi 1
+    group: Putra
+    jemaat_id: gmim-genesaret-watutumou-permai
+    score: 87.910
+    qualified: true
+  - no: 4
+    session: Sesi 1
+    group: Putri
+    jemaat_id: gmim-damai-sola-fide-uner
+    team: B
+    score: 82.237
+    qualified: false
+  - no: 7
+    session: Sesi 1
+    group: Putri
+    jemaat_id: gmim-bethesda-ranotana
+    team: B
+    score: 85.852
+    qualified: false
+  - no: 8
+    session: Sesi 1
+    group: Putra
+    jemaat_id: gmim-bethesda-ranotana
+    team: A
+    score: 90.038
+    qualified: true
+  - no: 9
+    session: Sesi 1
+    group: Putri
+    jemaat_id: gmim-kinamang-kiawa
+    team: B
+    score: 86.225
+    qualified: false
+  - no: 10
+    session: Sesi 1
+    group: Putri
+    jemaat_id: gmim-kinamang-kiawa
+    team: C
+    score: 88.270
+    qualified: true
+  - no: 11
+    session: Sesi 1
+    group: Putri
+    jemaat_id: gmim-bukit-moria-winangun
+    team: A
+    score: 84.268
+    qualified: false
+  - no: 12
+    session: Sesi 1
+    group: Putra
+    jemaat_id: gmim-bukit-moria-winangun
+    team: B
+    score: 89.883
+    qualified: true
+  - no: 15
+    session: Sesi 1
+    group: Putri
+    jemaat_id: gmim-petra-bitung-karangria
+    team: A
+    score: 85.380
+    qualified: false
+  - no: 17
+    session: Sesi 1
+    group: Putri
+    jemaat_id: gmim-solagratia-tikala
+    score: 87.872
+    qualified: true
+  - no: 18
+    session: Sesi 1
+    group: Putri
+    jemaat_id: gmim-paulus-twm
+    score: 87.890
+    qualified: true
+  - no: 19
+    session: Sesi 1
+    group: Putra
+    jemaat_id: gmim-moria-towuntu
+    team: A
+    score: 82.122
+    qualified: false
+  - no: 20
+    session: Sesi 1
+    group: Putri
+    jemaat_id: gmim-moria-towuntu
+    team: B
+    score: 87.830
+    qualified: true
+  - no: 22
+    session: Sesi 1
+    group: Putri
+    jemaat_id: gmim-zaitun-kiawa
+    team: A
+    score: 84.382
+    qualified: false
+  - no: 23
+    session: Sesi 1
+    group: Putra
+    jemaat_id: gmim-zaitun-kiawa
+    team: B
+    score: 87.390
+    qualified: false
+  - no: 25
+    session: Sesi 1
+    group: Putri
+    jemaat_id: gmim-baitani-watudambo
+    team: A
+    score: 82.800
+    qualified: false
+  - no: 26
+    session: Sesi 1
+    group: Putra
+    jemaat_id: gmim-baitani-watudambo
+    team: B
+    score: 88.113
+    qualified: true
+  - no: 28
+    session: Sesi 1
+    group: Putra
+    jemaat_id: gmim-paulus-kauditan
+    team: A
+    score: 86.851
+    qualified: false
+  - no: 29
+    session: Sesi 1
+    group: Putri
+    jemaat_id: gmim-paulus-kauditan
+    team: B
+    score: 82.000
+    qualified: false
+  - no: 31
+    session: Sesi 2
+    group: Putra
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    team: A
+    score: 83.793
+    qualified: false
+  - no: 32
+    session: Sesi 2
+    group: Putri
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    team: B
+    score: 88.265
+    qualified: true
+  - no: 33
+    session: Sesi 2
+    group: Putri
+    jemaat_id: gmim-lotta-pineleng
+    score: 90.473
+    qualified: true
+  - no: 35
+    session: Sesi 2
+    group: Putri
+    jemaat_id: gmim-abraham-matungkas
+    team: B
+    score: 83.370
+    qualified: false
+  - no: 36
+    session: Sesi 2
+    group: Putra
+    jemaat_id: gmim-abraham-matungkas
+    team: A
+    score: 82.269
+    qualified: false
+  - no: 37
+    session: Sesi 2
+    group: Putri
+    jemaat_id: gmim-bukit-sion-watutumow
+    team: A
+    score: 82.657
+    qualified: false
+  - no: 38
+    session: Sesi 2
+    group: Putri
+    jemaat_id: gmim-bukit-sion-watutumow
+    team: B
+    score: 84.248
+    qualified: false
+  - no: 39
+    session: Sesi 2
+    group: Putri
+    jemaat_id: gmim-bukit-sion-watutumow
+    team: C
+    score: 84.885
+    qualified: false
+  - no: 40
+    session: Sesi 2
+    group: Putra
+    jemaat_id: gmim-pinaesaan-griya-paniki-indah
+    team: A
+    score: 87.986
+    qualified: true
+  - no: 41
+    session: Sesi 2
+    group: Putra
+    jemaat_id: gmim-pinaesaan-griya-paniki-indah
+    team: B
+    score: 83.777
+    qualified: false
+  - no: 42
+    session: Sesi 2
+    group: Putri
+    jemaat_id: gmim-pinaesaan-griya-paniki-indah
+    team: C
+    score: 87.164
+    qualified: false
+  - no: 44
+    session: Sesi 2
+    group: Putra
+    jemaat_id: gmim-zaitun-talikuran
+    team: A
+    score: 84.473
+    qualified: false
+  - no: 45
+    session: Sesi 2
+    group: Putri
+    jemaat_id: gmim-kalvari-pineleng
+    team: A
+    score: 84.343
+    qualified: false
+  - no: 46
+    session: Sesi 2
+    group: Putra
+    jemaat_id: gmim-siloam-dendengan-luar
+    team: A
+    score: 82.217
+    qualified: false
+  - no: 47
+    session: Sesi 2
+    group: Putri
+    jemaat_id: gmim-siloam-dendengan-luar
+    team: B
+    score: 82.525
+    qualified: false
+  - no: 48
+    session: Sesi 2
+    group: Putra
+    jemaat_id: gmim-siloam-dendengan-luar
+    team: C
+    score: 85.643
+    qualified: false
+  - no: 50
+    session: Sesi 2
+    group: Putra
+    jemaat_id: gmim-alfa-omega-kumaraka
+    team: B
+    score: 82.702
+    qualified: false
+  - no: 51
+    session: Sesi 2
+    group: Putri
+    jemaat_id: gmim-alfa-omega-kumaraka
+    team: A
+    score: 88.038
+    qualified: true
+  - no: 54
+    session: Sesi 2
+    group: Putri
+    jemaat_id: gmim-imanuel-tara-tara
+    team: A
+    score: 83.010
+    qualified: false
+  - no: 55
+    session: Sesi 2
+    group: Putra
+    jemaat_id: gmim-imanuel-tara-tara
+    team: B
+    score: 87.360
+    qualified: false
+  - no: 58
+    session: Sesi 2
+    group: Putri
+    jemaat_id: gmim-rondor-paniki-bawah
+    score: 88.435
+    qualified: true
+  - no: 59
+    session: Sesi 2
+    group: Putri
+    jemaat_id: gmim-syalom-dendengan-dalam
+    team: B
+    score: 87.443
+    qualified: false
+  - no: 60
+    session: Sesi 2
+    group: Putra
+    jemaat_id: gmim-syalom-dendengan-dalam
+    team: A
+    score: 84.770
+    qualified: false
+  - no: 61
+    session: Sesi 3
+    group: Putri
+    jemaat_id: gmim-humilir-wawali-pasan
+    team: B
+    score: 83.387
+    qualified: false
+  - no: 62
+    session: Sesi 3
+    group: Putra
+    jemaat_id: gmim-humilir-wawali-pasan
+    team: A
+    score: 88.167
+    qualified: true
+  - no: 63
+    session: Sesi 3
+    group: Putri
+    jemaat_id: gmim-petra-bitung-karangria
+    team: B
+    score: 87.080
+    qualified: false
+  - no: 64
+    session: Sesi 3
+    group: Putra
+    jemaat_id: gmim-sion-teling
+    team: A
+    score: 84.737
+    qualified: false
+  - no: 65
+    session: Sesi 3
+    group: Putri
+    jemaat_id: gmim-sion-teling
+    team: B
+    score: 86.732
+    qualified: false
+  - no: 66
+    session: Sesi 3
+    group: Putra
+    jemaat_id: gmim-kalvari-pineleng
+    team: B
+    score: 82.551
+    qualified: false
+  - no: 67
+    session: Sesi 3
+    group: Putri
+    jemaat_id: gmim-eben-haezer-tombasian-bawah
+    team: A
+    score: 87.093
+    qualified: false
+  - no: 68
+    session: Sesi 3
+    group: Putri
+    jemaat_id: gmim-eben-haezer-tombasian-bawah
+    team: B
+    score: 87.164
+    qualified: false
+  - no: 70
+    session: Sesi 3
+    group: Putra
+    jemaat_id: gmim-bukit-moria-rike
+    team: A
+    score: 84.444
+    qualified: false
+  - no: 71
+    session: Sesi 3
+    group: Putra
+    jemaat_id: gmim-bukit-moria-rike
+    team: B
+    score: 88.196
+    qualified: true
+  - no: 76
+    session: Sesi 3
+    group: Putri
+    jemaat_id: gmim-agape-malendeng
+    team: B
+    score: 84.273
+    qualified: false
+  - no: 77
+    session: Sesi 3
+    group: Putra
+    jemaat_id: gmim-agape-malendeng
+    team: A
+    score: 84.027
+    qualified: false
+  - no: 83
+    session: Sesi 3
+    group: Putri
+    jemaat_id: gmim-karunia-sea-satu
+    score: 87.834
+    qualified: true
+  - no: 84
+    session: Sesi 3
+    group: Putra
+    jemaat_id: gmim-metanoia-wioi
+    team: B
+    score: 82.504
+    qualified: false
+  - no: 85
+    session: Sesi 3
+    group: Putra
+    jemaat_id: gmim-baitani-walantakan
+    team: A
+    score: 88.863
+    qualified: true
+  - no: 88
+    session: Sesi 3
+    group: Putri
+    jemaat_id: gmim-zaitun-talikuran
+    team: B
+    score: 86.633
+    qualified: false
+  - no: 89
+    session: Sesi 3
+    group: Putri
+    jemaat_id: gmim-bukit-zaitun-ranomuut
+    team: B
+    score: 83.305
+    qualified: false
+  - no: 90
+    session: Sesi 3
+    group: Putri
+    jemaat_id: gmim-bukit-zaitun-ranomuut
+    team: C
+    score: 82.005
+    qualified: false
+  - no: 94
+    session: Sesi 4
+    group: Putra
+    jemaat_id: gmim-nazareth-talikuran
+    score: 88.340
+    qualified: true
+  - no: 96
+    session: Sesi 4
+    group: Putra
+    jemaat_id: gmim-filadelfia-tinoor
+    score: 88.139
+    qualified: true
+  - no: 97
+    session: Sesi 4
+    group: Putri
+    jemaat_id: gmim-sion-perak-sorong
+    team: A
+    score: 83.241
+    qualified: false
+  - no: 98
+    session: Sesi 4
+    group: Putri
+    jemaat_id: gmim-sion-perak-sorong
+    team: B
+    score: 81.960
+    qualified: false
+  - no: 99
+    session: Sesi 4
+    group: Putra
+    jemaat_id: gmim-sion-perak-sorong
+    team: C
+    score: 82.735
+    qualified: false

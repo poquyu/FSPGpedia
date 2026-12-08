@@ -20,6 +20,10 @@ export interface RankedResult {
   wilayah: string;
   team?: string;
   round_reached?: string;
+  group?: 'Putra' | 'Putri';
+  peserta?: string;
+  prelim_no?: number;
+  prelim_score?: number;
   pelatih?: string;
   score: number | null;
   status: 'active' | 'dna' | 'absent';
@@ -80,6 +84,7 @@ export interface EventStats {
 export interface ComputedEvent {
   event: EventData;
   isBracket: boolean;
+  isGrouped: boolean;
   scoreUnit?: string;
   results: RankedResult[];
   stageOrder: StageOrderRow[];
@@ -197,6 +202,9 @@ export function computeEventStandings(
   let activeIndex = 0;
   let lastScore: number | null = null;
   let lastRank = 0;
+  // Grouped events (e.g. Youth Singer Putra / Putri) are ranked separately per group.
+  const groupRankState = new Map<string, { index: number; lastScore: number | null; lastRank: number }>();
+  const isGrouped = event.results.some((r) => Boolean(r.group));
 
   const rankedResults: RankedResult[] = sorted.map(({ _idx: _, ...row }) => {
     if (row.status !== 'active' || row.score === null) {
@@ -204,6 +212,17 @@ export function computeEventStandings(
         ...row,
         rank: null,
       };
+    }
+
+    if (isGrouped) {
+      const key = row.group ?? '_';
+      const state = groupRankState.get(key) ?? { index: 0, lastScore: null, lastRank: 0 };
+      state.index += 1;
+      const rank = state.lastScore !== null && row.score === state.lastScore ? state.lastRank : state.index;
+      state.lastScore = row.score;
+      state.lastRank = rank;
+      groupRankState.set(key, state);
+      return { ...row, rank };
     }
 
     activeIndex += 1;
@@ -324,6 +343,7 @@ export function computeEventStandings(
   return {
     event,
     isBracket: bracketMode,
+    isGrouped,
     scoreUnit,
     results: rankedResults,
     stageOrder,

@@ -5,6 +5,14 @@ dates: "21 November 2026"
 venue:
   jemaat: GMIM Maranatha Paslaten
   wilayah: Tomohon I
+  location: Gedung Gereja
+links:
+  instagram:
+    label: "@panlokfspg_maranathapaslaten"
+    url: "https://www.instagram.com/panlokfspg_maranathapaslaten/"
+  livestreams:
+    - label: "21 Nov (Seri B)"
+      url: "https://www.youtube.com/watch?v=0yNwj84XNs0"
 notes: "Nomor urut tampil 5 (GMIM Sion Warembungan) dan 6 (GMIM Imanuel Toraget) mengikuti papan Perolehan Nilai resmi (bertukar dari daftar hasil Technical Meeting)."
 results:
   - nomor_urut: 1

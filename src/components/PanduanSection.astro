@@ -1,0 +1,220 @@
+---
+import type {
+  CategoryPanduan,
+  PanduanSectionBlock,
+  TierOfficialMeta,
+} from '../lib/panduan';
+
+interface Props {
+  year: number;
+  categoryLabel: string;
+  seriLabel: string;
+  isSingleDivision: boolean;
+  panduan: {
+    category: CategoryPanduan;
+    tier: TierOfficialMeta | undefined;
+    generalRules: PanduanSectionBlock;
+    driveUrl: string;
+  };
+}
+
+const { year, categoryLabel, seriLabel, isSingleDivision, panduan } = Astro.props;
+const { category, tier, generalRules, driveUrl } = panduan;
+const sectionHeading = isSingleDivision
+  ? `Panduan Lomba — ${categoryLabel}`
+  : `Panduan Lomba — ${categoryLabel} (${seriLabel})`;
+---
+
+<section
+  id="panduan-lomba"
+  aria-labelledby="heading-panduan"
+  class="w-full min-w-0"
+>
+  <div class="w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+    {/* Header */}
+    <div class="border-b border-slate-200 bg-slate-50/80 px-4 py-3.5 sm:px-5">
+      <div class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 id="heading-panduan" class="text-base font-bold text-slate-900">
+            {sectionHeading}
+          </h2>
+          <p class="mt-0.5 text-xs leading-relaxed text-slate-600">
+            {category.summary}
+          </p>
+        </div>
+        <a
+          href={driveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex shrink-0 self-start sm:self-center items-center gap-1.5 rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-800 hover:border-blue-300 hover:bg-blue-100 transition-colors"
+        >
+          <svg class="h-3.5 w-3.5 shrink-0 text-blue-700" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M4.5 2A1.5 1.5 0 003 3.5v13A1.5 1.5 0 004.5 18h11a1.5 1.5 0 001.5-1.5V7.621a1.5 1.5 0 00-.44-1.06l-4.12-4.122A1.5 1.5 0 0011.378 2H4.5zm2.25 8.5a.75.75 0 000 1.5h6.5a.75.75 0 000-1.5h-6.5zm0 3a.75.75 0 000 1.5h6.5a.75.75 0 000-1.5h-6.5z"
+              clip-rule="evenodd"
+            />
+          </svg>
+          <span>Buku Panduan FSPG {year}</span>
+          <span class="text-[10px] text-blue-600">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="divide-y divide-slate-100">
+      {/* Tier-Specific Highlight + Mandatory Song */}
+      {(tier || category.mandatorySong) && (
+        <div class="grid grid-cols-1 gap-4 p-4 sm:p-5 md:grid-cols-12">
+          {tier && (
+            <div
+              class:list={[
+                'rounded-lg border border-blue-200/80 bg-blue-50/40 p-3.5',
+                category.mandatorySong ? 'md:col-span-7' : 'md:col-span-12',
+              ]}
+            >
+              <h3 class="text-xs font-bold uppercase tracking-wider text-blue-900">
+                {tier.tierHighlightTitle}
+              </h3>
+              <ul class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-700 list-disc pl-4">
+                {tier.tierRules.map((rule) => (
+                  <li>{rule}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {category.mandatorySong && (
+            <div
+              class:list={[
+                'rounded-lg border border-slate-200 bg-slate-50/80 p-3.5',
+                tier ? 'md:col-span-5' : 'md:col-span-12',
+              ]}
+            >
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+                Lagu Wajib
+              </h3>
+              <dl class="mt-2 space-y-1 text-xs">
+                <div class="flex justify-between gap-2">
+                  <dt class="text-slate-500">Judul</dt>
+                  <dd class="font-semibold text-slate-900 text-right">
+                    {category.mandatorySong.title}
+                  </dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-slate-500">Komposer</dt>
+                  <dd class="font-medium text-slate-800 text-right">
+                    {category.mandatorySong.composer}
+                  </dd>
+                </div>
+                {category.mandatorySong.key && (
+                  <div class="flex justify-between gap-2">
+                    <dt class="text-slate-500">Nada Dasar</dt>
+                    <dd class="font-semibold text-slate-900 text-right">
+                      {category.mandatorySong.key}
+                    </dd>
+                  </div>
+                )}
+                <div class="flex justify-between gap-2">
+                  <dt class="text-slate-500">Pemilik</dt>
+                  <dd class="font-medium text-slate-700 text-right">
+                    {category.mandatorySong.owner}
+                  </dd>
+                </div>
+              </dl>
+              {category.mandatorySong.note && (
+                <p class="mt-2 border-t border-slate-200/80 pt-2 text-[11px] leading-relaxed text-slate-600">
+                  {category.mandatorySong.note}
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Official Category Rule Sections */}
+      <div class="divide-y divide-slate-100">
+        {category.sections.map((sec) => (
+          <div class="px-4 py-4 sm:px-5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800">
+              {sec.title}
+            </h3>
+            <ul class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-600 list-disc pl-4 sm:text-[13px]">
+              {sec.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      {/* Registration Fees & Official Prizes */}
+      <div class="grid grid-cols-1 gap-4 bg-slate-50/40 p-4 sm:p-5 md:grid-cols-2">
+        {/* Registration Fees */}
+        <div class="rounded-lg border border-slate-200 bg-white p-3.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+            Biaya Pendaftaran
+          </h3>
+          <dl class="mt-2 divide-y divide-slate-100 text-xs">
+            {category.registrationFees.map((fee) => (
+              <div class="flex items-center justify-between gap-2 py-1.5">
+                <dt class="text-slate-500">{fee.label}</dt>
+                <dd class="font-semibold text-slate-900 tabular-nums text-right">
+                  {fee.amount}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        {/* Prizes */}
+        {tier && tier.prizes.length > 0 && (
+          <div class="rounded-lg border border-slate-200 bg-white p-3.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+              Hadiah Pemenang{isSingleDivision ? '' : ` (${seriLabel})`}
+            </h3>
+            <dl class="mt-2 divide-y divide-slate-100 text-xs">
+              {tier.prizes.map((prize) => (
+                <div class="flex items-center justify-between gap-2 py-1.5">
+                  <dt class="font-semibold text-slate-700 shrink-0">{prize.rank}</dt>
+                  <dd class="font-medium text-slate-900 tabular-nums text-right">
+                    {prize.reward}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+      </div>
+
+      {/* Collapsible Ketentuan Umum FSPG */}
+      <details class="group">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-3 bg-slate-50/70 px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-100/80 transition-colors sm:px-5">
+          <span>{generalRules.title}</span>
+          <span class="inline-flex items-center gap-1 rounded border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold normal-case tracking-normal text-slate-600">
+            <span class="group-open:hidden">Lihat</span>
+            <span class="hidden group-open:inline">Tutup</span>
+            <svg
+              class="h-3.5 w-3.5 text-slate-400 transition-transform group-open:rotate-180"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </span>
+        </summary>
+        <div class="border-t border-slate-100 px-4 py-4 sm:px-5">
+          <ul class="space-y-1.5 text-xs leading-relaxed text-slate-600 list-disc pl-4 sm:text-[13px]">
+            {generalRules.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>

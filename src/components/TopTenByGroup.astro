@@ -1,0 +1,140 @@
+---
+import { formatScore, type RankedResult } from '../lib/stats';
+
+interface Props {
+  results: RankedResult[];
+  scoreUnit?: string;
+  limit?: number;
+}
+
+const { results, scoreUnit, limit = 10 } = Astro.props;
+
+const groups: { key: 'Putra' | 'Putri'; title: string; accent: string; pill: string }[] = [
+  {
+    key: 'Putra',
+    title: '10 Besar Putra',
+    accent: 'border-t-blue-500',
+    pill: 'border-blue-200 bg-blue-50 text-blue-800',
+  },
+  {
+    key: 'Putri',
+    title: '10 Besar Putri',
+    accent: 'border-t-pink-500',
+    pill: 'border-pink-200 bg-pink-50 text-pink-800',
+  },
+];
+
+const rankTone = (rank: number | null) =>
+  rank === 1
+    ? 'bg-amber-100 text-amber-900'
+    : rank === 2
+      ? 'bg-slate-200 text-slate-800'
+      : rank === 3
+        ? 'bg-orange-100 text-orange-900'
+        : 'text-slate-700';
+
+const grouped = groups.map((g) => {
+  const rows = results
+    .filter((r) => r.group === g.key && r.rank !== null)
+    .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))
+    .slice(0, limit);
+  return { ...g, rows };
+});
+---
+
+<section id="sepuluh-besar" aria-labelledby="heading-sepuluh-besar" class="w-full min-w-0">
+  <h2
+    id="heading-sepuluh-besar"
+    class="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-500"
+  >
+    10 Besar Youth Singer
+  </h2>
+  <div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
+    {
+      grouped.map((g) => (
+        <div
+          class:list={[
+            'w-full min-w-0 overflow-hidden rounded-xl border border-slate-200 border-t-4 bg-white shadow-xs',
+            g.accent,
+          ]}
+        >
+          <div class="flex items-center justify-between gap-2 border-b border-slate-200 bg-slate-50/70 px-4 py-3">
+            <h3 class="text-sm font-bold text-slate-900">{g.title}</h3>
+            <span
+              class:list={[
+                'rounded border px-2 py-0.5 text-[11px] font-semibold tabular-nums',
+                g.pill,
+              ]}
+            >
+              {g.rows.length > 0 ? `${g.rows.length} peserta` : 'Belum tersedia'}
+            </span>
+          </div>
+
+          {g.rows.length > 0 ? (
+            <div class="w-full overflow-x-auto">
+              <table class="w-full min-w-[420px] border-collapse text-left text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-slate-200 bg-slate-100/80 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                    <th scope="col" class="w-14 px-3 py-2.5 text-center">#</th>
+                    <th scope="col" class="px-3 py-2.5">Peserta / Jemaat</th>
+                    <th scope="col" class="w-24 px-3 py-2.5 text-right">Nilai</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  {g.rows.map((row) => (
+                    <tr class="hover:bg-slate-50 transition-colors">
+                      <td class="px-3 py-2.5 text-center font-bold tabular-nums">
+                        <span
+                          class:list={[
+                            'inline-flex h-6 min-w-6 items-center justify-center rounded px-1.5 text-xs',
+                            rankTone(row.rank),
+                          ]}
+                        >
+                          {row.rank}
+                        </span>
+                      </td>
+                      <td class="px-3 py-2.5">
+                        {row.peserta && (
+                          <div class="font-semibold text-slate-900">{row.peserta}</div>
+                        )}
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span
+                            class:list={[
+                              row.peserta ? 'text-xs text-slate-600' : 'font-semibold text-slate-900',
+                            ]}
+                          >
+                            {row.jemaat_name}
+                          </span>
+                          {row.team && (
+                            <span class="inline-flex items-center rounded border border-slate-200 bg-slate-100 px-1.5 py-0.25 text-[10px] font-bold text-slate-600">
+                              Tim {row.team}
+                            </span>
+                          )}
+                        </div>
+                        <div class="text-[11px] text-slate-500">Wilayah {row.wilayah}</div>
+                      </td>
+                      <td class="px-3 py-2.5 text-right tabular-nums">
+                        <div class="font-bold text-slate-900">
+                          {formatScore(row.score, scoreUnit)}
+                        </div>
+                        {row.prelim_score !== undefined && (
+                          <div class="text-[10px] text-slate-400">
+                            Penyisihan {formatScore(row.prelim_score, scoreUnit)}
+                          </div>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <div class="px-4 py-8 text-center text-xs text-slate-500">
+              Data {g.title} belum tersedia.
+            </div>
+          )}
+        </div>
+      ))
+    }
+  </div>
+</section>

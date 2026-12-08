@@ -2,6 +2,9 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import EditionNav from '../../../components/EditionNav.astro';
+import LinksPanel from '../../../components/LinksPanel.astro';
+import PanduanSection from '../../../components/PanduanSection.astro';
+import TopTenByGroup from '../../../components/TopTenByGroup.astro';
 import {
   CATEGORIES,
   getCategoryMeta,
@@ -10,6 +13,10 @@ import {
   withBase,
   type CategorySlug,
 } from '../../../lib/constants';
+import {
+  getPanduanForCompetition,
+  resolveVenueLocation,
+} from '../../../lib/panduan';
 import {
   buildJemaatMap,
   computeEventStandings,
@@ -83,6 +90,20 @@ const categoryLabel = categoryMeta?.label ?? categorySlug;
 const isSingleDivision = (categoryMeta?.tiers.length ?? 0) <= 1;
 const seriLabel = tierMeta?.label ?? seriSlug;
 
+const panduan = tierMeta
+  ? getPanduanForCompetition(year, categorySlug, tierMeta.code)
+  : null;
+
+const hostJemaat = computed?.event.venue.jemaat ?? panduan?.tier?.hostJemaat ?? null;
+const hostWilayah = computed?.event.venue.wilayah ?? panduan?.tier?.hostWilayah ?? null;
+const venueLocation = resolveVenueLocation(
+  computed?.event.venue.location ?? panduan?.tier?.location,
+  hostJemaat
+);
+const venueMapsUrl =
+  computed?.event.venue.maps_url ?? panduan?.tier?.mapsUrl ?? null;
+const displayDates = computed?.event.dates ?? panduan?.tier?.dates ?? null;
+
 const pageTitle = isSingleDivision
   ? `FSPG ${year} · ${categoryLabel} — FSPGpedia`
   : `FSPG ${year} · ${categoryLabel} · ${seriLabel} — FSPGpedia`;
@@ -95,7 +116,7 @@ const infoboxHeading = isSingleDivision
   ? `FSPG ${year} · ${categoryLabel}`
   : `FSPG ${year} · ${categoryLabel} (${seriLabel})`;
 
-const podiumEntries = computed
+const podiumEntries = computed && !computed.isGrouped
   ? computed.results.filter((r) => r.rank !== null && r.rank <= 3).slice(0, 3)
   : [];
 
@@ -131,8 +152,10 @@ const placementToneClasses: Record<string, string> = {
   default: 'border-slate-200 bg-slate-100 text-slate-700',
 };
 
-const instagramLink = computed?.event.links?.instagram;
-const livestreamLinks = computed?.event.links?.livestreams ?? [];
+const instagramLink =
+  computed?.event.links?.instagram ?? panduan?.tier?.links?.instagram;
+const livestreamLinks =
+  computed?.event.links?.livestreams ?? panduan?.tier?.links?.livestreams ?? [];
 const announcementsByOrder = new Map(
   (computed?.event.announcements ?? []).map((a) => [a.after_nomor_urut, a])
 );
@@ -207,6 +230,14 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                   class="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
                 >
                   ↓ Daftar Peserta
+                </a>
+              )}
+              {panduan && (
+                <a
+                  href="#panduan-lomba"
+                  class="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
+                >
+                  ↓ Panduan Lomba
                 </a>
               )}
               {computed.stats.total_teams !== null ? (
@@ -328,6 +359,29 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                       {computed.event.venue.wilayah}
                     </dd>
                   </div>
+                  <div class="grid grid-cols-5 gap-2 px-4 py-2.5 items-center">
+                    <dt class="col-span-2 font-semibold text-slate-500">Lokasi Lomba</dt>
+                    <dd class="col-span-3 font-medium text-slate-900 text-right">
+                      {venueMapsUrl ? (
+                        <a
+                          href={venueMapsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={`Buka lokasi ${hostJemaat ?? venueLocation} di Google Maps`}
+                          class="inline-flex items-center justify-end gap-1.5 font-semibold text-blue-700 hover:text-blue-900 hover:underline transition-colors"
+                        >
+                          <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#EA4335" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                            <circle fill="#FFFFFF" cx="12" cy="9" r="2.6" />
+                          </svg>
+                          <span>{venueLocation}</span>
+                          <span class="text-[10px] text-blue-500">↗</span>
+                        </a>
+                      ) : (
+                        venueLocation
+                      )}
+                    </dd>
+                  </div>
                   <div class="grid grid-cols-5 gap-2 px-4 py-2.5">
                     <dt class="col-span-2 font-semibold text-slate-500">Tanggal</dt>
                     <dd class="col-span-3 font-medium text-slate-900 text-right">
@@ -416,84 +470,11 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                 </dl>
               </div>
 
-              {/* Links Panel (Static, no switching tabs) */}
-              <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
-                <div class="border-b border-slate-200 bg-slate-50 px-4 py-2.5">
-                  <span class="text-xs font-bold uppercase tracking-wider text-slate-700">
-                    Tautan &amp; Siaran
-                  </span>
-                </div>
-
-                <div class="divide-y divide-slate-100 text-xs">
-                  {/* Instagram */}
-                  <div class="px-4 py-3">
-                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
-                      Instagram
-                    </div>
-                    {instagramLink?.url ? (
-                      <a
-                        href={instagramLink.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex w-full items-center justify-between gap-2 rounded-lg border border-pink-200 bg-pink-50/50 px-3 py-2 font-semibold text-pink-900 hover:bg-pink-50 transition-colors"
-                      >
-                        <span class="truncate">{instagramLink.label}</span>
-                        <span class="shrink-0 text-[11px] text-pink-700">↗</span>
-                      </a>
-                    ) : instagramLink?.label ? (
-                      <div class="inline-flex w-full items-center justify-between gap-2 rounded-lg border border-pink-200/80 bg-pink-50/40 px-3 py-2 font-semibold text-pink-900">
-                        <span class="truncate">{instagramLink.label}</span>
-                        <span class="shrink-0 text-[10px] font-medium text-pink-700/80">IG</span>
-                      </div>
-                    ) : (
-                      <div class="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-500">
-                        Belum ada tautan Instagram.
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Livestream Links (Multiple Supported) */}
-                  <div class="px-4 py-3">
-                    <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                        Livestream
-                      </span>
-                      {livestreamLinks.length > 0 && (
-                        <span class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 tabular-nums">
-                          {livestreamLinks.length} siaran
-                        </span>
-                      )}
-                    </div>
-                    {livestreamLinks.length > 0 ? (
-                      <ul class="space-y-1.5">
-                        {livestreamLinks.map((stream) => (
-                          <li>
-                            {stream.url ? (
-                              <a
-                                href={stream.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="inline-flex w-full items-center justify-between gap-2 rounded-lg border border-blue-200 bg-blue-50/50 px-3 py-2 font-semibold text-blue-900 hover:bg-blue-50 transition-colors"
-                              >
-                                <span class="truncate">{stream.label}</span>
-                                <span class="shrink-0 text-[11px] text-blue-700">↗</span>
-                              </a>
-                            ) : (
-                              <div class="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-500">
-                                {stream.label}
-                              </div>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <div class="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-500">
-                        Tautan livestream belum ditambahkan.
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
+              {/* Links Panel (Instagram & Livestream) */}
+              <LinksPanel
+                instagramLink={instagramLink}
+                livestreamLinks={livestreamLinks}
+              />
             </aside>
 
             {/* Left Column: Main Competition Body */}
@@ -1010,6 +991,8 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                     </section>
                   )}
                 </>
+              ) : computed.isGrouped ? (
+                <TopTenByGroup results={computed.results} scoreUnit={computed.scoreUnit} />
               ) : (
                 <>
                   {/* Standard Scored Results Table & Interactive Filter Toolbar */}
@@ -1311,59 +1294,206 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                   </div>
                 </div>
               )}
+
+              {/* Official Buku Panduan Section */}
+              {panduan && (
+                <PanduanSection
+                  year={year}
+                  categoryLabel={categoryLabel}
+                  seriLabel={seriLabel}
+                  isSingleDivision={isSingleDivision}
+                  panduan={panduan}
+                />
+              )}
             </div>
           </div>
         </div>
       ) : (
-        <div class="mx-auto max-w-3xl py-6">
-          {/* Empty / Unpopulated Category or Tier Wiki Notice */}
-          <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
-            <div class="flex items-start gap-4">
-              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 text-slate-500">
-                <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                  <path
-                    fill-rule="evenodd"
-                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z"
-                    clip-rule="evenodd"
-                  />
-                </svg>
+        <div class="space-y-6">
+          {/* Page Title Header */}
+          <div class="flex flex-col gap-2 border-b border-slate-200 pb-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center rounded bg-slate-900 px-2 py-0.5 text-xs font-bold text-white">
+                  FSPG {year}
+                </span>
+                <span class="inline-flex items-center rounded border border-blue-200 bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-800">
+                  {categoryLabel}
+                </span>
+                {!isSingleDivision && (
+                  <span class="inline-flex items-center rounded border border-slate-200 bg-white px-2 py-0.5 text-xs font-semibold text-slate-700">
+                    {seriLabel}
+                  </span>
+                )}
               </div>
-              <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
-                    FSPG {year}
-                  </span>
-                  <span class="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
-                    {categoryLabel}
-                  </span>
-                  {!isSingleDivision && (
-                    <span class="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
-                      {seriLabel}
-                    </span>
-                  )}
-                </div>
-                <h1 class="mt-2.5 text-xl font-bold text-slate-900">
-                  Belum Ada Data
-                </h1>
-                <p class="mt-2 text-sm leading-relaxed text-slate-600">
-                  Hasil lomba untuk kategori <strong class="font-semibold text-slate-800">{displayHeading}</strong> belum ada.
+              <h1 class="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                {displayHeading}
+              </h1>
+              {hostJemaat && (
+                <p class="mt-1 text-xs text-slate-600 sm:text-sm">
+                  <strong class="font-semibold text-slate-800">{hostJemaat}</strong>
+                  {hostWilayah && <> · Wilayah {hostWilayah}</>}
+                  {displayDates && <> · {displayDates}</>}
                 </p>
+              )}
+            </div>
+            {panduan && (
+              <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+                <a
+                  href="#panduan-lomba"
+                  class="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
+                >
+                  ↓ Panduan Lomba
+                </a>
+              </div>
+            )}
+          </div>
 
-                <div class="mt-5 flex flex-wrap items-center gap-2.5">
-                  <a
-                    href={resolveCategoryTierHref(year, 'small-choir', seriSlug)}
-                    class="inline-flex items-center rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700 transition-colors"
-                  >
-                    Lihat Small Choir
-                  </a>
-                  <a
-                    href={withBase('/')}
-                    class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
-                  >
-                    Kembali ke Beranda
-                  </a>
+          <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+            {/* Rekap Kompetisi Infobox from Official Buku Panduan */}
+            {hostJemaat && (
+              <aside
+                aria-label="Rekap Kompetisi"
+                class="order-1 lg:order-2 lg:col-span-4 xl:col-span-3 lg:sticky lg:top-6 space-y-4"
+              >
+                <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+                  <div class="border-b border-slate-200 bg-slate-900 px-4 py-3 text-white">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">
+                      Rekap Kompetisi
+                    </div>
+                    <div class="mt-0.5 text-sm font-bold">
+                      {infoboxHeading}
+                    </div>
+                  </div>
+                  <dl class="divide-y divide-slate-100 text-xs">
+                    <div class="grid grid-cols-5 gap-2 px-4 py-2.5">
+                      <dt class="col-span-2 font-semibold text-slate-500">Jemaat Penyelenggara</dt>
+                      <dd class="col-span-3 font-medium text-slate-900 text-right">
+                        {hostJemaat}
+                      </dd>
+                    </div>
+                    {hostWilayah && (
+                      <div class="grid grid-cols-5 gap-2 px-4 py-2.5">
+                        <dt class="col-span-2 font-semibold text-slate-500">Wilayah</dt>
+                        <dd class="col-span-3 font-medium text-slate-900 text-right">
+                          {hostWilayah}
+                        </dd>
+                      </div>
+                    )}
+                    <div class="grid grid-cols-5 gap-2 px-4 py-2.5 items-center">
+                      <dt class="col-span-2 font-semibold text-slate-500">Lokasi Lomba</dt>
+                      <dd class="col-span-3 font-medium text-slate-900 text-right">
+                        {venueMapsUrl ? (
+                          <a
+                            href={venueMapsUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title={`Buka lokasi ${hostJemaat ?? venueLocation} di Google Maps`}
+                            class="inline-flex items-center justify-end gap-1.5 font-semibold text-blue-700 hover:text-blue-900 hover:underline transition-colors"
+                          >
+                            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                              <path fill="#EA4335" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                              <circle fill="#FFFFFF" cx="12" cy="9" r="2.6" />
+                            </svg>
+                            <span>{venueLocation}</span>
+                            <span class="text-[10px] text-blue-500">↗</span>
+                          </a>
+                        ) : (
+                          venueLocation
+                        )}
+                      </dd>
+                    </div>
+                    {displayDates && (
+                      <div class="grid grid-cols-5 gap-2 px-4 py-2.5">
+                        <dt class="col-span-2 font-semibold text-slate-500">Tanggal</dt>
+                        <dd class="col-span-3 font-medium text-slate-900 text-right">
+                          {displayDates}
+                        </dd>
+                      </div>
+                    )}
+                    {panduan?.tier?.time && (
+                      <div class="grid grid-cols-5 gap-2 px-4 py-2.5">
+                        <dt class="col-span-2 font-semibold text-slate-500">Waktu</dt>
+                        <dd class="col-span-3 font-medium text-slate-700 text-right">
+                          {panduan.tier.time}
+                        </dd>
+                      </div>
+                    )}
+                    <div class="grid grid-cols-5 gap-2 px-4 py-2.5 bg-slate-50/60">
+                      <dt class="col-span-2 font-semibold text-slate-500">Hasil Lomba</dt>
+                      <dd class="col-span-3 font-medium text-slate-500 text-right">
+                        Belum tersedia
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+
+                {/* Links Panel (Instagram & Livestream) */}
+                <LinksPanel
+                  instagramLink={instagramLink}
+                  livestreamLinks={livestreamLinks}
+                />
+              </aside>
+            )}
+
+            {/* Main Column: Empty Notice + Official Panduan */}
+            <div
+              class:list={[
+                'order-2 lg:order-1 w-full min-w-0 space-y-6',
+                hostJemaat ? 'lg:col-span-8 xl:col-span-9' : 'lg:col-span-12',
+              ]}
+            >
+              {/* Empty / Unpopulated Category or Tier Wiki Notice */}
+              <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+                <div class="flex items-start gap-4">
+                  <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 text-slate-500">
+                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path
+                        fill-rule="evenodd"
+                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <h2 class="text-base font-bold text-slate-900">
+                      Belum Ada Data Hasil Lomba
+                    </h2>
+                    <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                      Hasil lomba untuk kategori <strong class="font-semibold text-slate-800">{displayHeading}</strong> belum tersedia. Ketentuan dan panduan resmi pelaksanaan dapat dibaca di bawah ini.
+                    </p>
+
+                    <div class="mt-4 flex flex-wrap items-center gap-2.5">
+                      <a
+                        href={resolveCategoryTierHref(year, 'small-choir', seriSlug)}
+                        class="inline-flex items-center rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700 transition-colors"
+                      >
+                        Lihat Small Choir
+                      </a>
+                      <a
+                        href={withBase('/')}
+                        class="inline-flex items-center rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                      >
+                        Kembali ke Beranda
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
+
+              {/* Youth Singer: 10 Besar Putra & Putri placeholders */}
+              {categorySlug === 'youth-singer' && <TopTenByGroup results={[]} />}
+
+              {/* Official Buku Panduan Section */}
+              {panduan && (
+                <PanduanSection
+                  year={year}
+                  categoryLabel={categoryLabel}
+                  seriLabel={seriLabel}
+                  isSingleDivision={isSingleDivision}
+                  panduan={panduan}
+                />
+              )}
             </div>
           </div>
         </div>

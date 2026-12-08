@@ -1,0 +1,181 @@
+edition: 2026
+category: vocal-group
+seri: B
+dates: "20–21 November 2026"
+venue:
+  jemaat: GMIM Bukit Sion Rurukan
+  wilayah: Tomohon V
+notes: "GMIM Petra Mahakeret (nomor urut 1 pada daftar peserta) tidak tercantum dalam daftar nilai akhir (42 peserta dinilai) sehingga dicatat sebagai status dna."
+results:
+  - nomor_urut: 31
+    jemaat_id: gmim-torsina-tumumpa
+    score: 85.896
+    status: active
+  - nomor_urut: 40
+    jemaat_id: gmim-kinamang-kiawa
+    score: 85.883
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-humilir-wawali-pasan
+    score: 85.755
+    status: active
+  - nomor_urut: 30
+    jemaat_id: gmim-nafiri-bitung
+    score: 85.729
+    status: active
+  - nomor_urut: 22
+    jemaat_id: gmim-alfa-omega-baru-rinegetan
+    score: 85.696
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-yerusalem-tataaran-i
+    score: 85.690
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-sion-tempang
+    score: 85.670
+    status: active
+  - nomor_urut: 23
+    jemaat_id: gmim-yohanes-teling-atas
+    score: 85.669
+    status: active
+  - nomor_urut: 42
+    jemaat_id: gmim-damai-sejahtera-lahendong
+    score: 85.655
+    status: active
+  - nomor_urut: 43
+    jemaat_id: gmim-damai-sola-fide-uner
+    score: 85.650
+    status: active
+  - nomor_urut: 38
+    jemaat_id: gmim-sion-taraitak
+    score: 85.649
+    status: active
+  - nomor_urut: 18
+    jemaat_id: gmim-sion-sentrum-sendangan
+    score: 85.642
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-gloria-taratara
+    score: 85.609
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-damai-bukit-moria-singkil
+    score: 85.575
+    status: active
+  - nomor_urut: 34
+    jemaat_id: gmim-zaitun-kiawa
+    score: 85.562
+    status: active
+  - nomor_urut: 19
+    jemaat_id: gmim-damai-tondegesan
+    score: 85.560
+    status: active
+  - nomor_urut: 37
+    jemaat_id: gmim-imanuel-tatengesan-makalu
+    score: 85.524
+    status: active
+  - nomor_urut: 26
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    score: 85.515
+    status: active
+  - nomor_urut: 41
+    jemaat_id: gmim-syaloom-tondegesan
+    score: 85.503
+    status: active
+  - nomor_urut: 33
+    jemaat_id: gmim-eben-haezar-talikuran
+    score: 85.497
+    status: active
+  - nomor_urut: 32
+    jemaat_id: gmim-bukit-kalvari-air-hujan
+    score: 85.462
+    status: active
+  - nomor_urut: 29
+    jemaat_id: gmim-paulus-twm
+    score: 85.397
+    status: active
+  - nomor_urut: 25
+    jemaat_id: gmim-metanoia-wioi
+    score: 85.256
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-zaitun-talikuran
+    score: 85.250
+    status: active
+  - nomor_urut: 20
+    jemaat_id: gmim-bukit-sion-mapanget
+    score: 85.184
+    status: active
+  - nomor_urut: 36
+    jemaat_id: gmim-sobat-kristus
+    score: 85.173
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-petra-sario-tumpaan
+    score: 85.146
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-daniel-kiawa
+    score: 84.982
+    status: active
+  - nomor_urut: 35
+    jemaat_id: gmim-moria-girian-indah
+    score: 84.931
+    status: active
+  - nomor_urut: 39
+    jemaat_id: gmim-dalo-su-ruata-kombos-timur
+    score: 84.920
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-eben-haezer-manembo-nembo
+    score: 84.690
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-victory-kairagi-weru
+    score: 84.653
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-sion-eleos
+    score: 84.474
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-zaitun-sumalangka
+    score: 84.345
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-imanuel-ranowangko-ii
+    score: 84.327
+    status: active
+  - nomor_urut: 27
+    jemaat_id: gmim-betel-kembuan
+    score: 84.119
+    status: active
+  - nomor_urut: 24
+    jemaat_id: gmim-petra-wangurer-barat
+    score: 84.068
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-sion-winangun
+    score: 83.835
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-imanuel-kinali
+    score: 83.570
+    status: active
+  - nomor_urut: 28
+    jemaat_id: gmim-citra-anugerah-manembo-nembo
+    score: 83.244
+    status: active
+  - nomor_urut: 21
+    jemaat_id: gmim-sion-madidir-ure
+    score: 82.157
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-anugerah-tolok-satu
+    score: 82.143
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-petra-mahakeret
+    score: null
+    status: dna

@@ -5,9 +5,11 @@ dates: "20–22 November 2026"
 venue:
   jemaat: GMIM Kakaskasen Bait-El
   wilayah: Kakaskasen
+  location: Gedung Gereja
 links:
   instagram:
     label: "@panlokfspg.ccpg2026"
+    url: "https://www.instagram.com/panlokfspg.ccpg2026/"
 notes: "Format CCPG menggunakan sistem babak gugur/poin (Perempat Final 9 Besar → Semi Final 3 Besar → Final), bukan nilai paduan suara 0–100. Total terdaftar: 17 jemaat (25 tim). Skor pada podium adalah poin babak Final (pts). Data lengkap daftar peserta dan tiap babak tersimpan pada field participants dan rounds di arsip YAML."
 format: bracket
 score_unit: pts
