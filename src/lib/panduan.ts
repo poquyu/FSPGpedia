@@ -28,6 +28,41 @@ export interface PanduanLinks {
 export const BUKU_PANDUAN_DRIVE_URL_2026 =
   'https://drive.google.com/drive/folders/1cX8Zwcx3Dd-O7s6YHSMfQ916QnHLNhJo';
 
+export interface EditionMetadata {
+  year: number;
+  title: string;
+  theme: string;
+  bibleVerse: string;
+  logoPath: string;
+  logoAlt: string;
+  welcomeText: string;
+  hostRegion: string;
+  hostDetail: string;
+  openingService: string;
+  competitionDates: string;
+  committeeChair: string;
+  kppsLeadership: string;
+  driveUrl: string;
+}
+
+export const EDITION_META_2026: EditionMetadata = {
+  year: 2026,
+  title: 'Festival Seni Pemuda Gereja (FSPG) se-Sinode GMIM 2026',
+  theme: 'Singsingkan Lenganmu, Teruskan Pelayanan',
+  bibleVerse: '1 Korintus 15:58',
+  logoPath: '/images/fspg-2026-logo.png',
+  logoAlt: 'Logo Resmi FSPG GMIM 2026 Tomohon — Singsingkan Lenganmu, Teruskan Pelayanan',
+  welcomeText:
+    '“Karena itu, saudara-saudaraku yang terkasih, berdirilah teguh, jangan goyah, dan giatlah selalu dalam pekerjaan Tuhan! Sebab kamu tahu bahwa dalam persekutuan dengan Tuhan jerih payahmu tidak sia-sia.”',
+  hostRegion: 'Wilayah Tomohon (14 Jemaat Penyelenggara)',
+  hostDetail: 'Tomohon I, Tomohon V, Tomohon Sentrum & Kakaskasen',
+  openingService: 'Minggu, 15 Nov 2026 · 16.00 WITA (GMIM Nazaret Matani)',
+  competitionDates: '20–22 November 2026 (09.00 WITA – selesai)',
+  committeeChair: 'Dkn. Oktavianus P. Mende, SH, M.Kn (Ketua Umum) · Pnt. dr. Elim E. P. Rau, M.Kes (Ketua Harian)',
+  kppsLeadership: 'Pnt. Rio A. J. Dondokambey, B.Sc, MM (Ketua) · Pnt. Fristo Saul, SM (Sekretaris)',
+  driveUrl: BUKU_PANDUAN_DRIVE_URL_2026,
+};
+
 export interface TierOfficialMeta {
   hostJemaat: string;
   hostWilayah: string;
@@ -760,6 +795,173 @@ export const PANDUAN_2026: Record<CategorySlug, CategoryPanduan> = {
     },
   },
 
+  'band-rohani': {
+    officialName: 'Band Rohani',
+    summary:
+      'Festival Band Rohani Pemuda GMIM beranggotakan 3–8 orang dengan durasi panggung 20 menit (termasuk cek sound dan set alat tambahan).',
+    registrationFees: [
+      { label: 'Pendaftaran', amount: 'Rp 250.000 / tumpukan' },
+      { label: 'Tanda Peserta', amount: 'Rp 5.000 / orang' },
+      { label: 'Tanda Official', amount: 'Rp 50.000 / orang' },
+    ],
+    sections: [
+      {
+        title: 'Ketentuan Peserta & Administrasi',
+        items: [
+          'Peserta adalah warga GMIM anggota jemaat pengutus; seluruh verifikasi dilakukan melalui SIT Pemuda GMIM dengan membawa dokumen negara (KTP / Akta Kelahiran) sebagai bukti pendukung.',
+          'Peserta berusia 17–30 tahun (dapat menyertakan 1 remaja <17 tahun atau 1 peserta sesuai kriteria pengecualian; anggota Komisi Pemuda dapat ikut tanpa batasan).',
+          'Jumlah personil minimal 3 orang dan maksimal 8 orang; juri berjumlah 3 orang (ditentukan KPPSG).',
+          'Berkas, profil, dan technical riders dimasukkan 1 minggu sebelum kegiatan FSPG dimulai.',
+          'Dilarang mengonsumsi rokok, miras, atau obat terlarang di area festival serta dilarang mengucapkan ujaran kebencian, menghasut, atau berbau SARA.',
+        ],
+      },
+      {
+        title: 'Teknis Penampilan, Panggung & Waktu',
+        items: [
+          'Durasi naik panggung maksimal 20 menit sudah termasuk cek sound dan set alat tambahan. Overtime tetap dilanjutkan sampai selesai dengan pemotongan nilai 15% dari total nilai.',
+          'Panggilan tampil sebanyak 3 kali; yang belum tampil hingga panggilan ke-3 dipindahkan ke urutan terakhir hari yang sama dengan pemotongan nilai 10%.',
+          'Tidak ada pembatasan genre musik selama relevan dengan musik gereja. Alat musik standar disediakan panitia (drum, bass + amp, gitar + 2 amp, keyboard + amp, mic vokal & backing, 4 monitor, timer LCD); alat tambahan disiapkan peserta.',
+          'Panggung berukuran 6 × 8 m (tinggi minimal 1,5 m) dengan sound system minimal 5.000 watt, lighting memadai, area backstage <50 m, dan area FOH/juri terintegrasi.',
+        ],
+      },
+      {
+        title: 'Kriteria Penilaian, The Best Player & Degradasi',
+        items: [
+          '5 Kriteria Penilaian: Performance (ekspresi visual, interaksi tim, komunikasi penonton, ekspresi musikal), Skill (pemahaman struktur, teknik bermain, setting/produksi sound, konteks musik), Harmonisasi, Aransemen, dan Interpretasi.',
+          'Penilaian diumumkan 10 besar; Juara 1–3 memperoleh hadiah, serta penghargaan khusus The Best Player untuk kategori Vocal, Guitar, Bass, Keyboard, dan Drum.',
+          'Grup band dengan personil sama yang telah menjuarai Juara 1 selama 3 tahun berturut-turut tidak diperkenankan tampil kembali (jemaat tetap bisa mengutus personil berbeda).',
+          'Jika tidak berpartisipasi pada FSPG berjalan, secara otomatis terdegradasi dan diganti sesuai peringkat.',
+        ],
+      },
+    ],
+    tiers: {
+      A: {
+        hostJemaat: 'GMIM Eben Haezer Kaaten',
+        hostWilayah: 'Tomohon I',
+        location: 'Gedung Gereja',
+        mapsUrl:
+          'https://www.google.com/maps/search/?api=1&query=GMIM+Eben+Haezer+Kaaten%2C+Tomohon+Tengah%2C+Sulawesi+Utara',
+        dates: 'Sabtu–Minggu, 21–22 November 2026',
+        time: '09.00 WITA – selesai',
+        tierHighlightTitle: 'Ketentuan Khusus Band Rohani Seri A',
+        tierRules: [
+          'Lagu wajib khusus Seri A: pilihan lagu dari album HOPE Pemuda GMIM.',
+          'Waktu tampil maksimal 20 menit termasuk cek sound & set alat tambahan (overtime -15%).',
+          'Penilaian mencakup 10 Besar, Juara 1–3, serta The Best Player (Vocal, Guitar, Bass, Keyboard, Drum).',
+        ],
+        prizes: [
+          { rank: 'Juara 1', reward: 'Rp 2.000.000 + Piagam + Medali + Trophy' },
+          { rank: 'Juara 2', reward: 'Rp 1.500.000 + Piagam + Medali + Trophy' },
+          { rank: 'Juara 3', reward: 'Rp 1.000.000 + Piagam + Medali + Trophy' },
+        ],
+      },
+      B: {
+        hostJemaat: 'GMIM Eben Haezer Kaaten',
+        hostWilayah: 'Tomohon I',
+        location: 'Gedung Gereja',
+        mapsUrl:
+          'https://www.google.com/maps/search/?api=1&query=GMIM+Eben+Haezer+Kaaten%2C+Tomohon+Tengah%2C+Sulawesi+Utara',
+        dates: 'Sabtu–Minggu, 21–22 November 2026',
+        time: '09.00 WITA – selesai',
+        tierHighlightTitle: 'Ketentuan Khusus Band Rohani Seri B',
+        tierRules: [
+          'Lagu wajib khusus Seri B (pilih salah satu): Obor Pembangunan (Pemuda GMIM, mengacu Buku KLIK) atau Hymne Pemuda (komposer Ronald Pohan).',
+          'Waktu tampil maksimal 20 menit termasuk cek sound & set alat tambahan (overtime -15%).',
+          'Penilaian mencakup 10 Besar, Juara 1–3, serta The Best Player (Vocal, Guitar, Bass, Keyboard, Drum).',
+        ],
+        prizes: [
+          { rank: 'Juara 1', reward: 'Rp 1.750.000 + Piagam + Medali + Trophy' },
+          { rank: 'Juara 2', reward: 'Rp 1.500.000 + Piagam + Medali + Trophy' },
+          { rank: 'Juara 3', reward: 'Rp 1.000.000 + Piagam + Medali + Trophy' },
+        ],
+      },
+    },
+  },
+
+  'teater-rohani': {
+    officialName: 'Teater Rohani',
+    summary:
+      'Pementasan drama rohani Pemuda GMIM (1 kelompok per jemaat) dengan durasi maksimal 90 menit termasuk pasang-bongkar properti di Tomohon Anugrah Hall.',
+    registrationFees: [
+      { label: 'Pendaftaran', amount: 'Rp 350.000 / tumpukan' },
+      { label: 'Tanda Peserta', amount: 'Rp 5.000 / orang' },
+      { label: 'Tanda Official', amount: 'Rp 50.000 / orang' },
+    ],
+    sections: [
+      {
+        title: 'Peserta, Naskah & Administrasi',
+        items: [
+          'Peserta dan official tim adalah anggota Pemuda GMIM yang terdaftar di jemaat pengutus dan wajib membawa dokumen negara (KTP / Akta Kelahiran) pada saat verifikasi sebelum naik panggung.',
+          'Setiap jemaat mengutus 1 kelompok/tim (peserta dan official); BPMJ tidak diperbolehkan mewakili 2 atau lebih kelompok teater.',
+          'Wajib menyiapkan fotokopi naskah sebanyak 4 rangkap dalam map disertai lembar sinopsis naskah dan dasar/refleksi Teologi Alkitabnya, serta daftar pemain, sutradara, penata lampu, dan penata artistik.',
+          'Naskah mencerminkan nuansa teologis, pendidikan, sosial, atau budaya tanpa mengandung unsur politik, SARA, maupun sadisme.',
+          'Peserta wajib melakukan observasi/pengecekan panggung, sound, dan lighting sehari sebelum pelaksanaan, serta tidak menggunakan elemen api berisiko (jika terjadi insiden, grup didiskualifikasi).',
+        ],
+      },
+      {
+        title: 'Pementasan, Durasi & Teknis Panggung',
+        items: [
+          'Setiap kelompok tampil 1 kali dengan durasi maksimal 90 menit termasuk pasang-main-bongkar properti yang dikontrol oleh Inspektur Pertandingan (IP) dengan timer.',
+          'Jika melebihi batas waktu, pementasan tetap dilanjutkan hingga selesai dengan pemotongan 1 poin dari total nilai 3 juri oleh IP.',
+          'Apabila terjadi pemadaman listrik saat pementasan, official berkoordinasi dengan panitia/IP/konsultan untuk memilih melanjutkan dari adegan terakhir atau tampil ulang di urutan akhir dengan timer dari awal.',
+          'Panggilan tampil sebanyak 3 kali sesuai nomor urut; keterlambatan setelah panggilan ke-3 dipindahkan ke urutan paling belakang dengan pengurangan poin (atau diskualifikasi sesuai keputusan teknis).',
+          'Panggung dalam ruangan berukuran standar 6 × 8 m (atau minimal 8 × 8 m menyesuaikan gedung), lantai dan dinding triplek tebal berwarna hitam, tanpa karpet, tanpa plafon, tanpa layar buka-tutup, menggunakan rigging, serta dilengkapi lighting, sound system, AC, dan tenaga medis.',
+        ],
+      },
+      {
+        title: 'Kriteria Penilaian, Penghargaan & Sanksi',
+        items: [
+          'Kriteria penilaian: Landasan Teologi Alkitab, Naskah (kesesuaian tema, bobot isi, ide kreatif), Penyajian (kreativitas, harmonisasi, unity, kewajaran/keserasian), Keaktoran/Pemeranan (penghayatan, teknik vokal, artikulasi, gerak tubuh), serta Penata Artistik (lighting, rias & busana, panggung, optimalisasi properti, musik ilustrasi).',
+          'Penghargaan khusus diberikan bagi Penyaji 1–3, Aktor & Aktris Terbaik, Pembantu Aktor & Aktris Terbaik, Sutradara Terbaik, Naskah Terbaik, Penata Artistik Terbaik, dan Penata Musik Terbaik.',
+          'Peserta, juri, dan panitia dilarang merokok, mabuk, atau membuat keonaran di ruangan pementasan. Pelanggaran ketentuan dikenakan sanksi DISKUALIFIKASI.',
+          'Peserta yang tidak berpartisipasi pada FSPG berjalan secara otomatis terdegradasi dan diganti sesuai peringkat.',
+        ],
+      },
+    ],
+    tiers: {
+      A: {
+        hostJemaat: 'Panitia Pelaksana FSPG 2026',
+        hostWilayah: 'Tomohon I',
+        location: 'Tomohon Anugrah Hall',
+        mapsUrl:
+          'https://www.google.com/maps/search/?api=1&query=Tomohon+Anugerah+Hall%2C+Paslaten+Satu%2C+Tomohon+Timur%2C+Sulawesi+Utara',
+        dates: 'Jumat–Minggu, 20–22 November 2026',
+        time: '09.00 WITA – selesai',
+        tierHighlightTitle: 'Ketentuan Khusus Teater Rohani Seri A',
+        tierRules: [
+          'Diikuti oleh jemaat peserta Teater Rohani Seri A (10 jemaat terdaftar dalam Buku Panduan FSPG 2026).',
+          'Durasi pementasan maksimal 90 menit (termasuk pasang-bongkar properti) di Tomohon Anugrah Hall.',
+          'Wajib menyerahkan 4 rangkap naskah lengkap beserta sinopsis dan dasar/refleksi Teologi Alkitab.',
+        ],
+        prizes: [
+          { rank: 'Juara 1', reward: 'Rp 3.000.000 + Piagam + Medali + Trophy' },
+          { rank: 'Juara 2', reward: 'Rp 2.000.000 + Piagam + Medali + Trophy' },
+          { rank: 'Juara 3', reward: 'Rp 1.000.000 + Piagam + Medali + Trophy' },
+        ],
+      },
+      B: {
+        hostJemaat: 'Panitia Pelaksana FSPG 2026',
+        hostWilayah: 'Tomohon I',
+        location: 'Tomohon Anugrah Hall',
+        mapsUrl:
+          'https://www.google.com/maps/search/?api=1&query=Tomohon+Anugerah+Hall%2C+Paslaten+Satu%2C+Tomohon+Timur%2C+Sulawesi+Utara',
+        dates: 'Jumat–Minggu, 20–22 November 2026',
+        time: '09.00 WITA – selesai',
+        tierHighlightTitle: 'Ketentuan Khusus Teater Rohani Seri B',
+        tierRules: [
+          'Terbuka bagi seluruh kelompok Teater Rohani Seri B (1 tim per jemaat).',
+          'Durasi pementasan maksimal 90 menit (termasuk pasang-bongkar properti) di Tomohon Anugrah Hall.',
+          'Wajib menyerahkan 4 rangkap naskah lengkap beserta sinopsis dan dasar/refleksi Teologi Alkitab.',
+        ],
+        prizes: [
+          { rank: 'Juara 1', reward: 'Rp 2.000.000 + Piagam + Medali + Trophy' },
+          { rank: 'Juara 2', reward: 'Rp 1.500.000 + Piagam + Medali + Trophy' },
+          { rank: 'Juara 3', reward: 'Rp 1.000.000 + Piagam + Medali + Trophy' },
+        ],
+      },
+    },
+  },
+
   'tarian-kreatif': {
     officialName: 'Tarian Rohani (Tarian Kreatif)',
     summary:
@@ -927,6 +1129,71 @@ export const PANDUAN_2026: Record<CategorySlug, CategoryPanduan> = {
         tierRules: [
           'Mengacu pada panduan resmi Rebana & Banners FSPG 2026: 3–5 penari/tim, lagu disediakan panitia (Rebana dan Banners - Bahan Lagu.mp3).',
           'Pelepasan alat dalam koreografi maksimal 2×16 hitungan; penalti alat jatuh/rusak (-25) dan aksesoris jatuh (-15).',
+          'Wajib menyerahkan 3 rangkap sinopsis lengkap beserta hitungan gerakan, dasar firman, dan formasi.',
+        ],
+        prizes: [
+          { rank: 'Juara 1', reward: 'Rp 2.000.000 + Piagam + Medali + Trophy' },
+          { rank: 'Juara 2', reward: 'Rp 1.500.000 + Piagam + Medali + Trophy' },
+          { rank: 'Juara 3', reward: 'Rp 1.000.000 + Piagam + Medali + Trophy' },
+        ],
+      },
+    },
+  },
+
+  banners: {
+    officialName: 'Tarian Banners (Rebana & Banners)',
+    summary:
+      'Lomba tari rohani menggunakan alat Banners (mengacu pada panduan terpadu Rebana & Banners FSPG 2026) dengan 3–5 penari per tim menggunakan lagu yang disediakan panitia.',
+    registrationFees: [
+      { label: 'Pendaftaran', amount: 'Rp 150.000 / tumpukan' },
+      { label: 'Tanda Peserta', amount: 'Rp 5.000 / orang' },
+      { label: 'Tanda Official', amount: 'Rp 50.000 / orang' },
+    ],
+    sections: [
+      {
+        title: 'Ketentuan Peserta, Lagu & Sinopsis',
+        items: [
+          'Setiap peserta hanya boleh terdaftar pada satu tim; setiap jemaat boleh mengutus lebih dari 1 tim.',
+          'Jumlah anggota setiap tim terdiri dari 3–5 orang.',
+          'Lagu disediakan oleh panitia (Rebana dan Banners - Bahan Lagu.mp3); saat tim tampil, audioman wajib didampingi 1 orang official peserta.',
+          'Peserta dapat melepas alat Banners dalam koreografi maksimal 2×16 hitungan (sudah termasuk flashmob atau memegang alat lain selain Rebana/Banners).',
+          'Wajib memasukkan 3 rangkap sinopsis yang memuat: Cover (Nama Tim & Jemaat), Data Anggota Tim, serta Nama-nama gerakan lengkap dengan hitungan, dasar firman, dan formasi gerakan.',
+          'Ukuran panggung 8 × 10 meter atau 6 × 8 meter menyesuaikan kondisi gereja/aula; panggilan tampil 3 kali (masing-masing 15 detik). Gangguan sound system atau listrik padam diulang dari awal tanpa pengurangan poin.',
+        ],
+      },
+      {
+        title: 'Koreografi & Tata Kostum',
+        items: [
+          'Perempuan boleh menari Banners dan laki-laki boleh menari Rebana dengan kostum tetap mengikuti gender masing-masing.',
+          'Pada tim campuran, penari laki-laki dan perempuan dilarang bersentuhan secara fisik.',
+          'Dilarang menggunakan gerakan erotis/tidak sopan, menaiki badan penari lain, atau gerakan akrobatik dan berbahaya.',
+          'Kostum rapi & sopan: perempuan memakai kulot (bukan legging), laki-laki memakai kaos dalam; dilarang pakaian transparan, terlalu pendek (batas 1 jengkal di atas mata kaki), ketat, terbuka di leher/dada, atau memakai manset sebagai kostum utama.',
+          'Rambut laki-laki digunting rapi dan rambut perempuan diikat agar tidak mengganggu fokus menari.',
+        ],
+      },
+      {
+        title: 'Kriteria Penilaian, Penalti Alat & Sanksi',
+        items: [
+          '10 Kriteria Penilaian: Teknik Dasar, Kekompakan, Power, Kreativitas, Tingkat Kesulitan, Ekspresi, Kesempurnaan Gaya, Penguasaan Lagu, Penguasaan Panggung, dan Kostum.',
+          'Penalti peralatan: setiap alat jatuh (-25 poin); aksesoris/atribut/pita/bendera/hiasan kepala/gerincing jatuh (-15 poin); bendera terlepas dari tiang atau bendera terinjak/diinjak (-25 poin).',
+          'Terlambat naik panggung: dipindahkan ke urutan terakhir dan dikurangi 1 poin dari total nilai.',
+          'Kostum/gerakan vulgar dikenakan pengurangan nilai hingga diskualifikasi; penggunaan tarian orang lain tanpa izin (disertai bukti sah) dikenakan diskualifikasi.',
+        ],
+      },
+    ],
+    tiers: {
+      Umum: {
+        hostJemaat: 'GMIM Kuranga Talete II',
+        hostWilayah: 'Tomohon Sentrum',
+        location: 'Gedung Gereja',
+        mapsUrl:
+          'https://www.google.com/maps/search/?api=1&query=GMIM+Kuranga+Talete+Dua%2C+Tomohon+Tengah%2C+Sulawesi+Utara',
+        dates: 'Jumat–Minggu, 20–22 November 2026',
+        time: '09.00 WITA – selesai',
+        tierHighlightTitle: 'Ringkasan Ketentuan Lomba Banners',
+        tierRules: [
+          'Mengacu pada panduan resmi Rebana & Banners FSPG 2026: 3–5 penari/tim, lagu disediakan panitia (Rebana dan Banners - Bahan Lagu.mp3).',
+          'Pelepasan alat dalam koreografi maksimal 2×16 hitungan; penalti alat jatuh/bendera lepas atau terinjak (-25) dan aksesoris jatuh (-15).',
           'Wajib menyerahkan 3 rangkap sinopsis lengkap beserta hitungan gerakan, dasar firman, dan formasi.',
         ],
         prizes: [

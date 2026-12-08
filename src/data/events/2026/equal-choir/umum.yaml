@@ -1,0 +1,133 @@
+edition: 2026
+category: equal-choir
+seri: Umum
+dates: "22 November 2026"
+venue:
+  jemaat: GMIM Nazaret Matani
+  wilayah: Tomohon I
+  location: Gedung Gereja
+links:
+  instagram:
+    label: "@panlokfspg_nazaretmatani2026"
+    url: "https://www.instagram.com/panlokfspg_nazaretmatani2026/"
+  livestreams:
+    - label: "YouTube @Rocksymedia (Streams)"
+      url: "https://www.youtube.com/@Rocksymedia/streams"
+notes: "GMIM Petra Ranomuut (No. Urut 1) terjadwal pada daftar naik panggung namun tidak tercantum pada papan Perolehan Nilai resmi."
+stage_notes: "Waktu ON STAGE sudah termasuk dengan Aksi Penggalangan Dana."
+announcements:
+  - after_nomor_urut: 5
+    label: BREAK
+    time: "20.05 - 20.20"
+  - after_nomor_urut: 12
+    label: PENGUMUMAN HASIL
+    time: "23.15 - 23.30"
+results:
+  - nomor_urut: 1
+    jemaat_id: gmim-petra-ranomuut
+    score: null
+    status: absent
+    stage:
+      persiapan_a: "17.10 - 17.50"
+      meditasi: "17.50 - 18.00"
+      on_stage: "18.00 - 18.25"
+      verifikasi: "18.25"
+  - nomor_urut: 2
+    jemaat_id: gmim-elim-pinaras
+    score: 86.223
+    status: active
+    stage:
+      persiapan_b: "17.35 - 18.15"
+      meditasi: "18.15 - 18.25"
+      on_stage: "18.25 - 18.50"
+      verifikasi: "18.50"
+  - nomor_urut: 3
+    jemaat_id: gmim-yordan-ranotanaweru
+    score: 86.271
+    status: active
+    stage:
+      persiapan_a: "18.00 - 18.40"
+      meditasi: "18.40 - 18.50"
+      on_stage: "18.50 - 19.15"
+      verifikasi: "19.15"
+  - nomor_urut: 4
+    jemaat_id: gmim-baitel-ranoiapo
+    score: 86.150
+    status: active
+    stage:
+      persiapan_b: "18.25 - 19.05"
+      meditasi: "19.05 - 19.15"
+      on_stage: "19.15 - 19.40"
+      verifikasi: "19.40"
+  - nomor_urut: 5
+    jemaat_id: gmim-eben-haezer-tatelu
+    score: 87.405
+    status: active
+    stage:
+      persiapan_a: "18.50 - 19.30"
+      meditasi: "19.30 - 19.40"
+      on_stage: "19.40 - 20.05"
+      verifikasi: "20.05"
+  - nomor_urut: 6
+    jemaat_id: gmim-setia-kudus-pondang
+    score: 87.461
+    status: active
+    stage:
+      persiapan_b: "19.30 - 20.10"
+      meditasi: "20.10 - 20.20"
+      on_stage: "20.20 - 20.45"
+      verifikasi: "20.45"
+  - nomor_urut: 7
+    jemaat_id: gmim-maesa-rumoong-bawah
+    score: 81.897
+    status: active
+    stage:
+      persiapan_a: "19.55 - 20.35"
+      meditasi: "20.35 - 20.45"
+      on_stage: "20.45 - 21.10"
+      verifikasi: "21.10"
+  - nomor_urut: 8
+    jemaat_id: gmim-eben-haezer-woloan
+    score: 87.042
+    status: active
+    stage:
+      persiapan_b: "20.20 - 21.00"
+      meditasi: "21.00 - 21.10"
+      on_stage: "21.10 - 21.35"
+      verifikasi: "21.35"
+  - nomor_urut: 9
+    jemaat_id: gmim-baitlahim-kauneran
+    score: 87.666
+    status: active
+    stage:
+      persiapan_a: "20.45 - 21.25"
+      meditasi: "21.25 - 21.35"
+      on_stage: "21.35 - 22.00"
+      verifikasi: "22.00"
+  - nomor_urut: 10
+    jemaat_id: gmim-alfa-omega-kumaraka
+    score: 87.452
+    status: active
+    stage:
+      persiapan_b: "21.10 - 21.50"
+      meditasi: "21.50 - 22.00"
+      on_stage: "22.00 - 22.25"
+      verifikasi: "22.25"
+  - nomor_urut: 11
+    jemaat_id: gmim-kalvari-tombasian-atas
+    score: 87.825
+    status: active
+    stage:
+      persiapan_a: "21.35 - 22.15"
+      meditasi: "22.15 - 22.25"
+      on_stage: "22.25 - 22.50"
+      verifikasi: "22.50"
+  - nomor_urut: 12
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    score: 87.808
+    status: active
+    stage:
+      persiapan_b: "22.00 - 22.40"
+      meditasi: "22.40 - 22.50"
+      on_stage: "22.50 - 23.15"
+      verifikasi: "23.15"

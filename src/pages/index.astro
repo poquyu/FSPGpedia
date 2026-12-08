@@ -15,7 +15,7 @@ import {
   formatScore,
   getPlacementBadge,
 } from '../lib/stats';
-import { PANDUAN_2026 } from '../lib/panduan';
+import { EDITION_META_2026, PANDUAN_2026 } from '../lib/panduan';
 
 const jemaatEntries = await getCollection('jemaat');
 const eventEntries = await getCollection('events');
@@ -209,11 +209,14 @@ const searchPayload = {
   <section class="border-b border-slate-200 bg-white">
     <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
       <div class="max-w-3xl">
-        <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-          FSPGpedia
+        <p class="text-xs font-semibold uppercase tracking-wider text-blue-700">
+          Syalom · Pemuda GMIM, Obor Pembangunan!
+        </p>
+        <h1 class="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          Selamat Datang di FSPGpedia
         </h1>
         <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-          Arsip hasil lomba, nilai akhir, dan perolehan medali
+          Arsip digital hasil lomba, nilai akhir, jadwal tampil, panduan resmi, dan perolehan medali{' '}
           <strong class="font-semibold text-slate-800">Festival Seni Pemuda Gereja (FSPG) GMIM</strong>.
         </p>
 
@@ -305,6 +308,108 @@ const searchPayload = {
             )
           )
         }
+      </div>
+    </section>
+
+    <!-- Active Edition Spotlight: Logo + Official Metadata -->
+    <section aria-labelledby="heading-fspg-2026-meta">
+      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Official Year Logo -->
+          <div class="flex items-center justify-center border-b border-slate-200 bg-gradient-to-b from-slate-50 to-white p-6 lg:col-span-3 lg:border-b-0 lg:border-r">
+            <img
+              src={withBase(EDITION_META_2026.logoPath)}
+              alt={EDITION_META_2026.logoAlt}
+              width="260"
+              height="414"
+              loading="eager"
+              class="h-44 w-auto object-contain sm:h-52 lg:h-60"
+            />
+          </div>
+
+          <!-- Edition Welcome & Structured Metadata -->
+          <div class="p-5 sm:p-6 lg:col-span-9 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="inline-flex items-center rounded bg-slate-900 px-2 py-0.5 text-xs font-bold text-white">
+                    FSPG {EDITION_META_2026.year}
+                  </span>
+                  <span class="inline-flex items-center rounded border border-pink-200 bg-pink-50 px-2 py-0.5 text-xs font-semibold text-pink-800">
+                    Kota Tomohon
+                  </span>
+                </div>
+                <a
+                  href={EDITION_META_2026.driveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-800 hover:border-blue-300 hover:bg-blue-100 transition-colors"
+                >
+                  <svg class="h-3.5 w-3.5 shrink-0 text-blue-700" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      d="M4.5 2A1.5 1.5 0 003 3.5v13A1.5 1.5 0 004.5 18h11a1.5 1.5 0 001.5-1.5V7.621a1.5 1.5 0 00-.44-1.06l-4.12-4.122A1.5 1.5 0 0011.378 2H4.5zm2.25 8.5a.75.75 0 000 1.5h6.5a.75.75 0 000-1.5h-6.5zm0 3a.75.75 0 000 1.5h6.5a.75.75 0 000-1.5h-6.5z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  <span>Buku Panduan FSPG {EDITION_META_2026.year}</span>
+                  <span class="text-[10px] text-blue-600">↗</span>
+                </a>
+              </div>
+
+              <h2 id="heading-fspg-2026-meta" class="mt-2.5 text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+                {EDITION_META_2026.title}
+              </h2>
+              <p class="mt-1 text-sm font-semibold text-purple-800">
+                “{EDITION_META_2026.theme}”
+                <span class="ml-1.5 text-xs font-medium text-slate-500">({EDITION_META_2026.bibleVerse})</span>
+              </p>
+              <p class="mt-2 text-xs italic leading-relaxed text-slate-600 sm:text-sm">
+                {EDITION_META_2026.welcomeText}
+              </p>
+            </div>
+
+            <dl class="grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 text-xs sm:grid-cols-2 lg:grid-cols-3">
+              <div class="rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2.5">
+                <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  Wilayah Pelaksana
+                </dt>
+                <dd class="mt-1 font-semibold text-slate-900">{EDITION_META_2026.hostRegion}</dd>
+                <dd class="mt-0.5 text-[11px] text-slate-500">{EDITION_META_2026.hostDetail}</dd>
+              </div>
+              <div class="rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2.5">
+                <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  Jadwal Pelaksanaan
+                </dt>
+                <dd class="mt-1 font-semibold text-slate-900">{EDITION_META_2026.competitionDates}</dd>
+                <dd class="mt-0.5 text-[11px] text-slate-500">Pembukaan: {EDITION_META_2026.openingService}</dd>
+              </div>
+              <div class="rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2.5 sm:col-span-2 lg:col-span-1">
+                <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  Cakupan Arsip 2026
+                </dt>
+                <dd class="mt-1 font-semibold text-slate-900 tabular-nums">
+                  {CATEGORIES.length} Kategori Lomba · {events2026.length} Seri Terdata
+                </dd>
+                <dd class="mt-0.5 text-[11px] text-slate-500 tabular-nums">
+                  {jemaatEntries.length} Jemaat · {totalWilayah} Wilayah GMIM
+                </dd>
+              </div>
+              <div class="rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2.5 sm:col-span-1 lg:col-span-2">
+                <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  Panitia Pelaksana
+                </dt>
+                <dd class="mt-1 font-medium text-slate-800">{EDITION_META_2026.committeeChair}</dd>
+              </div>
+              <div class="rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2.5 sm:col-span-1 lg:col-span-1">
+                <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  KPPS GMIM
+                </dt>
+                <dd class="mt-1 font-medium text-slate-800">{EDITION_META_2026.kppsLeadership}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
       </div>
     </section>
 

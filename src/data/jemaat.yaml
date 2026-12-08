@@ -906,3 +906,25 @@
 - id: gmim-bukit-zaitun-ranomuut
   name: GMIM Bukit Zaitun Ranomuut
   wilayah: Manado Timur II
+
+# Band Rohani Seri A & B (3 baru)
+- id: gmim-pniel-watulambot
+  name: GMIM Pniel Watulambot
+  wilayah: Tondano V
+- id: gmim-riedel-wawalintouwan
+  name: GMIM Riedel Wawalintouwan
+  wilayah: Tondano II
+- id: gmim-bukit-zaitun-sea-mitra
+  name: GMIM Bukit Zaitun Sea Mitra
+  wilayah: Sea
+
+# Equal Choir (3 baru)
+- id: gmim-yordan-ranotanaweru
+  name: GMIM Yordan Ranotanaweru
+  wilayah: Manado Selatan I
+- id: gmim-eben-haezer-tatelu
+  name: GMIM Eben Haezer Tatelu
+  wilayah: Tatelu I
+- id: gmim-maesa-rumoong-bawah
+  name: GMIM Maesa Rumoong Bawah
+  wilayah: Amurang II

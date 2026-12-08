@@ -1,0 +1,117 @@
+edition: 2026
+category: band-rohani
+seri: B
+dates: "20 November 2026"
+venue:
+  jemaat: GMIM Eben Haezar Kaaten
+  wilayah: Tomohon I
+stage_notes: "Durasi tampil masing-masing band 20 menit (Jumat, 20 November 2026, pukul 10.30–16.10)."
+results:
+  - nomor_urut: 7
+    jemaat_id: gmim-riedel-wawalintouwan
+    score: 87.93
+    status: active
+    stage:
+      meditasi: "—"
+      on_stage: "13.30 - 13.50"
+      verifikasi: "—"
+  - nomor_urut: 12
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    score: 87.40
+    status: active
+    stage:
+      meditasi: "—"
+      on_stage: "15.30 - 15.50"
+      verifikasi: "—"
+  - nomor_urut: 4
+    jemaat_id: gmim-pniel-watulambot
+    score: 86.80
+    status: active
+    stage:
+      meditasi: "—"
+      on_stage: "11.30 - 11.50"
+      verifikasi: "—"
+  - nomor_urut: 8
+    jemaat_id: gmim-imanuel-leilem
+    score: 81.07
+    status: active
+    stage:
+      meditasi: "—"
+      on_stage: "13.50 - 14.10"
+      verifikasi: "—"
+  - nomor_urut: 3
+    jemaat_id: gmim-nafiri-malalayang
+    score: 80.93
+    status: active
+    stage:
+      meditasi: "—"
+      on_stage: "11.10 - 11.30"
+      verifikasi: "—"
+  - nomor_urut: 11
+    jemaat_id: gmim-musafir-kleak
+    score: 80.40
+    status: active
+    stage:
+      meditasi: "—"
+      on_stage: "15.10 - 15.30"
+      verifikasi: "—"
+  - nomor_urut: 6
+    jemaat_id: gmim-getsemani-teling-bawah
+    team: Tim 2
+    score: 80.37
+    status: active
+    stage:
+      meditasi: "—"
+      on_stage: "13.10 - 13.30"
+      verifikasi: "—"
+  - nomor_urut: 9
+    jemaat_id: gmim-paulus-twm
+    score: 79.33
+    status: active
+    stage:
+      meditasi: "—"
+      on_stage: "14.10 - 14.30"
+      verifikasi: "—"
+  - nomor_urut: 13
+    jemaat_id: gmim-bukit-moria-rike
+    team: Tim 2
+    score: 79.00
+    status: active
+    stage:
+      meditasi: "—"
+      on_stage: "15.50 - 16.10"
+      verifikasi: "—"
+  - nomor_urut: 10
+    jemaat_id: gmim-bukit-moria-rike
+    team: Tim 1
+    score: 78.13
+    status: active
+    stage:
+      meditasi: "—"
+      on_stage: "14.50 - 15.10"
+      verifikasi: "—"
+  - nomor_urut: 5
+    jemaat_id: gmim-betania-mahakeret-timur
+    score: 75.60
+    status: active
+    stage:
+      meditasi: "—"
+      on_stage: "11.50 - 12.10"
+      verifikasi: "—"
+  - nomor_urut: 2
+    jemaat_id: gmim-getsemani-teling-bawah
+    team: Tim 1
+    score: 74.40
+    status: active
+    stage:
+      meditasi: "—"
+      on_stage: "10.50 - 11.10"
+      verifikasi: "—"
+  - nomor_urut: 1
+    jemaat_id: gmim-getsemani-madidir
+    score: 72.33
+    status: active
+    stage:
+      meditasi: "—"
+      on_stage: "10.30 - 10.50"
+      verifikasi: "—"

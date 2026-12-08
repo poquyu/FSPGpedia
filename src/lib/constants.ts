@@ -24,8 +24,11 @@ export interface CategoryMeta {
     | 'vocal-group'
     | 'equal-choir'
     | 'ccpg'
+    | 'band-rohani'
+    | 'teater-rohani'
     | 'tarian-kreatif'
     | 'rebana'
+    | 'banners'
     | 'youth-singer';
   label: string;
   description?: string;
@@ -81,6 +84,24 @@ export const CATEGORIES: readonly CategoryMeta[] = [
     tiers: [TIERS.A, TIERS.B],
   },
   {
+    slug: 'band-rohani',
+    label: 'Band Rohani',
+    description: 'Lomba Band Rohani Pemuda GMIM · Seri A & Seri B',
+    group: 'secondary',
+    divisionLabel: 'Seri',
+    divisionSummary: 'Seri A · B',
+    tiers: [TIERS.A, TIERS.B],
+  },
+  {
+    slug: 'teater-rohani',
+    label: 'Teater Rohani',
+    description: '1 tim/jemaat · Pementasan drama rohani (maks. 90 menit incl. pasang-bongkar)',
+    group: 'secondary',
+    divisionLabel: 'Seri',
+    divisionSummary: 'Seri A · B',
+    tiers: [TIERS.A, TIERS.B],
+  },
+  {
     slug: 'tarian-kreatif',
     label: 'Tarian Kreatif',
     description: '4–6 penari/tim (maks. 2 tim/jemaat) · Tarian kreatif rohani tangan kosong',
@@ -93,6 +114,14 @@ export const CATEGORIES: readonly CategoryMeta[] = [
     slug: 'rebana',
     label: 'Rebana',
     description: '3–5 penari/tim · Rebana & Banners (lagu disediakan panitia)',
+    group: 'secondary',
+    divisionLabel: 'Kategori',
+    tiers: [TIERS.Umum],
+  },
+  {
+    slug: 'banners',
+    label: 'Banners',
+    description: '3–5 penari/tim · Tarian Banners (lagu disediakan panitia)',
     group: 'secondary',
     divisionLabel: 'Kategori',
     tiers: [TIERS.Umum],

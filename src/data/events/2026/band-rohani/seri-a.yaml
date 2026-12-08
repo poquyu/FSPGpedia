@@ -1,0 +1,78 @@
+edition: 2026
+category: band-rohani
+seri: A
+dates: "20 November 2026"
+venue:
+  jemaat: GMIM Eben Haezar Kaaten
+  wilayah: Tomohon I
+notes: "The Best Band Rohani Seri A: Best Vocal — GMIM Bethel Winangun (Female); Best Gitar — GMIM Yarden Singkil Kampung Islam; Best Bass — GMIM Getsemani Sario Kotabaru; Best Keyboard — GMIM Imanuel Bahu; Best Drum — GMIM Yarden Singkil Kampung Islam."
+stage_notes: "Durasi tampil masing-masing band 20 menit (Jumat, 20 November 2026, pukul 16.30–19.50)."
+special_awards:
+  - award: Best Vocal
+    jemaat_id: gmim-bethel-winangun
+    detail: Female
+  - award: Best Gitar
+    jemaat_id: gmim-yarden-singkil-kampung-islam
+  - award: Best Bass
+    jemaat_id: gmim-getsemani-sario-kotabaru
+  - award: Best Keyboard
+    jemaat_id: gmim-imanuel-bahu
+  - award: Best Drum
+    jemaat_id: gmim-yarden-singkil-kampung-islam
+results:
+  - nomor_urut: 2
+    jemaat_id: gmim-yarden-singkil-kampung-islam
+    score: 88.13
+    status: active
+    stage:
+      meditasi: "—"
+      on_stage: "16.50 - 17.10"
+      verifikasi: "—"
+  - nomor_urut: 6
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    score: 82.87
+    status: active
+    stage:
+      meditasi: "—"
+      on_stage: "19.10 - 19.30"
+      verifikasi: "—"
+  - nomor_urut: 4
+    jemaat_id: gmim-betel-sario
+    score: 82.47
+    status: active
+    stage:
+      meditasi: "—"
+      on_stage: "17.30 - 17.50"
+      verifikasi: "—"
+  - nomor_urut: 7
+    jemaat_id: gmim-bukit-zaitun-sea-mitra
+    score: 81.67
+    status: active
+    stage:
+      meditasi: "—"
+      on_stage: "19.30 - 19.50"
+      verifikasi: "—"
+  - nomor_urut: 3
+    jemaat_id: gmim-imanuel-bahu
+    score: 81.67
+    status: active
+    stage:
+      meditasi: "—"
+      on_stage: "17.10 - 17.30"
+      verifikasi: "—"
+  - nomor_urut: 1
+    jemaat_id: gmim-bethel-winangun
+    score: 80.53
+    status: active
+    stage:
+      meditasi: "—"
+      on_stage: "16.30 - 16.50"
+      verifikasi: "—"
+  - nomor_urut: 5
+    jemaat_id: gmim-kalvari-malalayang
+    score: 80.53
+    status: active
+    stage:
+      meditasi: "—"
+      on_stage: "18.50 - 19.10"
+      verifikasi: "—"
