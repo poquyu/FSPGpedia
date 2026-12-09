@@ -32,6 +32,8 @@ const eventResultSchema = z.object({
   prelim_score: z.number().optional(),
   pelatih: z.string().optional(),
   score: z.number().nullable(),
+  /** Manual placement override when score is unavailable (e.g., partial press recaps) */
+  manual_rank: z.number().int().positive().optional(),
   /** Raw jury score prior to +2 Ibadah Pembukaan bonus / technical penalties */
   raw_score: z.number().nullable().optional(),
   /** Whether the congregation attended Ibadah Pembukaan (+2 bonus) */
@@ -130,6 +132,8 @@ const events = defineCollection({
     }),
     format: z.enum(['table', 'bracket']).optional(),
     score_unit: z.string().optional(),
+    /** True when official KPPS recap was not obtained and entries come from partial public sources */
+    is_partial: z.boolean().optional(),
     notes: z.string().optional(),
     links: eventLinksSchema.optional(),
     stage_notes: z.string().optional(),

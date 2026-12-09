@@ -1,0 +1,117 @@
+edition: 2019
+category: vocal-group
+seri: A
+dates: 22–24 Agustus 2019
+venue:
+  jemaat: Wilayah Manado Teling
+  wilayah: Manado Teling
+notes: "Sumber: Hasil Resmi FSPG 2019 Wilayah Manado Teling (KPPS GMIM). Diskualifikasi: GMIM Betlehem Tataaran I (nilai awal 82,36, DISKUALIFIKASI)."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-nafiri-malalayang
+    score: 82.91
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-kamangta
+    score: 82.67
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-tikala-baru
+    score: 82.5
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-musafir-kleak
+    score: 82.49
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-viadolorosa-kairagi-ii
+    score: 82.49
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-betel-sario
+    score: 82.47
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kalvari-malalayang
+    score: 82.44
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-tataaran-i
+    score: null
+    raw_score: 82.36
+    keterangan: DISKUALIFIKASI
+    status: dna
+  - nomor_urut: null
+    jemaat_id: gmim-kanaan-perum-asabri-kolongan
+    score: 82.16
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kinamang-kiawa
+    score: 82.13
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kinamang-kayuwatu
+    score: 82.01
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bait-el-kolongan-mapanget
+    score: 81.58
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-zaitun-kiawa
+    score: 81.48
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-tumpengan-sea
+    score: 81.45
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-griya-kembuan-asri
+    score: 81.44
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-maumbi
+    score: 81.4
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-sion-rurukan
+    score: 81.36
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-syalom-toungkuramber
+    score: 81.33
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezar-talikuran
+    score: 80.75
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-adulam-bumi-nyiur-tingkulu
+    score: 80.71
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bait-el-tanggari
+    score: 80.67
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezer-treman
+    score: 80.41
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-nafiri-bitung
+    score: 80.37
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-sumompo
+    score: 80.34
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kanaan-kulo
+    score: 80.17
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-tiberias-kiniar
+    score: 77.95
+    ibadah_buka: false
+    keterangan: Terlambat Ikut Ibadah Buka (-2 Poin)
+    status: active

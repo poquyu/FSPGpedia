@@ -5,6 +5,8 @@ import CautionNotice from '../components/CautionNotice.astro';
 import {
   CATEGORIES,
   EDITIONS,
+  FEATURED_EDITIONS,
+  OTHER_EDITIONS,
   getCategoryMeta,
   getTierSlugFromCode,
   getTiersForYear,
@@ -149,8 +151,8 @@ const totalWilayah = new Set(
     .filter((w) => w && w !== '—')
 ).size;
 
-// #1: Archive Editions Showcase Cards (2026–2023)
-const editionCards = EDITIONS.map((ed, idx) => {
+// #1: Archive Editions Showcase Cards (featured 2022–2026) & Other fragmented editions (2021)
+const allEditionEntries = EDITIONS.map((ed, idx) => {
   const meta = EDITIONS_META[ed.year];
   const eventCount = eventCountByYear.get(ed.year) ?? 0;
   const catCount =
@@ -167,9 +169,12 @@ const editionCards = EDITIONS.map((ed, idx) => {
   };
 });
 
-// #2: Cross-Year Category Directory (all 14 categories with per-year quick links)
+const editionCards = allEditionEntries.filter((ed) => ed.featured);
+const otherEditionCards = allEditionEntries.filter((ed) => !ed.featured);
+
+// #2: Cross-Year Category Directory (featured editions 2022–2026)
 const crossYearCategories = CATEGORIES.map((cat) => {
-  const yearLinks = EDITIONS.map((ed) => {
+  const yearLinks = FEATURED_EDITIONS.map((ed) => {
     const yearTiers = getTiersForYear(cat.slug, ed.year);
     const populatedTiers = yearTiers.filter((tier) =>
       computedByEditionKey.has(`${ed.year}:${cat.slug}:${tier.code}`)
@@ -215,7 +220,7 @@ interface SearchCompetition {
   searchBlob: string;
 }
 
-const editionSearchItems: SearchCompetition[] = editionCards.map((ed) => ({
+const editionSearchItems: SearchCompetition[] = allEditionEntries.map((ed) => ({
   kind: 'Edisi',
   title: `FSPG ${ed.year} — ${ed.meta.locationBadge}`,
   subtitle: `“${ed.meta.theme}” · ${ed.meta.competitionDates.split('(')[0].trim()}`,
@@ -322,11 +327,11 @@ const searchPayload = {
           </span>
           <span aria-hidden="true" class="text-slate-300">•</span>
           <span>
-            <strong class="font-semibold text-slate-800 tabular-nums">{EDITIONS.length}</strong> Edisi (2022–2026)
+            <strong class="font-semibold text-slate-800 tabular-nums">{FEATURED_EDITIONS.length}</strong> Edisi Utama (2022–2026)
           </span>
           <span aria-hidden="true" class="text-slate-300">•</span>
           <span>
-            <strong class="font-semibold text-slate-800 tabular-nums">{eventEntries.length}</strong> Seri Terdata
+            <strong class="font-semibold text-slate-800 tabular-nums">{eventEntries.filter((e) => !e.data.is_partial).length}</strong> Seri Resmi Terdata
           </span>
         </div>
       </div>
@@ -477,6 +482,53 @@ const searchPayload = {
           ))
         }
       </div>
+
+      {otherEditionCards.length > 0 && (
+        <div class="mt-4 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 shrink-0">
+              Edisi Lainnya
+            </h3>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              {otherEditionCards.map((ed) => (
+                <a
+                  href={ed.href}
+                  class="group flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-2 hover:border-blue-300 hover:bg-blue-50/40 transition-colors"
+                >
+                  {ed.meta.logoPath ? (
+                    <img
+                      src={withBase(ed.meta.logoPath)}
+                      alt={ed.meta.logoAlt ?? `Logo FSPG ${ed.year}`}
+                      width="36"
+                      height="38"
+                      loading="lazy"
+                      class="h-9 w-auto shrink-0 object-contain"
+                    />
+                  ) : (
+                    <div
+                      class:list={[
+                        'flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-gradient-to-br text-[11px] font-black tracking-tight text-white shadow-xs',
+                        ed.meta.accent.crestBg,
+                      ]}
+                    >
+                      {ed.year}
+                    </div>
+                  )}
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-slate-900 group-hover:text-blue-700 tabular-nums">
+                      FSPG {ed.year} · {ed.meta.locationBadge.split('·')[0].trim()}
+                    </div>
+                    <div class="text-[11px] text-slate-500 tabular-nums">
+                      {ed.catCount} Kategori · Buka →
+                    </div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
 
     <!-- 2. Cross-Year Category Directory -->

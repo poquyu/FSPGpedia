@@ -1,0 +1,176 @@
+edition: 2019
+category: tarian-kreatif
+seri: Umum
+dates: 22–24 Agustus 2019
+venue:
+  jemaat: Wilayah Manado Teling
+  wilayah: Manado Teling
+notes: "Sumber: Hasil Resmi FSPG 2019 Wilayah Manado Teling (KPPS GMIM). Tercatat pada dokumen resmi sebagai cabang Tarian Rohani. GMIM Betlehem Kawangkoan Baru tercatat dengan nilai 0,00 (peringkat 0)."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-tataaran-ii
+    score: 87.27
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-zaitun-mahakeret
+    score: 85.87
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-logos-kilu-permai
+    score: 82.87
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-rike
+    score: 82.4
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-musafir-kleak
+    score: 80.85
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-solafide-saptamarga-perkamil
+    score: 80.67
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kharisma-buha-manado
+    score: 80
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-salem-katinggolan
+    score: 79.53
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezar-talikuran
+    team: Abriel
+    score: 78.8
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-solagratia-tikala
+    score: 78.67
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sentrum-manado
+    score: 78.4
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sion-perak-sorong
+    score: 78.27
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-paal-iv
+    team: Tim A
+    score: 78
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-paulus-twm
+    score: 77.67
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-koya
+    score: 77.6
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-petra-mahakeret
+    score: 77.55
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bethesda-ranotana
+    score: 76.07
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-paal-iv
+    team: Tim B
+    score: 75.27
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bethel-winangun
+    score: 75.2
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-zaitun-wanea-bumi-nyiur
+    score: 74.73
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-nazaret-touliang-oki
+    score: 74.35
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-zaitun-kalawat
+    score: 73.93
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sion-sentrum-sendangan
+    score: 73.8
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-syalom-tetempangan
+    score: 73.67
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-samaria-pakowa
+    score: 73.67
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezar-talikuran
+    team: Kirey
+    score: 73.13
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-eklesia-sario-titiwungen
+    score: 72.73
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-pniel-kairagi-i
+    score: 72.27
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-zebaoth-kairagi
+    score: 72.27
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sion-tempang
+    score: 71.73
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kanaan-mapanget
+    score: 71.4
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kinamang-kayuwatu
+    score: 70.93
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-efrata-kamasi-i
+    score: 70.73
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-kinali
+    score: 70.27
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-leilem
+    score: 70
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-genezareth-pateten
+    score: 69.93
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-anugerah-patar-koka
+    score: 69
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sion-tounelet
+    score: 68.47
+    ibadah_buka: false
+    keterangan: Terlambat Ikut Ibadah Buka (-2 Poin)
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-paulus-wasian
+    score: 67.6
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-kawangkoan-baru
+    score: null
+    status: dna
+    keterangan: Nilai 0,00 (Peringkat 0 pada rekapan)

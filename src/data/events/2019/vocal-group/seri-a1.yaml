@@ -1,0 +1,65 @@
+edition: 2019
+category: vocal-group
+seri: A1
+dates: 22–24 Agustus 2019
+venue:
+  jemaat: Wilayah Manado Teling
+  wilayah: Manado Teling
+notes: "Sumber: Hasil Resmi FSPG 2019 Wilayah Manado Teling (KPPS GMIM)."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-maruasei-malalayang-ii
+    score: 83.5
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-damai-sola-fide-uner
+    score: 83.39
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kuranga-talete-ii
+    score: 83.32
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bethesda-ranotana
+    score: 83.25
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kalvari-pineleng
+    score: 82.97
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-musafir-sukur
+    score: 82.71
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sola-gratia-rerewokan
+    score: 82.66
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-betani-sindulang-singkil
+    score: 82.45
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-silo-watuliney
+    score: 82.38
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezer-suwaan
+    score: 82.08
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sumber-berkat-malalayang-satu
+    score: 82.01
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-tataaran-ii
+    score: 81.76
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-mahanaim-wewelen
+    score: 81.68
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-pniel-watulambot
+    score: 80.36
+    status: active

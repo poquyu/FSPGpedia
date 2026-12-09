@@ -29,6 +29,7 @@ export interface RankedResult {
   raw_score?: number | null;
   raw_rank: number | null;
   raw_medal: Medal | null;
+  manual_rank?: number;
   ibadah_buka?: boolean | null;
   keterangan?: string | null;
   status: 'active' | 'dna' | 'absent';
@@ -90,6 +91,7 @@ export interface ComputedEvent {
   event: EventData;
   isBracket: boolean;
   isGrouped: boolean;
+  isPartial: boolean;
   hasScoreBreakdown: boolean;
   rawMedalCounts: { gold: number; silver: number; bronze: number };
   scoreUnit?: string;
@@ -101,6 +103,7 @@ export interface ComputedEvent {
 }
 
 export function isBracketEvent(event: EventData): boolean {
+  if (event.format === 'table') return false;
   return event.format === 'bracket' || event.score_unit === 'pts' || event.category === 'ccpg';
 }
 
@@ -207,7 +210,7 @@ export function computeEventStandings(
     row.raw_rank = rRank;
   });
 
-  // Sort active scored entries by score descending; place unscored / dna / absent below in original order.
+  // Sort active scored entries by score descending; manual_rank entries next; unscored / dna / absent below.
   const sorted = [...enriched].sort((a, b) => {
     const aActive = a.status === 'active' && a.score !== null;
     const bActive = b.status === 'active' && b.score !== null;
@@ -215,6 +218,9 @@ export function computeEventStandings(
     if (aActive && !bActive) return -1;
     if (!aActive && bActive) return 1;
     if (!aActive && !bActive) {
+      const aManual = a.status === 'active' && typeof a.manual_rank === 'number' ? a.manual_rank : Number.MAX_SAFE_INTEGER;
+      const bManual = b.status === 'active' && typeof b.manual_rank === 'number' ? b.manual_rank : Number.MAX_SAFE_INTEGER;
+      if (aManual !== bManual) return aManual - bManual;
       if (bracketMode) return a._idx - b._idx;
       const aOrder = a.nomor_urut ?? Number.MAX_SAFE_INTEGER;
       const bOrder = b.nomor_urut ?? Number.MAX_SAFE_INTEGER;
@@ -241,7 +247,7 @@ export function computeEventStandings(
     if (row.status !== 'active' || row.score === null) {
       return {
         ...row,
-        rank: null,
+        rank: row.status === 'active' && typeof row.manual_rank === 'number' ? row.manual_rank : null,
       };
     }
 
@@ -340,9 +346,12 @@ export function computeEventStandings(
     .map((r) => r.score);
 
   const hasRegisteredParticipants = participants.length > 0;
+  const activeRowsCount = rankedResults.filter((r) => r.status === 'active').length;
   const total_participants = hasRegisteredParticipants
     ? participants.length
-    : activeScores.length;
+    : event.is_partial
+      ? activeRowsCount
+      : activeScores.length;
   const total_teams = hasRegisteredParticipants
     ? participants.reduce((acc, p) => acc + p.teams, 0)
     : null;
@@ -384,6 +393,7 @@ export function computeEventStandings(
     event,
     isBracket: bracketMode,
     isGrouped,
+    isPartial: Boolean(event.is_partial),
     hasScoreBreakdown,
     rawMedalCounts,
     scoreUnit,

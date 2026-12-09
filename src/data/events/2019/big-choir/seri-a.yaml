@@ -1,0 +1,165 @@
+edition: 2019
+category: big-choir
+seri: A
+dates: 22–24 Agustus 2019
+venue:
+  jemaat: Wilayah Manado Teling
+  wilayah: Manado Teling
+notes: "Sumber: Hasil Resmi FSPG 2019 Wilayah Manado Teling (KPPS GMIM). Diskualifikasi: GMIM Syalom Rasi (nilai awal 83,19, DISKUALIFIKASI)."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-kalvari-tombasian-atas
+    score: 86.16
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezar-talikuran
+    score: 84.43
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kakaskasen-maranatha
+    score: 84.27
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-maranatha-paslaten
+    score: 83.76
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-syalom-rasi
+    score: null
+    raw_score: 83.19
+    keterangan: DISKUALIFIKASI
+    status: dna
+  - nomor_urut: null
+    jemaat_id: gmim-solafide-tinoor
+    score: 82.91
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-tesalonika-buyungon
+    score: 82.52
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sentrum-dame-tosuraya
+    score: 81.68
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sion-sentrum-sendangan
+    score: 81.54
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-gloria-taratara
+    score: 81.09
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-baitlahim-talete
+    score: 81.01
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kalvari-pineleng
+    score: 80.83
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-lansot
+    score: 80.59
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-tataaran-ii
+    score: 80.52
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-solafide-rasi-satu
+    score: 79.98
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-tara-tara
+    score: 78.87
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-petra-ranomuut
+    score: 78.54
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sion-tempang
+    score: 78.4
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-pniel-liwutung
+    score: 78.18
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-rike
+    score: 78.08
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kakaskasen-eben-haezer
+    score: 77.69
+    ibadah_buka: false
+    keterangan: Terlambat Ikut Ibadah Buka (-2 Poin)
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-leilem
+    score: 77.58
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-solafide-saptamarga-perkamil
+    score: 76.9
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-baitel-kema-ii
+    score: 76.75
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kakaskasen-bait-el
+    score: 76.66
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-damai-sejahtera-lahendong
+    score: 76.57
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bait-el-kamasi
+    score: 76.43
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-tateli
+    score: 75.92
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sion-taraitak
+    score: 75.47
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-efrata-kaneyan
+    score: 75.1
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sion-lowu-ii
+    score: 75.01
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-anugerah-lowu-satu
+    score: 74.8
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sion-wioi
+    score: 74.47
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-setia-kudus-pondang
+    score: 74.28
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-baitani-kopi-wangker
+    score: 72.24
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sentrum-airmadidi
+    score: 70.74
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-rumoong-atas-ii
+    score: 68.99
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-makedonia-lopana
+    score: 61.86
+    status: active

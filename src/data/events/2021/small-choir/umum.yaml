@@ -1,0 +1,31 @@
+edition: 2021
+category: small-choir
+seri: Umum
+dates: "12–14 November 2021"
+is_partial: true
+venue:
+  jemaat: GMIM Imanuel Koya
+  wilayah: Tondano III
+  location: Gedung Gereja
+notes: "Data parsial (bukan rekapan resmi KPPS). Podium 1–3 dihimpun dari rangkuman hasil publik (termasuk catatan GMIM El Manibang Malalayang sebagai GMIM El Elyon Manibang) dan peserta lainnya dari dokumentasi video publik; daftar peserta penuh belum tersedia."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-el-elyon-manibang
+    score: 84.83
+    status: active
+    keterangan: "Juara 1 Small Choir (tercatat sebagai GMIM El Manibang Malalayang)"
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-winangun
+    score: 83.86
+    status: active
+    keterangan: "Juara 2 Small Choir (rangkuman hasil publik)"
+  - nomor_urut: null
+    jemaat_id: gmim-viadolorosa-kairagi-ii
+    score: 83.83
+    status: active
+    keterangan: "Juara 3 Small Choir (rangkuman hasil publik)"
+  - nomor_urut: null
+    jemaat_id: gmim-baitel-ritey
+    score: null
+    status: active
+    keterangan: "Peserta terkonfirmasi (dokumentasi video publik FSPG 2021; nilai tidak terarsip)"

@@ -521,6 +521,16 @@ const predicateBadgeTone = (predicate: string | null) => {
                             <a href={withBase(`/${app.edition}`)} class="hover:text-blue-700 hover:underline">
                               {app.edition}
                             </a>
+                            {app.isPartial && (
+                              <div class="mt-0.5">
+                                <span
+                                  class="inline-flex items-center rounded border border-amber-200 bg-amber-50 px-1.5 py-0.25 text-[10px] font-semibold text-amber-800"
+                                  title="Data parsial (bukan rekapan resmi KPPS)"
+                                >
+                                  Parsial
+                                </span>
+                              </div>
+                            )}
                           </td>
 
                           <td class="px-3.5 py-3">
@@ -592,6 +602,13 @@ const predicateBadgeTone = (predicate: string | null) => {
                               <span class="inline-flex items-center rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600">
                                 Peserta
                               </span>
+                            ) : app.isPartial ? (
+                              <span
+                                class="inline-flex items-center rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800"
+                                title="Data parsial non-KPPS"
+                              >
+                                Non-KPPS
+                              </span>
                             ) : (
                               <span class="text-slate-400">—</span>
                             )}
@@ -652,7 +669,7 @@ const predicateBadgeTone = (predicate: string | null) => {
             ) : (
               <div class="rounded-xl border border-slate-200 bg-white px-5 py-8 text-center shadow-xs">
                 <p class="text-sm font-semibold text-slate-700">
-                  Belum ada catatan penampilan lomba FSPG 2022–2026
+                  Belum ada catatan penampilan lomba FSPG terdata
                 </p>
                 <p class="mt-1 text-xs text-slate-500">
                   Data riwayat lomba akan muncul otomatis saat jemaat ini tercatat pada hasil resmi FSPG GMIM.

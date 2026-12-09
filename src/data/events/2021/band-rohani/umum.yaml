@@ -1,0 +1,17 @@
+edition: 2021
+category: band-rohani
+seri: Umum
+dates: "12–14 November 2021"
+is_partial: true
+venue:
+  jemaat: Wilayah Tondano III
+  wilayah: Tondano III
+  location: Wilayah Tondano III
+notes: "Data parsial (bukan rekapan resmi KPPS). Edisi Khusus Pandemi 2021 tanpa pembagian Seri. Peringkat tercatat dihimpun dari pemberitaan media massa (Manado Post / Jawa Pos); daftar peserta lengkap dan skor numerik belum tersedia."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    manual_rank: 2
+    score: null
+    status: active
+    keterangan: "Peringkat 2 Band Rohani FSPG 2021 (sumber: pemberitaan media publik)"

@@ -65,6 +65,7 @@ export interface JemaatAppearance {
   session?: string;
   status: 'active' | 'dna' | 'absent';
   isRegisteredOnly?: boolean;
+  isPartial?: boolean;
   teamsCount?: number;
   eventUrl: string;
 }
@@ -184,6 +185,9 @@ const WILAYAH_KABUPATEN_EXACT: Record<string, string> = {
   Pusomaen: 'Kabupaten Minahasa Tenggara',
   Ratahan: 'Kabupaten Minahasa Tenggara',
   'Ratahan Timur': 'Kabupaten Minahasa Tenggara',
+
+  // Wilayah Pelayanan Luar Sulawesi Utara
+  Jabodetabek: 'DKI Jakarta & Sekitarnya',
 };
 
 export function getKabupatenKota(wilayah: string): string | null {
@@ -446,7 +450,7 @@ function buildAggregation(): AggregationCache {
   let latestEdition = 0;
 
   for (const { data: event } of parsedEvents) {
-    if (event.edition > latestEdition) latestEdition = event.edition;
+    if (event.edition > latestEdition && !event.is_partial) latestEdition = event.edition;
     const computed = computeEventStandings(event, jemaatMap);
     if (computed.isGrouped) {
       for (const grp of ['Putra', 'Putri'] as const) {
@@ -511,29 +515,31 @@ function buildAggregation(): AggregationCache {
       const validMedal: Medal | null = isStandardScaleScore ? row.medal : null;
       const predicate = medalToIndonesian(validMedal);
 
-      if (row.rank === 1) acc.juara1 += 1;
-      else if (row.rank === 2) acc.juara2 += 1;
-      else if (row.rank === 3) acc.juara3 += 1;
+      if (!computed.isPartial) {
+        if (row.rank === 1) acc.juara1 += 1;
+        else if (row.rank === 2) acc.juara2 += 1;
+        else if (row.rank === 3) acc.juara3 += 1;
 
-      if (validMedal === 'Gold') acc.gold += 1;
-      else if (validMedal === 'Silver') acc.silver += 1;
-      else if (validMedal === 'Bronze') acc.bronze += 1;
+        if (validMedal === 'Gold') acc.gold += 1;
+        else if (validMedal === 'Silver') acc.silver += 1;
+        else if (validMedal === 'Bronze') acc.bronze += 1;
 
-      if (isStandardScaleScore && row.score !== null) {
-        if (
-          !acc.highestScore ||
-          row.score > acc.highestScore.score ||
-          (row.score === acc.highestScore.score && event.edition > acc.highestScore.year)
-        ) {
-          acc.highestScore = {
-            score: row.score,
-            year: event.edition,
-            category: event.category,
-            categoryLabel,
-            seri: event.seri,
-            seriLabel,
-            eventUrl,
-          };
+        if (isStandardScaleScore && row.score !== null) {
+          if (
+            !acc.highestScore ||
+            row.score > acc.highestScore.score ||
+            (row.score === acc.highestScore.score && event.edition > acc.highestScore.year)
+          ) {
+            acc.highestScore = {
+              score: row.score,
+              year: event.edition,
+              category: event.category,
+              categoryLabel,
+              seri: event.seri,
+              seriLabel,
+              eventUrl,
+            };
+          }
         }
       }
 
@@ -565,6 +571,7 @@ function buildAggregation(): AggregationCache {
         dates: event.dates,
         session: row.stage?.on_stage && row.stage.on_stage !== '—' ? row.stage.on_stage : undefined,
         status: row.status,
+        isPartial: computed.isPartial || undefined,
         eventUrl,
       });
     }
@@ -602,6 +609,7 @@ function buildAggregation(): AggregationCache {
         dates: event.dates,
         status: 'active',
         isRegisteredOnly: true,
+        isPartial: computed.isPartial || undefined,
         teamsCount: participant.teams,
         eventUrl,
       });

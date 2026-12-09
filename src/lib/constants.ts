@@ -169,12 +169,17 @@ export type CategorySlug = CategoryMeta['slug'];
 export const SERI_LIST = [TIERS.S, TIERS.A1, TIERS.A, TIERS.B] as const;
 
 export const EDITIONS = [
-  { year: 2026, status: 'active' as const, label: '2026' },
-  { year: 2025, status: 'active' as const, label: '2025' },
-  { year: 2024, status: 'active' as const, label: '2024' },
-  { year: 2023, status: 'active' as const, label: '2023' },
-  { year: 2022, status: 'active' as const, label: '2022' },
+  { year: 2026, status: 'active' as const, label: '2026', featured: true },
+  { year: 2025, status: 'active' as const, label: '2025', featured: true },
+  { year: 2024, status: 'active' as const, label: '2024', featured: true },
+  { year: 2023, status: 'active' as const, label: '2023', featured: true },
+  { year: 2022, status: 'active' as const, label: '2022', featured: true },
+  { year: 2021, status: 'partial' as const, label: '2021', featured: false },
+  { year: 2019, status: 'active' as const, label: '2019', featured: false },
 ] as const;
+
+export const FEATURED_EDITIONS = EDITIONS.filter((e) => e.featured);
+export const OTHER_EDITIONS = EDITIONS.filter((e) => !e.featured);
 
 export function getCategoryMeta(slug: string): CategoryMeta | undefined {
   return CATEGORIES.find((c) => c.slug === slug);
@@ -182,12 +187,26 @@ export function getCategoryMeta(slug: string): CategoryMeta | undefined {
 
 /**
  * Returns the division tiers applicable for a category in a specific edition year.
+ * FSPG 2021 (Special Edition) had no Seri divisions (Umum only across all categories).
+ * FSPG 2019 used Seri A & B for Big Choir/Small Choir, Seri A1/A/B for Vocal Group, and Umum for others.
  * CCPG was a single division (Umum) in 2022 before splitting into Seri A & B in 2023.
  */
 export function getTiersForYear(
   categorySlug: string,
   year: number
 ): readonly TierOption[] {
+  if (year === 2021) {
+    return [TIERS.Umum];
+  }
+  if (year === 2019) {
+    if (categorySlug === 'small-choir' || categorySlug === 'big-choir') {
+      return [TIERS.A, TIERS.B];
+    }
+    if (categorySlug === 'vocal-group') {
+      return [TIERS.A1, TIERS.A, TIERS.B];
+    }
+    return [TIERS.Umum];
+  }
   if (categorySlug === 'ccpg' && year === 2022) {
     return [TIERS.Umum];
   }

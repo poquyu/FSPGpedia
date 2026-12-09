@@ -1,0 +1,46 @@
+edition: 2021
+category: big-choir
+seri: Umum
+dates: "12–14 November 2021"
+is_partial: true
+venue:
+  jemaat: Wilayah Tondano III
+  wilayah: Tondano III
+  location: Wilayah Tondano III
+notes: "Data parsial (bukan rekapan resmi KPPS). Nilai dan nomor urut 7 peserta Big Choir berasal dari dokumentasi layar hasil penilaian panitia FSPG 2021 Wilayah Tondano III."
+results:
+  - nomor_urut: 6
+    jemaat_id: gmim-betani-sindulang-singkil
+    score: 83.20
+    status: active
+    keterangan: "Peringkat 1 Big Choir (dokumentasi layar nilai panitia)"
+  - nomor_urut: 7
+    jemaat_id: gmim-maranatha-paslaten
+    score: 83.13
+    status: active
+    keterangan: "Peringkat 2 Big Choir (dokumentasi layar nilai panitia)"
+  - nomor_urut: 5
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    score: 82.40
+    status: active
+    keterangan: "Peringkat 3 Big Choir (dokumentasi layar nilai panitia)"
+  - nomor_urut: 1
+    jemaat_id: gmim-eben-haezar-talikuran
+    score: 82.33
+    status: active
+    keterangan: "Peringkat 4 Big Choir (dokumentasi layar nilai panitia)"
+  - nomor_urut: 4
+    jemaat_id: gmim-getsemani-paal-iv
+    score: 82.27
+    status: active
+    keterangan: "Peringkat 5 Big Choir (dokumentasi layar nilai panitia)"
+  - nomor_urut: 3
+    jemaat_id: gmim-bukit-moria-malalayang
+    score: 82.22
+    status: active
+    keterangan: "Peringkat 6 Big Choir (dokumentasi layar nilai panitia)"
+  - nomor_urut: 2
+    jemaat_id: gmim-bethesda-ranotana
+    score: 80.86
+    status: active
+    keterangan: "Tercatat sebagai GMIM Bethesda Manado (dokumentasi layar nilai panitia)"

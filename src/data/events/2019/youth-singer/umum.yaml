@@ -1,0 +1,136 @@
+edition: 2019
+category: youth-singer
+seri: Umum
+dates: 22–24 Agustus 2019
+venue:
+  jemaat: Wilayah Manado Teling
+  wilayah: Manado Teling
+notes: "Sumber: Hasil Resmi FSPG 2019 Wilayah Manado Teling (KPPS GMIM). Pada kategori Putra peringkat 9 (Swingly Tambuwun), tabel PDF mencetak nilai awal 75,78 sebelum penalti Terlambat Ikut Ibadah Buka (-2 poin -> 73,78)."
+results:
+  - nomor_urut: null
+    group: Putra
+    peserta: Robin Katili
+    jemaat_id: gmim-bukit-sion-mapanget
+    score: 82.3
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: Desion Mewengkang
+    jemaat_id: gmim-nafiri-malalayang
+    score: 81.76
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: Robin Koilam
+    jemaat_id: gmim-bukit-moria-tikala-baru
+    score: 80.95
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: Rifli Padoma
+    jemaat_id: gmim-damai-bukit-moria-singkil
+    score: 79.51
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: Reifandi Damopolii
+    jemaat_id: gmim-bukit-sion-watutumow
+    score: 78.16
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: Fadli Setiawan
+    jemaat_id: gmim-bukit-moria-tikala-baru
+    score: 77.15
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: Ardiles Saselah
+    jemaat_id: gmim-makedonia-lopana
+    score: 76.8
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: Marselino Manapode
+    jemaat_id: gmim-baitel-kema-ii
+    score: 75.6
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: Swingly Tambuwun
+    jemaat_id: gmim-yerusalem-kolongan-atas
+    score: 73.78
+    raw_score: 75.78
+    ibadah_buka: false
+    keterangan: Terlambat Ikut Ibadah Buka (-2 Poin; tercetak nilai awal 75,78 pada peringkat 9 PDF)
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: Sandro Lalinsa
+    jemaat_id: gmim-petra-bitung-karangria
+    score: 71.23
+    keterangan: Terlambat Naik Panggung (-5 Poin)
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: Sri Rahayu Soselisa
+    jemaat_id: gmim-bait-el-kolongan-mapanget
+    score: 84.13
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: Venesia Kasehung
+    jemaat_id: gmim-eklesia-sario-titiwungen
+    score: 83.5
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: Sella Runtu
+    jemaat_id: gmim-bethel-winangun
+    score: 82.25
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: Chintya Tambingon
+    jemaat_id: gmim-tesalonika-buyungon
+    score: 81.73
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: Esrani Rumondor
+    jemaat_id: gmim-ayalon-karombasan
+    score: 80.6
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: Delviane Kantohe
+    jemaat_id: gmim-damai-bukit-moria-singkil
+    score: 79.72
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: Tania Sumakut
+    jemaat_id: gmim-rondor-paniki-bawah
+    score: 78.88
+    keterangan: Terlambat Naik Panggung (-5 Poin)
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: Jesica Koloay
+    jemaat_id: gmim-damsyk-apela-satu
+    score: 78.21
+    ibadah_buka: false
+    keterangan: Terlambat Ikut Ibadah Buka (-2 Poin)
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: Julie Polii
+    jemaat_id: gmim-bukit-sion-rurukan
+    score: 78.2
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: Anastasia Manitik
+    jemaat_id: gmim-bethesda-tumaratas
+    score: 77.19
+    status: active

@@ -1,0 +1,28 @@
+edition: 2019
+category: ccpg
+seri: Umum
+dates: 22–24 Agustus 2019
+format: table
+venue:
+  jemaat: Wilayah Manado Teling
+  wilayah: Manado Teling
+notes: "Sumber: Hasil Resmi FSPG 2019 Wilayah Manado Teling (KPPS GMIM). Rekapan resmi mencantumkan peringkat 1–3 CCPG tanpa skor numerik."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-paulus-twm
+    manual_rank: 1
+    score: null
+    status: active
+    keterangan: Juara 1 CCPG FSPG 2019
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-tataaran-i
+    manual_rank: 2
+    score: null
+    status: active
+    keterangan: Juara 2 CCPG FSPG 2019
+  - nomor_urut: null
+    jemaat_id: gmim-victory-kairagi-weru
+    manual_rank: 3
+    score: null
+    status: active
+    keterangan: Juara 3 CCPG FSPG 2019

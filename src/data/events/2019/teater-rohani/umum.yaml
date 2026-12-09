@@ -1,0 +1,96 @@
+edition: 2019
+category: teater-rohani
+seri: Umum
+dates: 22–24 Agustus 2019
+venue:
+  jemaat: Wilayah Manado Teling
+  wilayah: Manado Teling
+notes: "Sumber: Hasil Resmi FSPG 2019 Wilayah Manado Teling (KPPS GMIM). Diskualifikasi: GMIM Bukit Hermon Malalayang (nilai awal 69,67, DISKUALIFIKASI). Penalti lebih waktu pentas (-1 poin) diterapkan pada GMIM Bukit Moria Rike & GMIM Zaitun Mahakeret."
+special_awards:
+  - award: Aktor Terbaik
+    winner: Liem Sela
+    jemaat_id: gmim-syalom-kolongan-atas
+  - award: Aktris Terbaik
+    winner: Tarsi
+    jemaat_id: gmim-bethesda-ranotana
+  - award: Aktor Pembantu Terbaik
+    winner: Amadeus
+    jemaat_id: gmim-imanuel-sendangan
+  - award: Aktris Pembantu Terbaik
+    winner: Mimi
+    jemaat_id: gmim-bukit-hermon-malalayang
+  - award: Penata Artistik Terbaik
+    winner: GMIM Syalom Kolongan Atas
+    jemaat_id: gmim-syalom-kolongan-atas
+  - award: Sutradara Terbaik
+    winner: GMIM Syalom Kolongan Atas
+    jemaat_id: gmim-syalom-kolongan-atas
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-syalom-kolongan-atas
+    score: 76.67
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bethesda-ranotana
+    score: 74.01
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-yerusalem-kolongan-atas
+    score: 74
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-petra-mahakeret
+    score: 72.33
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-sendangan
+    score: 72
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-eden-maesa-danowudu
+    score: 71
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-zaitun-wanea-bumi-nyiur
+    score: 69.67
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-nazareth-talikuran
+    score: 69.67
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-hermon-malalayang
+    score: null
+    raw_score: 69.67
+    keterangan: DISKUALIFIKASI
+    status: dna
+  - nomor_urut: null
+    jemaat_id: gmim-abraham-sario-sentra
+    score: 69.67
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-solafide-saptamarga-perkamil
+    score: 66
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-sagerat
+    score: 65.33
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sejahtera-kalawiran
+    score: 65.33
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-rike
+    score: 62.33
+    keterangan: Lebih Waktu Pentas (-1 Poin)
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-sion-kanonang-dua
+    score: 59.33
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-zaitun-mahakeret
+    score: 53.67
+    keterangan: Lebih Waktu Pentas (-1 Poin)
+    status: active

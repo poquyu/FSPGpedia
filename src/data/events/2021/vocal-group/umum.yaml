@@ -1,0 +1,37 @@
+edition: 2021
+category: vocal-group
+seri: Umum
+dates: "12–14 November 2021"
+is_partial: true
+venue:
+  jemaat: GMIM Yerusalem Tataaran I & GMIM Lembah Kasih Tataaran II
+  wilayah: Tondano VI
+  location: Tataaran, Tondano Selatan
+notes: "Data parsial (bukan rekapan resmi KPPS). Peringkat 7 GMIM Getsemani Sario Kotabaru bersumber dari Manado Post / Jawa Pos; peserta lainnya tercatat dari dokumentasi video penampilan publik FSPG 2021."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    manual_rank: 7
+    score: null
+    status: active
+    keterangan: "Peringkat 7 Vocal Group FSPG 2021 (sumber: pemberitaan media publik)"
+  - nomor_urut: null
+    jemaat_id: gmim-eklesia-kalatin
+    score: null
+    status: active
+    keterangan: "Peserta terkonfirmasi (dokumentasi video publik FSPG 2021)"
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-sion-mapanget
+    score: null
+    status: active
+    keterangan: "Peserta terkonfirmasi (dokumentasi video publik FSPG 2021)"
+  - nomor_urut: null
+    jemaat_id: gmim-paulus-kauditan
+    score: null
+    status: active
+    keterangan: "Peserta terkonfirmasi (dokumentasi video publik FSPG 2021)"
+  - nomor_urut: null
+    jemaat_id: gmim-samaria-pakowa
+    score: null
+    status: active
+    keterangan: "Peserta terkonfirmasi (dokumentasi video publik FSPG 2021)"

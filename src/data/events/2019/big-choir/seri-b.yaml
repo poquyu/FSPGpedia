@@ -1,0 +1,111 @@
+edition: 2019
+category: big-choir
+seri: B
+dates: 22–24 Agustus 2019
+venue:
+  jemaat: Wilayah Manado Teling
+  wilayah: Manado Teling
+notes: "Sumber: Hasil Resmi FSPG 2019 Wilayah Manado Teling (KPPS GMIM). Satu jemaat tercatat tanpa nilai (-)."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    score: 82.41
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-winangun
+    score: 82.26
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-kawangkoan-bawah
+    score: 81.99
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-efata-rumoong-bawah
+    score: 81.69
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-efrata-kalasey-satu
+    score: 81.69
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-firdaus-tumumpa
+    score: 81.25
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-buntong
+    score: 81.19
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-elim-pangu
+    score: 80.78
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-nafiri-tempang
+    score: 80.4
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-sion-rurukan
+    score: 80
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-wiau-lapi
+    score: 79.98
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-siloam-tara-tara
+    score: 79.82
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-koinonia-ranomea
+    score: 79.68
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kinamang-kamanga
+    score: 79.64
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-zaitun-taraitak
+    score: 79.44
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-tawaang
+    score: 79.31
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezer-tenga
+    score: 79.22
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bethesda-tumaratas
+    score: 79.16
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-efrata-kanonang
+    score: 79.11
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-efrata-ii-kakenturan-i
+    score: 78.96
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-maranatha-bitung-amurang
+    score: 78.8
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-nafiri-bitung
+    score: 78.73
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-nafiri-pangolombian
+    score: 77.9
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-pniel-kayawu
+    score: 77.65
+    ibadah_buka: false
+    keterangan: Terlambat Ikut Ibadah Buka (-2 Poin)
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-anugerah-tumaratas
+    score: null
+    status: dna

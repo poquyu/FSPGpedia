@@ -1794,3 +1794,101 @@
 - id: gmim-zaitun-palelon
   name: GMIM Zaitun Palelon
   wilayah: Modoinding
+
+# Tambahan dari arsip resmi FSPG 2019 (Wilayah Manado Teling)
+- id: gmim-eden-maesa-danowudu
+  name: GMIM Eden Maesa Danowudu
+  wilayah: Bitung V
+- id: gmim-sejahtera-kalawiran
+  name: GMIM Sejahtera Kalawiran
+  wilayah: Langowan V
+- id: gmim-bait-el-kolongan-mapanget
+  name: GMIM Bait-El Kolongan
+  wilayah: Mapanget II
+- id: gmim-damsyk-apela-satu
+  name: GMIM Damsyk Apela Satu
+  wilayah: Bitung V
+- id: gmim-bethesda-tumaratas
+  name: GMIM Bethesda Tumaratas
+  wilayah: Langowan Kelelondei
+  aliases:
+    - GMIM Bethesda Tumaratas Dua
+- id: gmim-eben-haezer-kaaten
+  name: GMIM Eben Haezer Kaaten
+  wilayah: Tomohon I
+- id: gmim-kanaan-mapanget
+  name: GMIM Kanaan Mapanget
+  wilayah: Mapanget II
+- id: gmim-kinamang-kayuwatu
+  name: GMIM Kinamang Kayuwatu
+  wilayah: Manado Timur III
+  aliases:
+    - GMIM Kimang Kayuwatu
+- id: gmim-paulus-wasian
+  name: GMIM Paulus Wasian
+  wilayah: Kakas I
+- id: gmim-matuari-werot
+  name: GMIM Matuari Werot
+  wilayah: Tondano I
+- id: gmim-abraham-dua-sudara
+  name: GMIM Abraham Dua Sudara
+  wilayah: Bitung X
+- id: gmim-syalom-tontalete
+  name: GMIM Syalom Tontalete
+  wilayah: Kema
+- id: gmim-bukit-hermon-kombos
+  name: GMIM Bukit Hermon Kombos
+  wilayah: Manado Timur III
+- id: gmim-ekklesia-singkil-luar
+  name: GMIM Ekklesia Singkil Luar
+  wilayah: Manado Utara I
+- id: gmim-kalvari-parigi-tujuh
+  name: GMIM Kalvari Parigi Tujuh
+  wilayah: Manado Wawonasa Kombos
+- id: gmim-kalvari-gagaran
+  name: GMIM Kalvari Gagaran
+  wilayah: Remboken
+- id: gmim-ulfers-kumelembuai
+  name: GMIM Ulfers Kumelembuai
+  wilayah: Kumelembuai
+- id: gmim-charisma-secata-b-girian-bawah
+  name: GMIM Charisma Secata B Girian Bawah
+  wilayah: Bitung III
+- id: gmim-sion-moreah-satu
+  name: GMIM Sion Moreah Satu
+  wilayah: Ratatotok
+- id: gmim-paulus-tempok
+  name: GMIM Paulus Tempok
+  wilayah: Tumompaso I
+- id: gmim-sion-jakarta-utara
+  name: GMIM Sion Jakarta Utara
+  wilayah: Jabodetabek
+- id: gmim-imanuel-tawaang
+  name: GMIM Imanuel Tawaang
+  wilayah: Tenga
+- id: gmim-maranatha-bitung-amurang
+  name: GMIM Maranatha Bitung Amurang
+  wilayah: Amurang I
+  aliases:
+    - GMIM Maranatha Bitung
+- id: gmim-sion-sentrum-tombatu
+  name: GMIM Sion Sentrum Tombatu
+  wilayah: Tombatu
+- id: gmim-tesalonika-cba-gold
+  name: GMIM Tesalonika CBA Gold
+  wilayah: Mapanget II
+- id: gmim-solafide-girian-indah
+  name: GMIM Solafide Girian Indah
+  wilayah: Bitung VIII
+- id: gmim-bukit-sinai-wangurer-timur
+  name: GMIM Bukit Sinai Wangurer Timur
+  wilayah: Bitung IX
+- id: gmim-imanuel-makaayuren
+  name: GMIM Imanuel Makaayuren
+  wilayah: Modoinding
+- id: gmim-sion-pinasungkulan
+  name: GMIM Sion Pinasungkulan
+  wilayah: Modoinding
+- id: gmim-bahtera-ongkaw
+  name: GMIM Bahtera Ongkaw
+  wilayah: Sinonsayang

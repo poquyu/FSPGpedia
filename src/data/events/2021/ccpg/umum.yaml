@@ -1,0 +1,30 @@
+edition: 2021
+category: ccpg
+seri: Umum
+dates: "12–14 November 2021"
+format: table
+is_partial: true
+venue:
+  jemaat: Wilayah Tondano III
+  wilayah: Tondano III
+  location: Wilayah Tondano III
+notes: "Data parsial (bukan rekapan resmi KPPS). Peringkat 1–3 Cerdas Cermat Alkitab (CCA / CCPG) FSPG 2021 dihimpun dari rangkuman hasil publik; daftar peserta lengkap dan poin final tidak tersedia."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-baitani-paslaten
+    manual_rank: 1
+    score: null
+    status: active
+    keterangan: "Juara 1 CCA / CCPG FSPG 2021 (rangkuman hasil publik)"
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-rike
+    manual_rank: 2
+    score: null
+    status: active
+    keterangan: "Juara 2 CCA / CCPG FSPG 2021 (rangkuman hasil publik)"
+  - nomor_urut: null
+    jemaat_id: gmim-efrata-paal-2
+    manual_rank: 3
+    score: null
+    status: active
+    keterangan: "Juara 3 CCA / CCPG FSPG 2021 (rangkuman hasil publik)"

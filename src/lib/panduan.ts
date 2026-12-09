@@ -51,6 +51,7 @@ export interface EditionMetadata {
     label: string;
     url: string;
   };
+  isPartial?: boolean;
   accent: {
     badge: string;
     themeText: string;
@@ -214,6 +215,71 @@ export const EDITIONS_META: Record<number, EditionMetadata> = {
       crestBg: 'from-indigo-950 via-purple-900 to-pink-700',
       crestBorder: 'border-fuchsia-200',
       crestText: 'text-fuchsia-800',
+    },
+  },
+  2021: {
+    year: 2021,
+    title: 'Festival Seni Pemuda Gereja (FSPG) se-Sinode GMIM 2021 (Special Edition)',
+    locationBadge: 'Tondano III · Minahasa',
+    theme: 'Aku adalah yang awal dan akhir',
+    subTheme: 'Samua cuma for TUHAN · Edisi Khusus Pandemi (Tanpa Pembagian Seri)',
+    bibleVerse: 'Wahyu 22:12-13; Kolose 3:23',
+    logoPath: '/images/fspg-2021-logo.png',
+    logoAlt: 'Logo Resmi FSPG GMIM 2021 Wilayah Tondano III',
+    logoWidth: 846,
+    logoHeight: 886,
+    welcomeText:
+      'Digelar sebagai edisi khusus di tengah pandemi COVID-19 dengan penerapan protokol kesehatan ketat serta peniadaan pembagian kelas/seri lomba. Jadwal semula (27–29 Agustus & 3–5 September 2021) disesuaikan pelaksanaannya pada 12–14 November 2021.',
+    hostRegion: 'Wilayah Tondano III (Kabupaten Minahasa)',
+    hostDetail: 'Auditorium UNIMA Tondano & jemaat-jemaat Wilayah Tondano III / sekitarnya',
+    openingService: 'Jumat, 12 November 2021 (Auditorium UNIMA Tondano)',
+    competitionDates: '12–14 November 2021 (jadwal awal poster: 27–29 Agt & 3–5 Sep 2021)',
+    committeeChair: 'Dr. (HC) Robby Dondokambey, S.Si (Ketua Umum Panitia)',
+    kppsLeadership: 'Pnt. dr. Pricilia Tangel (Ketua KPPSG)',
+    instagram: {
+      label: '@FSPG_2021',
+      url: 'https://www.instagram.com/fspg_2021/',
+    },
+    isPartial: true,
+    accent: {
+      badge: 'border-red-200 bg-red-50 text-red-900',
+      themeText: 'text-purple-900',
+      logoBg: 'from-red-50/45 via-purple-50/35 to-white',
+      crestBg: 'from-red-700 via-purple-800 to-indigo-950',
+      crestBorder: 'border-red-200',
+      crestText: 'text-red-800',
+    },
+  },
+  2019: {
+    year: 2019,
+    title: 'Festival Seni Pemuda Gereja (FSPG) se-Sinode GMIM 2019',
+    locationBadge: 'Manado Teling · Kota Manado',
+    theme: 'Precious In God',
+    subTheme: 'Oleh karena engkau berharga di mata-Ku dan mulia, dan Aku ini mengasihi engkau.',
+    bibleVerse: 'Yesaya 43:4a',
+    logoPath: '/images/fspg-2019-logo.png',
+    logoAlt: 'Logo Resmi FSPG GMIM 2019 Wilayah Manado Teling',
+    logoWidth: 888,
+    logoHeight: 886,
+    welcomeText:
+      'Diselenggarakan di Wilayah Manado Teling, Kota Manado, menghimpun pemuda gereja se-Sinode GMIM dalam cabang paduan suara berseri, vokal grup, tarian rohani, teater, band rohani, youth singer, dan CCPG.',
+    hostRegion: 'Wilayah Manado Teling (Kota Manado)',
+    hostDetail: '±10 Jemaat Penyelenggara di Wilayah Manado Teling (a.l. GMIM Sion Teling Sentrum & GMIM Eben Haezar Bumi Beringin)',
+    openingService: 'Kamis, 22 Agustus 2019',
+    competitionDates: '22–24 Agustus 2019',
+    committeeChair: 'Pnt. dr. Youla Z. Wurangian-Onibala, SH, MH (Ketua Umum Panitia)',
+    kppsLeadership: 'Pnt. dr. Priscillia Tabitha Tangel (Ketua KPPSG)',
+    instagram: {
+      label: '@FSPG2019MANADO',
+      url: 'https://www.instagram.com/fspg2019manado/',
+    },
+    accent: {
+      badge: 'border-teal-200 bg-teal-50 text-teal-900',
+      themeText: 'text-teal-900',
+      logoBg: 'from-teal-50/45 via-emerald-50/35 to-white',
+      crestBg: 'from-teal-800 via-emerald-700 to-slate-900',
+      crestBorder: 'border-teal-200',
+      crestText: 'text-teal-800',
     },
   },
 };

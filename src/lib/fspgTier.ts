@@ -171,9 +171,9 @@ function evaluateAppearance(
   const seriMultiplier = getSeriMultiplier(app.category, app.seri);
   const recencyWeight = getRecencyWeight(app.edition, latestYear);
 
-  // Rule 4: absent, dna, or unscored rundowns (e.g., 2022 Male Choir) earn 0 points.
-  // Verified registered-only CCPG participants earn 5 participation base points.
-  if (app.status !== 'active') {
+  // Rule 4: absent, dna, partial/unverified editions (no official KPPS recap), or unscored rundowns earn 0 points.
+  // Verified registered-only CCPG participants earn participation base points.
+  if (app.status !== 'active' || app.isPartial) {
     return {
       index,
       appearance: app,
@@ -211,7 +211,7 @@ function evaluateAppearance(
     };
   }
 
-  if (app.score === null && !app.isRegisteredOnly) {
+  if (app.score === null && app.rank === null && !app.isRegisteredOnly) {
     return {
       index,
       appearance: app,

@@ -1,0 +1,19 @@
+edition: 2021
+category: youth-singer
+seri: Umum
+dates: "12–14 November 2021"
+is_partial: true
+venue:
+  jemaat: GMIM Betlehem Tataaran I
+  wilayah: Tondano VI
+  location: Gedung Gereja
+notes: "Data parsial (bukan rekapan resmi KPPS). Sumber: Tribun Manado / Sindo Manado (perolehan Juara 1 Female Youth Singer) & buku panduan FSPG 2021."
+results:
+  - nomor_urut: null
+    group: Putri
+    jemaat_id: gmim-petra-sawangan
+    peserta: Renita Citra Yuni Abbas (Cici)
+    manual_rank: 1
+    score: null
+    status: active
+    keterangan: "Juara 1 Female Youth Singer (sumber: pemberitaan media publik; nilai resmi tidak terarsip)"

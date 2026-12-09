@@ -1,0 +1,245 @@
+edition: 2019
+category: small-choir
+seri: A
+dates: 22–24 Agustus 2019
+venue:
+  jemaat: Wilayah Manado Teling
+  wilayah: Manado Teling
+notes: "Sumber: Hasil Resmi FSPG 2019 Wilayah Manado Teling (KPPS GMIM). GMIM Getsemani Madidir tercatat tanpa nilai."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-el-elyon-manibang
+    score: 87.9
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bethel-winangun
+    score: 87.18
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-syalom-karombasan
+    score: 86.35
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-solagratia-tikala
+    score: 84.8
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-tolombukan
+    score: 84.63
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-elim-kolongan
+    score: 83.7
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-musafir-kleak
+    score: 83.55
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-schwarz-sentrum-langowan
+    score: 83.19
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-wawali
+    score: 82.86
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-betani-sindulang-singkil
+    score: 82.09
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-efrata-kolongan-tetempangan
+    score: 81.85
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-syalom-esandom
+    score: 81.8
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-logos-kilu-permai
+    score: 81.77
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-paal-iv
+    score: 81.25
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-nafiri-malalayang
+    score: 81.2
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-malalayang
+    score: 80.97
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sion-ranomuut
+    score: 80.9
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-lahai-roi-malalayang
+    score: 80.75
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-yerusalem-batukota
+    score: 80.73
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bethesda-ranotana
+    score: 80.64
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-tiberias-kiniar
+    score: 80.43
+    ibadah_buka: false
+    keterangan: Terlambat Ikut Ibadah Buka (-2 Poin)
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-baitani-matani
+    score: 80.23
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-rondor-paniki-bawah
+    score: 80.22
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-nazareth-tuminting
+    score: 80.01
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kanaan-perum-asabri-kolongan
+    score: 79.46
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-kinali
+    score: 78.86
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-hermon-malalayang
+    score: 78.79
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-baitel-ritey
+    score: 78.5
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-yobel-winangun
+    score: 78.25
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-haleluya-kayuuwi
+    score: 78.13
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bethesda-taas-tikala-baru
+    score: 77.84
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-musafir-paniki-baru
+    score: 77.29
+    ibadah_buka: false
+    keterangan: Terlambat Ikut Ibadah Buka (-2 Poin)
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-efrata-paal-2
+    score: 76.96
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-mahanaim-wewelen
+    score: 76.74
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kalvari-malalayang
+    score: 76.52
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-ranolambot
+    score: 76.47
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-sumompo
+    score: 76.34
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kanaan-winenet
+    score: 76.3
+    ibadah_buka: false
+    keterangan: Terlambat Ikut Ibadah Buka (-2 Poin)
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sion-woloan
+    score: 76.07
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-pinokalan-indah
+    score: 75.73
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sion-sentrum-tombatu
+    score: 75.64
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-exodus-sagerat-weru-ii
+    score: 75.59
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-sion-kanonang-dua
+    score: 75.52
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-pniel-tuna-wawonasa
+    score: 75.26
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-nafiri-sion-wuwuk
+    score: 75.17
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-damai-sola-fide-uner
+    score: 75.17
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-golgota-tondangow
+    score: 74.85
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezer-ranomerut
+    score: 74.78
+    ibadah_buka: false
+    keterangan: Terlambat Ikut Ibadah Buka (-2 Poin)
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-nimahesaan-pinaras
+    score: 74.59
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sola-gratia-rerewokan
+    score: 74.49
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-tesalonika-cba-gold
+    score: 74.29
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-pniel-bahu
+    score: 74.15
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-tumaluntung
+    score: 74.13
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sentrum-manado
+    score: 74.06
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kinamang-kaiwatu
+    score: 74.02
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-maesa-karombasan-winangun
+    score: 73.48
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-madidir
+    score: null
+    status: dna

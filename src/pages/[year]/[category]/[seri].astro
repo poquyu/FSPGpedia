@@ -4,6 +4,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import EditionNav from '../../../components/EditionNav.astro';
 import LinksPanel from '../../../components/LinksPanel.astro';
 import PanduanSection from '../../../components/PanduanSection.astro';
+import PartialArchiveNotice from '../../../components/PartialArchiveNotice.astro';
 import TopTenByGroup from '../../../components/TopTenByGroup.astro';
 import {
   CATEGORIES,
@@ -194,8 +195,12 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
   />
 
   <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+    {(year === 2021 || computed?.isPartial) && (
+      <PartialArchiveNotice year={year} className="mb-6" />
+    )}
+
     {
-      computed ? (
+      computed && computed.results.length > 0 ? (
         <div class="space-y-6">
           {/* Page Title Header */}
           <div class="flex flex-col gap-2 border-b border-slate-200 pb-4 sm:flex-row sm:items-end sm:justify-between">
@@ -1321,6 +1326,11 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                                         </span>
                                       )}
                                     </div>
+                                    {computed.isPartial && row.keterangan && (
+                                      <div class="mt-0.5 whitespace-normal text-[11px] font-normal text-slate-500">
+                                        {row.keterangan}
+                                      </div>
+                                    )}
                                   </td>
                                   <td class="whitespace-nowrap px-3.5 py-2.5 text-slate-600">
                                     {row.wilayah}
@@ -1391,7 +1401,9 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                                               ? row.keterangan?.toLowerCase().includes('diskualifikasi')
                                                 ? 'Diskualifikasi'
                                                 : 'Tidak Dinilai'
-                                              : '—'}
+                                              : computed.isPartial
+                                                ? 'Parsial'
+                                                : '—'}
                                         </span>
                                       )}
                                     </span>
@@ -1769,7 +1781,9 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                       Hasil Lomba Belum Tersedia
                     </h2>
                     <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                      {panduan ? (
+                      {computed?.event.notes ? (
+                        computed.event.notes
+                      ) : panduan ? (
                         <>
                           Rekap hasil untuk kategori <strong class="font-semibold text-slate-800">{displayHeading}</strong> belum tersedia. Ketentuan dan panduan resmi pelaksanaan dapat dibaca di bawah ini.
                         </>

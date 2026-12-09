@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { EDITIONS, withBase } from '../lib/constants';
+import { FEATURED_EDITIONS, withBase } from '../lib/constants';
 
 interface Props {
   title: string;
@@ -194,7 +194,7 @@ const websiteSchema = isHome
           </a>
           <span aria-hidden="true" class="mx-0.5 hidden h-4 w-px bg-slate-200 sm:inline-block" />
           {
-            EDITIONS.map((ed) => {
+            FEATURED_EDITIONS.map((ed) => {
               const yearPath = `/${ed.year}`;
               const isActive = pathname === yearPath || pathname.startsWith(`${yearPath}/`);
               return (

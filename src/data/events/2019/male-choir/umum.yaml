@@ -1,0 +1,61 @@
+edition: 2019
+category: male-choir
+seri: Umum
+dates: 22–24 Agustus 2019
+venue:
+  jemaat: Wilayah Manado Teling
+  wilayah: Manado Teling
+notes: "Sumber: Hasil Resmi FSPG 2019 Wilayah Manado Teling (KPPS GMIM). Dua jemaat tercatat tanpa nilai (-)."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-lahai-roi-malalayang
+    score: 81.88
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    score: 81.87
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-winangun
+    score: 81.68
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezar-talikuran
+    score: 80.47
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kinamang-kamanga
+    score: 80.41
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-musafir-kleak
+    score: 79.99
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-tincep
+    score: 79.64
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-efata-rumoong-bawah
+    score: 79.51
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-daniel-karumengan
+    score: 79.37
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-petra-sario-tumpaan
+    score: 79.35
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-zaitun-motoling
+    score: 78.64
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-leilem
+    score: null
+    status: dna
+  - nomor_urut: null
+    jemaat_id: gmim-sion-malalayang
+    score: null
+    status: dna
