@@ -1,0 +1,81 @@
+edition: 2024
+category: big-choir
+seri: B
+dates: "25–26 Oktober 2024"
+venue:
+  jemaat: "GMIM Zaitun Kiawa"
+  wilayah: "Kawangkoan"
+notes: "Peringkat resmi mengikuti nilai akhir pada Rekapan Nilai FSPG 2024 (termasuk tambahan +2 Ibadah Pembukaan dan penalti teknis bila ada). Gunakan tombol toggle pada tabel untuk membandingkan Nilai Juri Murni."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-syaloom-tumatangtang
+    score: 87.74
+    raw_score: 85.74
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezer-tumpaan-satu
+    score: 87.25
+    raw_score: 85.25
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-leilem
+    score: 87.18
+    raw_score: 85.18
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-kakaskasen-bait-el
+    score: 86.96
+    raw_score: 84.96
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-baitel-ranoiapo
+    score: 86.75
+    raw_score: 84.75
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-tikala-baru
+    score: 86.57
+    raw_score: 84.57
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-maesa-rumoong-bawah
+    score: 85.65
+    raw_score: 83.65
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sentrum-bitung
+    score: 85.1
+    raw_score: 83.1
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-nafiri-pangolombian
+    score: 85.01
+    raw_score: 83.01
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezer-motoling
+    score: 84.5
+    raw_score: 82.5
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-toure
+    score: 84.15
+    raw_score: 82.15
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-yerusalem-kalawat
+    score: 83.7
+    raw_score: 81.7
+    status: active
+    ibadah_buka: true

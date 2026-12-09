@@ -1,0 +1,65 @@
+edition: 2024
+category: teater-rohani
+seri: A
+dates: "25–26 Oktober 2024"
+venue:
+  jemaat: "Aula SMA Negeri 1 Kawangkoan"
+  wilayah: "Kawangkoan"
+  location: "Aula SMA Negeri 1 Kawangkoan"
+notes: "Peringkat resmi mengikuti nilai akhir pada Rekapan Nilai FSPG 2024 (termasuk tambahan +2 Ibadah Pembukaan dan penalti teknis bila ada). Gunakan tombol toggle pada tabel untuk membandingkan Nilai Juri Murni."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-sendangan
+    score: 88.7
+    raw_score: 87.7
+    status: active
+    ibadah_buka: true
+    keterangan: "OVERTIME (-1)"
+  - nomor_urut: null
+    jemaat_id: gmim-syalom-kolongan-atas
+    score: 88.63
+    raw_score: 86.63
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-victory-kairagi-weru
+    score: 88.19
+    raw_score: 86.19
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-betania-teling-tingkulu
+    score: 87.63
+    raw_score: 85.63
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bethesda-ranotana
+    score: 87.49
+    raw_score: 85.49
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-malalayang
+    score: 86.56
+    raw_score: 84.56
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-petra-bitung-karangria
+    score: 86.33
+    raw_score: 84.33
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-yerusalem-kolongan-atas
+    score: 85.99
+    raw_score: 83.99
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-teling
+    score: 84.67
+    raw_score: 82.67
+    status: active
+    ibadah_buka: true

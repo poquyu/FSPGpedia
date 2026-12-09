@@ -1,0 +1,706 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CautionNotice from '../../components/CautionNotice.astro';
+import { withBase } from '../../lib/constants';
+import {
+  getAllJemaatProfiles,
+  type JemaatProfile,
+} from '../../lib/jemaatStats';
+import {
+  formatPoints,
+  getFspgTierSummary,
+  TIER_META,
+  type JemaatTierRating,
+} from '../../lib/fspgTier';
+import { formatScore } from '../../lib/stats';
+
+export async function getStaticPaths() {
+  const profiles = getAllJemaatProfiles();
+  const tierSummary = getFspgTierSummary();
+  let bioEntries: CollectionEntry<'jemaatBio'>[] = [];
+  try {
+    bioEntries = await getCollection('jemaatBio');
+  } catch {
+    bioEntries = [];
+  }
+
+  const bioBySlug = new Map<string, CollectionEntry<'jemaatBio'>>();
+  for (const entry of bioEntries) {
+    const cleanId = entry.id.replace(/\.md$/i, '');
+    bioBySlug.set(cleanId, entry);
+  }
+
+  return profiles.map((profile) => ({
+    params: { slug: profile.id },
+    props: {
+      profile,
+      tierRating: tierSummary.byId.get(profile.id)!,
+      bioEntry: bioBySlug.get(profile.id) ?? null,
+    },
+  }));
+}
+
+interface Props {
+  profile: JemaatProfile;
+  tierRating: JemaatTierRating;
+  bioEntry: CollectionEntry<'jemaatBio'> | null;
+}
+
+const { profile, tierRating, bioEntry } = Astro.props;
+const tierMeta = TIER_META[tierRating.tier];
+const renderedBio = bioEntry ? await render(bioEntry) : null;
+const BioContent = renderedBio?.Content ?? null;
+
+const wilayahFilterHref = withBase(
+  `/jemaat?wilayah=${encodeURIComponent(profile.wilayah)}`
+);
+
+const pageTitle = `${profile.name} — FSPGpedia`;
+
+const descriptionParts = [
+  `${profile.name} (Wilayah ${profile.wilayah}${profile.kabupatenKota ? `, ${profile.kabupatenKota}` : ''})`,
+];
+if (profile.totalAppearances > 0) {
+  descriptionParts.push(
+    `tercatat ${profile.totalAppearances} penampilan di FSPG GMIM`
+  );
+  if (profile.podiums.total > 0) {
+    descriptionParts.push(
+      `dengan ${profile.podiums.juara1} Juara 1 dan ${profile.podiums.total} total podium`
+    );
+  }
+  if (profile.highestScore) {
+    descriptionParts.push(
+      `(nilai tertinggi ${profile.highestScore.score.toFixed(3)})`
+    );
+  }
+} else {
+  descriptionParts.push('pada ensiklopedia arsip FSPG GMIM');
+}
+const pageDescription = `${descriptionParts.join(' ')}.`;
+
+const hasPelatihColumn = profile.appearances.some((a) => Boolean(a.pelatih));
+
+const rankBadgeTone = (rank: number | null) => {
+  if (rank === 1) return 'border-amber-300 bg-amber-100 text-amber-950';
+  if (rank === 2) return 'border-slate-300 bg-slate-200 text-slate-900';
+  if (rank === 3) return 'border-orange-300 bg-orange-100 text-orange-950';
+  return 'border-slate-200 bg-slate-50 text-slate-700';
+};
+
+const predicateBadgeTone = (predicate: string | null) => {
+  if (predicate === 'Emas') return 'border-amber-200 bg-amber-50 text-amber-900';
+  if (predicate === 'Perak') return 'border-slate-300 bg-slate-100 text-slate-700';
+  if (predicate === 'Perunggu') return 'border-orange-200 bg-orange-50 text-orange-900';
+  return 'border-slate-200 bg-slate-50 text-slate-600';
+};
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <!-- Breadcrumb Band -->
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+        <a href={withBase('/')} class="hover:text-blue-700 hover:underline">Beranda</a>
+        <span aria-hidden="true" class="text-slate-300">/</span>
+        <a href={withBase('/jemaat')} class="hover:text-blue-700 hover:underline">Jemaat</a>
+        <span aria-hidden="true" class="text-slate-300">/</span>
+        <span class="font-semibold text-slate-800">{profile.name}</span>
+      </nav>
+
+      <a
+        href={wilayahFilterHref}
+        class="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 transition-colors"
+      >
+        <span>Wilayah {profile.wilayah}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Main Encyclopedia Page -->
+  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+    <!-- Page Title Header -->
+    <header class="mb-6 border-b border-slate-200 pb-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center rounded bg-slate-900 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">
+          Profil Jemaat
+        </span>
+        <a
+          href={wilayahFilterHref}
+          class="inline-flex items-center rounded border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-800 hover:bg-blue-100 transition-colors"
+        >
+          Wilayah {profile.wilayah}
+        </a>
+        {
+          profile.kabupatenKota && (
+            <span class="inline-flex items-center rounded border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+              {profile.kabupatenKota}
+            </span>
+          )
+        }
+      </div>
+      <h1 class="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        {profile.name}
+      </h1>
+      {
+        bioEntry?.data.summary && (
+          <p class="mt-1.5 max-w-3xl text-xs leading-relaxed text-slate-600 sm:text-sm">
+            {bioEntry.data.summary}
+          </p>
+        )
+      }
+    </header>
+
+    <!-- Two-Column Encyclopedia Layout: Infobox top on mobile, right sidebar on desktop -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+      <!-- Right-Hand Wiki Infobox Column -->
+      <div class="order-1 space-y-2.5 lg:order-2 lg:col-span-4">
+        <aside
+          aria-label="Ringkasan Profil Jemaat"
+          class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs"
+        >
+          <div class="border-b border-slate-200 bg-slate-900 px-4 py-3 text-white">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-300">
+              Informasi Jemaat GMIM
+            </p>
+            <h2 class="mt-0.5 text-base font-bold leading-snug text-white">
+              {profile.name}
+            </h2>
+          </div>
+
+          <!-- Dedicated FSPGpedia Tier & Points Section -->
+          <div class="border-b border-slate-200 bg-slate-50/80 px-4 py-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                FSPGpedia Tier
+              </span>
+              <a
+                href={withBase('/peringkat')}
+                class="text-[11px] font-semibold text-blue-700 hover:underline"
+              >
+                Lihat Peringkat →
+              </a>
+            </div>
+
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span
+                  class:list={[
+                    'inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-extrabold tracking-wide',
+                    tierMeta.badgeClass,
+                  ]}
+                >
+                  {tierRating.tierLabel}
+                </span>
+                <span class="text-xs font-medium text-slate-600">
+                  {tierRating.tierDescriptor}
+                </span>
+              </div>
+            </div>
+
+            <p class="mt-2 text-xs text-slate-600 tabular-nums">
+              {tierRating.sinodeRank !== null ? (
+                <>
+                  Peringkat Sinode:{' '}
+                  <strong class="font-bold text-slate-900">
+                    #{tierRating.sinodeRank}
+                  </strong>{' '}
+                  dari {tierRating.totalScoredJemaat} Jemaat Terdata
+                </>
+              ) : (
+                <span>Belum masuk peringkat terdata</span>
+              )}
+            </p>
+
+            <div class="mt-2.5 grid grid-cols-2 gap-2">
+              <div class="rounded-lg border border-slate-200 bg-white px-2.5 py-2">
+                <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                  Poin Rating Aktif
+                </div>
+                <div class="mt-0.5 text-base font-bold text-slate-900 tabular-nums">
+                  {formatPoints(tierRating.activePoints)}
+                </div>
+              </div>
+              <div class="rounded-lg border border-slate-200 bg-white px-2.5 py-2">
+                <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                  Poin Sepanjang Masa
+                </div>
+                <div class="mt-0.5 text-base font-bold text-slate-700 tabular-nums">
+                  {formatPoints(tierRating.allTimePoints)}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <dl class="divide-y divide-slate-100 text-xs">
+          <div class="grid grid-cols-12 gap-2 px-4 py-2.5">
+            <dt class="col-span-5 font-semibold text-slate-500">Wilayah</dt>
+            <dd class="col-span-7 font-semibold text-slate-900">
+              <a href={wilayahFilterHref} class="text-blue-700 hover:underline">
+                {profile.wilayah}
+              </a>
+            </dd>
+          </div>
+
+          {
+            profile.kabupatenKota && (
+              <div class="grid grid-cols-12 gap-2 px-4 py-2.5">
+                <dt class="col-span-5 font-semibold text-slate-500">Kabupaten / Kota</dt>
+                <dd class="col-span-7 font-medium text-slate-800">
+                  {profile.kabupatenKota}
+                </dd>
+              </div>
+            )
+          }
+
+          <div class="grid grid-cols-12 gap-2 px-4 py-2.5">
+            <dt class="col-span-5 font-semibold text-slate-500">Total Penampilan</dt>
+            <dd class="col-span-7 font-bold text-slate-900 tabular-nums">
+              {profile.totalAppearances} kali
+              {
+                profile.editionsParticipated.length > 0 && (
+                  <div class="mt-1 flex flex-wrap gap-1">
+                    {profile.editionsParticipated.map((yr) => (
+                      <a
+                        href={withBase(`/${yr}`)}
+                        class="inline-flex items-center rounded border border-slate-200 bg-slate-50 px-1.5 py-0.25 text-[10px] font-semibold text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 tabular-nums"
+                      >
+                        {yr}
+                      </a>
+                    ))}
+                  </div>
+                )
+              }
+            </dd>
+          </div>
+
+          <div class="grid grid-cols-12 gap-2 px-4 py-2.5">
+            <dt class="col-span-5 font-semibold text-slate-500">Ringkasan Podium</dt>
+            <dd class="col-span-7">
+              {
+                profile.podiums.total > 0 ? (
+                  <div class="flex flex-wrap gap-1.5 tabular-nums">
+                    <span class="inline-flex items-center rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[11px] font-bold text-amber-900">
+                      Juara 1: {profile.podiums.juara1}
+                    </span>
+                    <span class="inline-flex items-center rounded border border-slate-200 bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700">
+                      Juara 2: {profile.podiums.juara2}
+                    </span>
+                    <span class="inline-flex items-center rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[11px] font-semibold text-orange-900">
+                      Juara 3: {profile.podiums.juara3}
+                    </span>
+                  </div>
+                ) : (
+                  <span class="text-slate-400">Belum ada podium 1–3</span>
+                )
+              }
+            </dd>
+          </div>
+
+          {
+            profile.medals.total > 0 && (
+              <div class="grid grid-cols-12 gap-2 px-4 py-2.5">
+                <dt class="col-span-5 font-semibold text-slate-500">Predikat Medali</dt>
+                <dd class="col-span-7 flex flex-wrap gap-1.5 tabular-nums">
+                  {profile.medals.gold > 0 && (
+                    <span class="inline-flex items-center rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-900">
+                      Emas: {profile.medals.gold}
+                    </span>
+                  )}
+                  {profile.medals.silver > 0 && (
+                    <span class="inline-flex items-center rounded border border-slate-200 bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700">
+                      Perak: {profile.medals.silver}
+                    </span>
+                  )}
+                  {profile.medals.bronze > 0 && (
+                    <span class="inline-flex items-center rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[11px] font-semibold text-orange-900">
+                      Perunggu: {profile.medals.bronze}
+                    </span>
+                  )}
+                </dd>
+              </div>
+            )
+          }
+
+          {
+            profile.highestScore && (
+              <div class="grid grid-cols-12 gap-2 px-4 py-2.5">
+                <dt class="col-span-5 font-semibold text-slate-500">Nilai Tertinggi</dt>
+                <dd class="col-span-7">
+                  <div class="font-bold text-slate-900 tabular-nums">
+                    {profile.highestScore.score.toFixed(3)}
+                  </div>
+                  <a
+                    href={profile.highestScore.eventUrl}
+                    class="mt-0.5 inline-block text-[11px] text-blue-700 hover:underline"
+                  >
+                    {profile.highestScore.year} · {profile.highestScore.categoryLabel}
+                    {profile.highestScore.seri !== 'Umum' ? ` (${profile.highestScore.seriLabel})` : ''}
+                  </a>
+                </dd>
+              </div>
+            )
+          }
+
+          {
+            profile.latestSeriByCategory.length > 0 && (
+              <div class="px-4 py-3">
+                <dt class="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  Status Seri Terakhir (KPPS)
+                </dt>
+                <dd class="space-y-1.5">
+                  {profile.latestSeriByCategory.map((item) => (
+                    <a
+                      href={item.eventUrl}
+                      class="flex items-center justify-between gap-2 rounded-md border border-slate-100 bg-slate-50/80 px-2.5 py-1.5 hover:border-blue-200 hover:bg-blue-50/40 transition-colors"
+                    >
+                      <span class="font-medium text-slate-800">{item.categoryLabel}</span>
+                      <span class="flex items-center gap-1.5">
+                        <span class="rounded bg-slate-900 px-1.5 py-0.25 text-[10px] font-bold text-white">
+                          {item.seriLabel}
+                        </span>
+                        <span class="text-[10px] text-slate-400 tabular-nums">{item.year}</span>
+                      </span>
+                    </a>
+                  ))}
+                </dd>
+              </div>
+            )
+          }
+          </dl>
+        </aside>
+
+        <p class="px-1 text-[11px] italic leading-relaxed text-slate-500">
+          FSPGpedia Tier merupakan indeks pencapaian historis independen yang dihitung otomatis dari rekap hasil lomba terarsip, dan bukan merupakan penetapan Seri resmi oleh KPPS GMIM.
+        </p>
+      </div>
+
+      <!-- Left-Hand Main Article Body -->
+      <div class="order-2 space-y-6 lg:order-1 lg:col-span-8">
+        <!-- Optional Narrative Bio (only rendered when Markdown bio exists) -->
+        {
+          BioContent && (
+            <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+              <div class="space-y-3 text-sm leading-relaxed text-slate-700 [&_h2]:mt-5 [&_h2]:text-base [&_h2]:font-bold [&_h2]:text-slate-900 [&_h3]:mt-4 [&_h3]:text-sm [&_h3]:font-bold [&_h3]:text-slate-900 [&_strong]:font-semibold [&_strong]:text-slate-900 [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-5 [&_a]:font-medium [&_a]:text-blue-700 [&_a]:underline">
+                <BioContent />
+              </div>
+            </article>
+          )
+        }
+
+        <!-- Compact Achievement Summary Strip -->
+        <section aria-label="Ringkasan Statistik FSPG">
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                Penampilan
+              </p>
+              <p class="mt-1 text-2xl font-bold text-slate-900 tabular-nums">
+                {profile.totalAppearances}
+              </p>
+              <p class="mt-0.5 text-[11px] text-slate-500">
+                {profile.editionsParticipated.length > 0
+                  ? `${profile.editionsParticipated.length} edisi FSPG`
+                  : 'Belum terdata'}
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                Juara 1–3
+              </p>
+              <p class="mt-1 text-2xl font-bold text-slate-900 tabular-nums">
+                {profile.podiums.total}
+              </p>
+              <p class="mt-0.5 text-[11px] text-slate-500 tabular-nums">
+                {profile.podiums.juara1}× Juara 1
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                Medali Emas
+              </p>
+              <p class="mt-1 text-2xl font-bold text-amber-700 tabular-nums">
+                {profile.medals.gold}
+              </p>
+              <p class="mt-0.5 text-[11px] text-slate-500 tabular-nums">
+                {profile.medals.silver} Perak · {profile.medals.bronze} Perunggu
+              </p>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                Nilai Tertinggi
+              </p>
+              <p class="mt-1 text-2xl font-bold text-blue-700 tabular-nums">
+                {profile.highestScore ? profile.highestScore.score.toFixed(2) : '—'}
+              </p>
+              <p class="mt-0.5 truncate text-[11px] text-slate-500" title={profile.highestScore ? `${profile.highestScore.year} · ${profile.highestScore.categoryLabel}` : undefined}>
+                {profile.highestScore
+                  ? `${profile.highestScore.year} · ${profile.highestScore.categoryLabel}`
+                  : 'Skala 0–100'}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Riwayat Kompetisi FSPG Table -->
+        <section aria-labelledby="heading-riwayat-kompetisi">
+          <div class="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 id="heading-riwayat-kompetisi" class="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
+                Riwayat Kompetisi FSPG
+              </h2>
+              <p class="text-xs text-slate-500">
+                Diurutkan dari edisi terbaru. Klik kategori lomba untuk membuka klasemen lengkap.
+              </p>
+            </div>
+
+            {
+              profile.editionsParticipated.length > 1 && (
+                <div
+                  class="flex flex-wrap items-center gap-1"
+                  role="group"
+                  aria-label="Filter Tahun Kompetisi"
+                  data-year-filter-group
+                >
+                  <button
+                    type="button"
+                    data-year-filter="all"
+                    aria-pressed="true"
+                    class="cursor-pointer rounded-md border border-slate-900 bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white transition-colors"
+                  >
+                    Semua
+                  </button>
+                  {profile.editionsParticipated.map((yr) => (
+                    <button
+                      type="button"
+                      data-year-filter={String(yr)}
+                      aria-pressed="false"
+                      class="cursor-pointer rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:bg-blue-50 tabular-nums transition-colors"
+                    >
+                      {yr}
+                    </button>
+                  ))}
+                </div>
+              )
+            }
+          </div>
+
+          {
+            profile.appearances.length > 0 ? (
+              <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+                <div class="overflow-x-auto">
+                  <table class="min-w-full divide-y divide-slate-200 text-left text-xs sm:text-sm">
+                    <thead class="bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                      <tr>
+                        <th scope="col" class="w-16 px-3.5 py-3">Tahun</th>
+                        <th scope="col" class="px-3.5 py-3">Kategori &amp; Seri</th>
+                        <th scope="col" class="w-24 px-3 py-3 text-center">Peringkat</th>
+                        <th scope="col" class="w-24 px-3 py-3 text-right">Nilai</th>
+                        <th scope="col" class="w-28 px-3 py-3 text-center">Predikat</th>
+                        <th scope="col" class="w-20 px-3 py-3 text-right">Poin</th>
+                        {hasPelatihColumn && (
+                          <th scope="col" class="px-3.5 py-3">Pelatih</th>
+                        )}
+                        <th scope="col" class="px-3.5 py-3">Lokasi / Sesi</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100" id="riwayat-kompetisi-body">
+                      {profile.appearances.map((app, appIdx) => {
+                        const pt = tierRating.appearanceScores[appIdx];
+                        return (
+                        <tr
+                          data-edition={String(app.edition)}
+                          class="hover:bg-blue-50/30 transition-colors"
+                        >
+                          <td class="whitespace-nowrap px-3.5 py-3 font-bold tabular-nums text-slate-900">
+                            <a href={withBase(`/${app.edition}`)} class="hover:text-blue-700 hover:underline">
+                              {app.edition}
+                            </a>
+                          </td>
+
+                          <td class="px-3.5 py-3">
+                            <a
+                              href={app.eventUrl}
+                              class="font-semibold text-blue-700 hover:text-blue-900 hover:underline"
+                            >
+                              {app.categoryLabel}
+                              {!app.isSingleDivision ? ` · ${app.seriLabel}` : ''}
+                            </a>
+                            <div class="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
+                              {app.group && (
+                                <span class="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.25 font-semibold text-slate-700">
+                                  {app.group}
+                                </span>
+                              )}
+                              {app.peserta && <span>{app.peserta}</span>}
+                              {app.team && !app.peserta && (
+                                <span>{app.team.startsWith('Tim') ? app.team : `Tim ${app.team}`}</span>
+                              )}
+                              {app.isRegisteredOnly && app.teamsCount && (
+                                <span>Terdaftar ({app.teamsCount} Tim)</span>
+                              )}
+                            </div>
+                          </td>
+
+                          <td class="whitespace-nowrap px-3 py-3 text-center tabular-nums">
+                            {app.rank !== null ? (
+                              <span
+                                class:list={[
+                                  'inline-flex items-center justify-center rounded border px-2 py-0.5 text-xs font-bold',
+                                  rankBadgeTone(app.rank),
+                                ]}
+                              >
+                                {app.rank <= 3 ? `Juara ${app.rank}` : `#${app.rank}`}
+                              </span>
+                            ) : app.placementLabel ? (
+                              <span class="inline-flex items-center rounded border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-800">
+                                {app.placementLabel}
+                              </span>
+                            ) : (
+                              <span class="text-slate-400">—</span>
+                            )}
+                          </td>
+
+                          <td class="whitespace-nowrap px-3 py-3 text-right font-bold tabular-nums text-slate-900">
+                            {app.score !== null ? formatScore(app.score, app.scoreUnit) : '—'}
+                          </td>
+
+                          <td class="whitespace-nowrap px-3 py-3 text-center">
+                            {app.status === 'absent' ? (
+                              <span class="inline-flex items-center rounded border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-500">
+                                Tidak Tampil
+                              </span>
+                            ) : app.status === 'dna' ? (
+                              <span class="inline-flex items-center rounded border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
+                                Tidak Dinilai
+                              </span>
+                            ) : app.predicate ? (
+                              <span
+                                class:list={[
+                                  'inline-flex items-center rounded border px-2 py-0.5 text-[11px] font-semibold',
+                                  predicateBadgeTone(app.predicate),
+                                ]}
+                              >
+                                {app.predicate}
+                              </span>
+                            ) : app.isRegisteredOnly ? (
+                              <span class="inline-flex items-center rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                                Peserta
+                              </span>
+                            ) : (
+                              <span class="text-slate-400">—</span>
+                            )}
+                          </td>
+
+                          <td class="whitespace-nowrap px-3 py-3 text-right tabular-nums">
+                            {pt && pt.counted ? (
+                              <div
+                                title={`Poin dasar ${pt.basePoints} × Seri ${pt.seriMultiplier}x${pt.fieldGuardMultiplier < 1 ? ` × Guard ${pt.fieldGuardMultiplier}x` : ''} = ${formatPoints(pt.rawPoints)} (Aktif ${Math.round(pt.recencyWeight * 100)}%: ${formatPoints(pt.activePoints)})`}
+                              >
+                                <div class="font-bold text-blue-700">
+                                  +{formatPoints(pt.activePoints)}
+                                </div>
+                                {pt.recencyWeight < 1 && (
+                                  <div class="text-[10px] text-slate-400">
+                                    ({formatPoints(pt.rawPoints)})
+                                  </div>
+                                )}
+                              </div>
+                            ) : pt?.excludeReason === 'duplicate-event' ? (
+                              <span
+                                class="text-xs text-slate-400"
+                                title="Diambil satu tim dengan poin tertinggi per lomba"
+                              >
+                                —
+                              </span>
+                            ) : pt?.excludeReason === 'non-top10-cap' ? (
+                              <span
+                                class="text-xs text-slate-400"
+                                title="Melebihi batas 3 entri non-10 Besar per tahun"
+                              >
+                                —
+                              </span>
+                            ) : (
+                              <span class="text-xs text-slate-300">0</span>
+                            )}
+                          </td>
+
+                          {hasPelatihColumn && (
+                            <td class="px-3.5 py-3 text-xs text-slate-700">
+                              {app.pelatih ?? <span class="text-slate-300">—</span>}
+                            </td>
+                          )}
+
+                          <td class="px-3.5 py-3 text-xs text-slate-600">
+                            <div class="font-medium text-slate-800">{app.venueJemaat}</div>
+                            <div class="text-[11px] text-slate-500">
+                              {app.session ? `${app.dates} · Sesi ${app.session}` : app.dates}
+                            </div>
+                          </td>
+                        </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ) : (
+              <div class="rounded-xl border border-slate-200 bg-white px-5 py-8 text-center shadow-xs">
+                <p class="text-sm font-semibold text-slate-700">
+                  Belum ada catatan penampilan lomba FSPG 2022–2026
+                </p>
+                <p class="mt-1 text-xs text-slate-500">
+                  Data riwayat lomba akan muncul otomatis saat jemaat ini tercatat pada hasil resmi FSPG GMIM.
+                </p>
+              </div>
+            )
+          }
+        </section>
+
+        <!-- Attribution Footer + Caution Notice -->
+        <section class="space-y-3">
+          <div class="rounded-xl border border-slate-200 bg-slate-100/70 px-4 py-3 text-xs leading-relaxed text-slate-600">
+            <strong class="font-semibold text-slate-800">Sumber &amp; Atribusi Data:</strong>{' '}
+            Rekam jejak kompetisi pada halaman ini dihimpun dari rekapan nilai resmi Komisi Pelayanan Pemuda Sinode (KPPS) GMIM dan dokumentasi panitia pelaksana FSPG GMIM pada tiap edisi.
+          </div>
+
+          <CautionNotice />
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const group = document.querySelector('[data-year-filter-group]');
+      const tbody = document.getElementById('riwayat-kompetisi-body');
+      if (!group || !tbody) return;
+
+      const buttons = Array.from(group.querySelectorAll('button[data-year-filter]'));
+      const rows = Array.from(tbody.querySelectorAll('tr[data-edition]'));
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-year-filter') || 'all';
+          buttons.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'cursor-pointer rounded-md border border-slate-900 bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white tabular-nums transition-colors'
+              : 'cursor-pointer rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:bg-blue-50 tabular-nums transition-colors';
+          });
+
+          rows.forEach((row) => {
+            const match = target === 'all' || row.getAttribute('data-edition') === target;
+            row.classList.toggle('hidden', !match);
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,30 @@
+edition: 2024
+category: masamper
+seri: Umum
+dates: "25–26 Oktober 2024"
+venue:
+  jemaat: "Terminal Kawangkoan"
+  wilayah: "Kawangkoan"
+  location: "Terminal Kawangkoan"
+notes: "Skor Masamper 2024 menggunakan skala poin kumulatif ditambah +200 poin Ibadah Pembukaan (nilai juri: 1751 / 1747 / 1742 / 1739 / 1730 → nilai akhir: 1951 / 1947 / 1942 / 1939 / 1930)."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-bahu
+    score: 1951
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezer-posokan
+    score: 1947
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-el-roi-malalayang
+    score: 1942
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-betel-pintu-kota-besar
+    score: 1939
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-gunung-woka
+    score: 1930
+    status: active

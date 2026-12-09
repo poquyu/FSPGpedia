@@ -1,0 +1,65 @@
+edition: 2023
+category: big-choir
+seri: A1
+dates: "3–5 November 2023"
+venue:
+  jemaat: "GMIM Genesaret Perum Watutumou Permai"
+  wilayah: "Kalawat I"
+notes: "Sumber: Rekapan Hasil FSPG 2023 Kalawat Raya."
+results:
+  - nomor_urut: 14
+    jemaat_id: gmim-sion-teling
+    score: 86.48
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-bethesda-ranotana
+    score: 85.8
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-getsemani-lansot
+    score: 85.22
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-kalvari-dan-matius-pineleng
+    score: 84.93
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-baitlahim-talete
+    score: 84.79
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-kakaskasen-maranatha
+    score: 84.53
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-maranatha-paslaten
+    score: 84.25
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-kalvari-tombasian-atas
+    score: 84.18
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-damai-sejahtera-lahendong
+    score: 84.1
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-eben-haezar-talikuran
+    score: 82.96
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-gloria-taratara
+    score: 81.76
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    score: 80.45
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-viadolorosa-kairagi-ii
+    score: 80.29
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-imanuel-buntong
+    score: 78.79
+    status: active

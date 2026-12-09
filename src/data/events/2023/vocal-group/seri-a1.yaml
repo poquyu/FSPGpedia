@@ -1,0 +1,89 @@
+edition: 2023
+category: vocal-group
+seri: A1
+dates: "3–5 November 2023"
+venue:
+  jemaat: "GMIM Syalom Tetempangan"
+  wilayah: "Kalawat III"
+notes: "Sumber: Rekapan Hasil FSPG 2023 Kalawat Raya."
+results:
+  - nomor_urut: 12
+    jemaat_id: gmim-petra-sawangan
+    score: 87.78
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-syalom-toungkuramber
+    score: 86.84
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-eklesia-sario-titiwungen
+    score: 86.05
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-zaitun-kiawa
+    score: 85.67
+    status: active
+  - nomor_urut: 19
+    jemaat_id: gmim-imanuel-koya
+    score: 85.63
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-mahanaim-wewelen
+    score: 85.35
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-bukit-hermon-malalayang
+    score: 85.31
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-torsina-tumumpa
+    score: 85.15
+    status: active
+  - nomor_urut: 20
+    jemaat_id: gmim-getsemani-griya-kembuan-asri
+    score: 84.56
+    status: active
+  - nomor_urut: 18
+    jemaat_id: gmim-yohanes-teling-atas
+    score: 84.34
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-tumpengan-sea
+    score: 83.93
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-eben-haezer-treman
+    score: 83.81
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-bukit-moria-rike
+    score: 83.72
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-getsemani-sumompo
+    score: 83.66
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-syalom-karombasan
+    score: 83.42
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-bethesda-mokupa
+    score: 83.3
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-betlehem-tataaran-i
+    score: 83.26
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-alfa-omega-rinegetan
+    score: 83.23
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-petra-paniki-bawah
+    score: 83.15
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-pniel-watulambot
+    score: 82.4
+    status: active

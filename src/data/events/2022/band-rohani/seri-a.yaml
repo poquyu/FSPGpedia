@@ -1,0 +1,49 @@
+edition: 2022
+category: band-rohani
+seri: A
+dates: 21–22 Oktober 2022
+venue:
+  jemaat: GMIM Betesda Perkamil
+  wilayah: Manado Timur V
+notes: "Skor Band Rohani 2022 menggunakan skala poin akumulasi juri (720–882). Terbaik Seri A: Vokal — GMIM Imanuel Bahu · Gitar — GMIM Kalvari Malalayang · Bass — GMIM Sion Perak Sorong · Keyboard — GMIM Sion Perak Sorong · Drum — GMIM Sion Perak Sorong."
+results:
+  - nomor_urut: 4
+    jemaat_id: gmim-kalvari-malalayang
+    score: 882
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-sion-perak-sorong
+    score: 845
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-bukit-moria-winangun
+    score: 788
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-imanuel-bahu
+    score: 783
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    score: 776
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-bukit-moria-rike
+    score: 775
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-sion-winangun
+    score: 751
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-eben-haezer-suwaan
+    score: 728
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-waleta-pineleng
+    score: 720
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-bukit-zaitun-sea-perum-bukit-nyiur
+    score: null
+    status: absent

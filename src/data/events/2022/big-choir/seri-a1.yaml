@@ -1,0 +1,76 @@
+edition: 2022
+category: big-choir
+seri: A1
+dates: 22 Oktober 2022
+venue:
+  jemaat: GMIM Sion Ranomuut
+  wilayah: Manado Timur II
+results:
+  - nomor_urut: 14
+    jemaat_id: gmim-maranatha-paslaten
+    score: 85.93
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-getsemani-lansot
+    score: 84.6
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-bethesda-ranotana
+    score: 84.45
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-kakaskasen-maranatha
+    score: 84.37
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-baitlahim-talete
+    score: 84.13
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-kalvari-pineleng
+    score: 83.38
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    score: 82.95
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-kalvari-tombasian-atas
+    score: 82.58
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-gloria-taratara
+    score: 82.58
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-eben-haezar-talikuran
+    score: 82.31
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-solafide-tinoor
+    score: 82.26
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-imanuel-tara-tara
+    score: 81.99
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-betlehem-tataaran-ii
+    score: 81.27
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-sentrum-dame-tosuraya
+    score: 80.61
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-solafide-rasi-satu
+    score: 80.52
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-tesalonika-buyungon
+    score: 79.82
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-bukit-moria-malalayang
+    score: 79.27
+    status: active

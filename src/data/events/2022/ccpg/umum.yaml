@@ -1,0 +1,43 @@
+edition: 2022
+category: ccpg
+seri: Umum
+dates: 21–23 Oktober 2022
+venue:
+  jemaat: GMIM Efrata Paal Dua
+  wilayah: Manado Timur VI
+format: bracket
+score_unit: pts
+notes: Data CCPG 2022 menampilkan hasil resmi Babak Final (3 Besar).
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-yerusalem-tataaran-i
+    team: SOLAFIDE
+    round_reached: Champion
+    score: 1775
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-rike
+    team: GENESIS
+    round_reached: Runner Up 1
+    score: 50
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-samaria-pakowa
+    team: YOSFAITHFUL
+    round_reached: Runner Up 2
+    score: 0
+    status: active
+rounds:
+  final:
+    - placement: Champion
+      team: SOLAFIDE
+      jemaat_id: gmim-yerusalem-tataaran-i
+      points: 1775
+    - placement: Runner Up 1
+      team: GENESIS
+      jemaat_id: gmim-bukit-moria-rike
+      points: 50
+    - placement: Runner Up 2
+      team: YOSFAITHFUL
+      jemaat_id: gmim-samaria-pakowa
+      points: 0

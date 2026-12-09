@@ -1,0 +1,225 @@
+edition: 2025
+category: vocal-group
+seri: A
+dates: "24–26 Oktober 2025"
+venue:
+  jemaat: "GMIM Getsemani Griya Kembuan Asri"
+  wilayah: "Tondano V"
+links:
+  instagram:
+    label: "@panlokfspg2025getsemanigka"
+    url: "https://www.instagram.com/panlokfspg2025getsemanigka/"
+notes: "Peringkat resmi mengikuti NILAI FIX pada Rekapan Nilai FSPG 2025 (termasuk tambahan +2 Ibadah Pembukaan dan penalti teknis bila ada). Gunakan tombol toggle pada tabel untuk membandingkan Nilai Juri Murni."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-tara-tara
+    score: 87.89
+    raw_score: 85.89
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-hidup-baru-maesa-unima
+    score: 87.82
+    raw_score: 85.82
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezer-ampreng
+    score: 87.74
+    raw_score: 85.74
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-elim-kolongan
+    score: 87.7
+    raw_score: 85.7
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezer-kombi
+    score: 87.67
+    raw_score: 85.67
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-yerusalem-kalawat
+    score: 87.59
+    raw_score: 85.59
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-ayalon-karombasan
+    score: 87.54
+    raw_score: 85.54
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-lembah-kasih-tataaran-ii
+    score: 87.5
+    raw_score: 85.5
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-efrata-paal-2
+    score: 87.38
+    raw_score: 85.38
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-pniel-kairagi-i
+    score: 87.18
+    raw_score: 85.18
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-tamporok-airmadidi-atas
+    score: 86.84
+    raw_score: 84.84
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-adulam-bumi-nyiur-tingkulu
+    score: 86.76
+    raw_score: 84.76
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-ranowangko
+    score: 86.68
+    raw_score: 84.68
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-betani-sindulang-singkil
+    score: 86.51
+    raw_score: 84.51
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-sinai-woloan
+    score: 86.48
+    raw_score: 84.48
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sentrum-airmadidi
+    score: 86.4
+    raw_score: 84.4
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-exodus-watuliney
+    score: 86.15
+    raw_score: 85.15
+    status: active
+    ibadah_buka: true
+    keterangan: "BATIK CEWEK CUMAN SALEMPANG (-1)"
+  - nomor_urut: null
+    jemaat_id: gmim-sumber-berkat-malalayang-satu
+    score: 85.95
+    raw_score: 83.95
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-salomo-kairagi-satu
+    score: 85.88
+    raw_score: 83.88
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-daniel-karumengan
+    score: 85.86
+    raw_score: 83.86
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-kanaan-ranotana-weru
+    score: 85.79
+    raw_score: 85.79
+    status: active
+    ibadah_buka: false
+  - nomor_urut: null
+    jemaat_id: gmim-solagratia-tikala
+    score: 85.78
+    raw_score: 83.78
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-wioi
+    score: 85.69
+    raw_score: 83.69
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-syalom-dimembe
+    score: 85.65
+    raw_score: 83.65
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-agape-malendeng
+    score: 85.53
+    raw_score: 83.53
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-petra-perum-permata-asri-sea
+    score: 85.39
+    raw_score: 83.39
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-sendangan
+    score: 85.23
+    raw_score: 83.23
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-nafiri-walewangko
+    score: 85.02
+    raw_score: 83.02
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sangkakala-malalayang-satu
+    score: 84.98
+    raw_score: 82.98
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-diaspora-watutumou
+    score: 84.97
+    raw_score: 82.97
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-walinouw-tumaluntung
+    score: 84.73
+    raw_score: 83.73
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-solafide-kali
+    score: 84.7
+    raw_score: 84.7
+    status: active
+    ibadah_buka: false
+  - nomor_urut: null
+    jemaat_id: gmim-immanuel-pinapalangkow
+    score: 84.5
+    raw_score: 84.5
+    status: active
+    ibadah_buka: false
+  - nomor_urut: null
+    jemaat_id: gmim-pniel-tulap
+    score: 84
+    raw_score: 84
+    status: active
+    ibadah_buka: false
+  - nomor_urut: null
+    jemaat_id: gmim-efrata-sentrum-kauneran
+    score: 82.32
+    raw_score: 83.32
+    status: active
+    ibadah_buka: false
+    keterangan: "CEWEK TIDAK ADA BATIK (-1)"

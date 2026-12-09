@@ -32,6 +32,12 @@ const eventResultSchema = z.object({
   prelim_score: z.number().optional(),
   pelatih: z.string().optional(),
   score: z.number().nullable(),
+  /** Raw jury score prior to +2 Ibadah Pembukaan bonus / technical penalties */
+  raw_score: z.number().nullable().optional(),
+  /** Whether the congregation attended Ibadah Pembukaan (+2 bonus) */
+  ibadah_buka: z.boolean().nullable().optional(),
+  /** Official committee note (penalty, disqualification, DNA reason) */
+  keterangan: z.string().nullable().optional(),
   status: z.enum(['active', 'dna', 'absent']),
   stage: stageScheduleSchema.optional(),
 });
@@ -103,6 +109,7 @@ const events = defineCollection({
       'big-choir',
       'vocal-group',
       'equal-choir',
+      'male-choir',
       'ccpg',
       'band-rohani',
       'teater-rohani',
@@ -110,6 +117,8 @@ const events = defineCollection({
       'rebana',
       'banners',
       'youth-singer',
+      'kolintang',
+      'masamper',
     ]),
     seri: z.enum(['S', 'A1', 'A', 'B', 'Umum', 'Male', 'Female']),
     dates: z.string(),
@@ -132,4 +141,14 @@ const events = defineCollection({
   }),
 });
 
-export const collections = { jemaat, events };
+const jemaatBio = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/jemaat-bio' }),
+  schema: z.object({
+    title: z.string().optional(),
+    summary: z.string().optional(),
+    established: z.string().optional(),
+    updated: z.string().optional(),
+  }),
+});
+
+export const collections = { jemaat, events, jemaatBio };

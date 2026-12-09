@@ -1,0 +1,43 @@
+edition: 2024
+category: ccpg
+seri: B
+dates: "25 Oktober 2024"
+venue:
+  jemaat: "GMIM Solafide Uner"
+  wilayah: "Kawangkoan"
+format: bracket
+score_unit: pts
+notes: "Sumber: Rekapan Nilai FSPG 2024 (Final 3 Besar). Nomor urut dan daftar lengkap peserta penyisihan belum tersedia pada dokumen rekapan."
+rounds:
+  final:
+    - placement: Champion
+      team: "Ester"
+      jemaat_id: gmim-betlehem-tataaran-i
+      points: 1225
+    - placement: Runner Up 1
+      team: "Gaby"
+      jemaat_id: gmim-betlehem-tataaran-i
+      points: 675
+    - placement: Runner Up 2
+      team: "Regu A"
+      jemaat_id: gmim-kolam-betesda-tikala
+      points: 500
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-tataaran-i
+    team: "Ester"
+    round_reached: Final (Champion)
+    score: 1225
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-tataaran-i
+    team: "Gaby"
+    round_reached: Final (Runner Up 1)
+    score: 675
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kolam-betesda-tikala
+    team: "Regu A"
+    round_reached: Final (Runner Up 2)
+    score: 500
+    status: active

@@ -31,10 +31,14 @@ export const BUKU_PANDUAN_DRIVE_URL_2026 =
 export interface EditionMetadata {
   year: number;
   title: string;
+  locationBadge: string;
   theme: string;
-  bibleVerse: string;
-  logoPath: string;
-  logoAlt: string;
+  subTheme?: string;
+  bibleVerse?: string;
+  logoPath?: string;
+  logoAlt?: string;
+  logoWidth?: number;
+  logoHeight?: number;
   welcomeText: string;
   hostRegion: string;
   hostDetail: string;
@@ -42,26 +46,183 @@ export interface EditionMetadata {
   competitionDates: string;
   committeeChair: string;
   kppsLeadership: string;
-  driveUrl: string;
+  driveUrl?: string;
+  instagram?: {
+    label: string;
+    url: string;
+  };
+  accent: {
+    badge: string;
+    themeText: string;
+    logoBg: string;
+    crestBg: string;
+    crestBorder: string;
+    crestText: string;
+  };
 }
 
-export const EDITION_META_2026: EditionMetadata = {
-  year: 2026,
-  title: 'Festival Seni Pemuda Gereja (FSPG) se-Sinode GMIM 2026',
-  theme: 'Singsingkan Lenganmu, Teruskan Pelayanan',
-  bibleVerse: '1 Korintus 15:58',
-  logoPath: '/images/fspg-2026-logo.png',
-  logoAlt: 'Logo Resmi FSPG GMIM 2026 Tomohon — Singsingkan Lenganmu, Teruskan Pelayanan',
-  welcomeText:
-    '“Karena itu, saudara-saudaraku yang terkasih, berdirilah teguh, jangan goyah, dan giatlah selalu dalam pekerjaan Tuhan! Sebab kamu tahu bahwa dalam persekutuan dengan Tuhan jerih payahmu tidak sia-sia.”',
-  hostRegion: 'Wilayah Tomohon (14 Jemaat Penyelenggara)',
-  hostDetail: 'Tomohon I, Tomohon V, Tomohon Sentrum & Kakaskasen',
-  openingService: 'Minggu, 15 Nov 2026 · 16.00 WITA (GMIM Nazaret Matani)',
-  competitionDates: '20–22 November 2026 (09.00 WITA – selesai)',
-  committeeChair: 'Dkn. Oktavianus P. Mende, SH, M.Kn (Ketua Umum) · Pnt. dr. Elim E. P. Rau, M.Kes (Ketua Harian)',
-  kppsLeadership: 'Pnt. Rio A. J. Dondokambey, B.Sc, MM (Ketua) · Pnt. Fristo Saul, SM (Sekretaris)',
-  driveUrl: BUKU_PANDUAN_DRIVE_URL_2026,
+export const EDITIONS_META: Record<number, EditionMetadata> = {
+  2026: {
+    year: 2026,
+    title: 'Festival Seni Pemuda Gereja (FSPG) se-Sinode GMIM 2026',
+    locationBadge: 'Kota Tomohon',
+    theme: 'Singsingkan Lenganmu, Teruskan Pelayanan',
+    bibleVerse: '1 Korintus 15:58',
+    logoPath: '/images/fspg-2026-logo.png',
+    logoAlt: 'Logo Resmi FSPG GMIM 2026 Tomohon — Singsingkan Lenganmu, Teruskan Pelayanan',
+    logoWidth: 520,
+    logoHeight: 827,
+    welcomeText:
+      '“Karena itu, saudara-saudaraku yang terkasih, berdirilah teguh, jangan goyah, dan giatlah selalu dalam pekerjaan Tuhan! Sebab kamu tahu bahwa dalam persekutuan dengan Tuhan jerih payahmu tidak sia-sia.”',
+    hostRegion: 'Wilayah Tomohon (14 Jemaat Penyelenggara)',
+    hostDetail: 'Tomohon I, Tomohon V, Tomohon Sentrum & Kakaskasen',
+    openingService: 'Minggu, 15 Nov 2026 · 16.00 WITA (GMIM Nazaret Matani)',
+    competitionDates: '20–22 November 2026 (09.00 WITA – selesai)',
+    committeeChair:
+      'Dkn. Oktavianus P. Mende, SH, M.Kn (Ketua Umum) · Pnt. dr. Elim E. P. Rau, M.Kes (Ketua Harian)',
+    kppsLeadership:
+      'Pnt. Rio A. J. Dondokambey, B.Sc, MM (Ketua) · Pnt. Fristo Saul, SM (Sekretaris)',
+    driveUrl: BUKU_PANDUAN_DRIVE_URL_2026,
+    accent: {
+      badge: 'border-pink-200 bg-pink-50 text-pink-800',
+      themeText: 'text-purple-800',
+      logoBg: 'from-pink-50/40 via-slate-50 to-white',
+      crestBg: 'from-pink-600 to-purple-800',
+      crestBorder: 'border-pink-200',
+      crestText: 'text-pink-700',
+    },
+  },
+  2025: {
+    year: 2025,
+    title: 'Festival Seni Pemuda Gereja (FSPG) se-Sinode GMIM 2025',
+    locationBadge: 'Tondano · Minahasa',
+    theme: "God's Grace: Serving Him and Others",
+    subTheme: 'Diberkati untuk Jadi Berkat',
+    bibleVerse: 'Yohanes 6:9',
+    logoPath: '/images/fspg-2025-logo.png',
+    logoAlt: "Logo Resmi FSPG GMIM 2025 Tondano — God's Grace: Serving Him and Others",
+    logoWidth: 678,
+    logoHeight: 532,
+    welcomeText:
+      'Mengangkat kisah seorang anak dengan lima roti dan dua ikan di tangan Yesus — melambangkan kasih karunia Allah yang bekerja lewat talenta pemuda untuk memuliakan Tuhan dan melayani sesama.',
+    hostRegion: 'Wilayah Tondano II & Tondano V (15 Jemaat Penyelenggara)',
+    hostDetail: 'Kabupaten Minahasa · Wilayah Tondano II & Tondano V',
+    openingService: 'Minggu, 19 Okt 2025 · 16.00 WITA (Wale Ne Tou Tondano)',
+    competitionDates: '24–26 Oktober 2025',
+    committeeChair:
+      'Drs. Riviva W. Maringka, M.Si (Ketua Umum) · Dkn. Johnny Tendean, AP., M.AP (Ketua Harian)',
+    kppsLeadership:
+      'Pnt. Rio A. J. Dondokambey, BS., MM (Ketua) · Pnt. Frysto Saul, SM (Sekretaris)',
+    accent: {
+      badge: 'border-teal-200 bg-teal-50 text-teal-800',
+      themeText: 'text-teal-800',
+      logoBg: 'from-teal-50/40 via-slate-50 to-white',
+      crestBg: 'from-teal-600 to-emerald-800',
+      crestBorder: 'border-teal-200',
+      crestText: 'text-teal-700',
+    },
+  },
+  2024: {
+    year: 2024,
+    title: 'Festival Seni Pemuda Gereja (FSPG) se-Sinode GMIM 2024',
+    locationBadge: 'Kawangkoan · Minahasa',
+    theme: 'Simfoni Menghadirkan Harmoni',
+    subTheme:
+      'Semangat Obor Pembangunan Ciptakan Keindahan dalam Solidaritas, Biarlah Tuhan Semakin Besar, dan Aku Semakin Kecil',
+    bibleVerse: 'Yohanes 3:30',
+    logoPath: '/images/fspg-2024-logo.png',
+    logoAlt: 'Logo Resmi FSPG GMIM 2024 Kawangkoan — Simfoni Menghadirkan Harmoni',
+    logoWidth: 560,
+    logoHeight: 724,
+    welcomeText:
+      'Menjadikan seni sebagai medium mempererat persaudaraan, membangun kebersamaan, serta memperkokoh iman Pemuda GMIM dalam cinta kasih dan solidaritas.',
+    hostRegion: 'Wilayah Kawangkoan (9 Jemaat Penyelenggara)',
+    hostDetail: 'Kabupaten Minahasa · Wilayah Kawangkoan',
+    openingService: 'Minggu, 20 Okt 2024 · 17.00 WITA (Stadion S.H. Sarundajang)',
+    competitionDates: '25–27 Oktober 2024',
+    committeeChair:
+      'Pnt. Dr. Lynda D. Watania, MM., M.Si (Ketua Umum) · Pnt. dr. Maya Rambitan, M.Kes (Ketua Harian)',
+    kppsLeadership:
+      'Pnt. Rio A. J. Dondokambey, BS., MM (Ketua) · Pnt. Frysto Saul, SM (Sekretaris)',
+    accent: {
+      badge: 'border-purple-200 bg-purple-50 text-purple-800',
+      themeText: 'text-purple-800',
+      logoBg: 'from-purple-50/50 via-slate-50 to-white',
+      crestBg: 'from-purple-700 to-fuchsia-700',
+      crestBorder: 'border-purple-200',
+      crestText: 'text-purple-700',
+    },
+  },
+  2023: {
+    year: 2023,
+    title: 'Festival Seni Pemuda Gereja (FSPG) se-Sinode GMIM 2023',
+    locationBadge: 'Kalawat Raya · Minahasa Utara',
+    theme: 'Expressions of Faith: Art Beyond Words',
+    subTheme: 'Ekspresi Iman: Seni Melampaui Kata-kata',
+    logoPath: '/images/fspg-2023-logo.png',
+    logoAlt: 'Logo Resmi FSPG GMIM 2023 Kalawat Raya — Expressions of Faith: Art Beyond Words',
+    logoWidth: 622,
+    logoHeight: 426,
+    welcomeText:
+      'Wadah bagi Pemuda GMIM Obor Pembangunan untuk mengekspresikan iman, puji-pujian, dan cinta kasih kepada Tuhan melalui karya dan kreativitas seni.',
+    hostRegion: 'Wilayah Kalawat Raya (15 Lokasi Lomba)',
+    hostDetail: 'Kabupaten Minahasa Utara · Kalawat I, II, III & IV',
+    openingService: 'Sabtu, 28 Okt 2023 (Kompleks Bendungan Kuwil Kawangkoan)',
+    competitionDates: '3–5 November 2023',
+    committeeChair: 'Joune Ganda, SE, MAP (Ketua Umum)',
+    kppsLeadership:
+      'Pnt. Rio A. J. Dondokambey, B.S, MM (Ketua) · Pnt. Frysto Saul, SM (Sekretaris)',
+    accent: {
+      badge: 'border-rose-200 bg-rose-50 text-rose-900',
+      themeText: 'text-rose-900',
+      logoBg: 'from-rose-50/45 via-slate-50 to-white',
+      crestBg: 'from-rose-900 via-pink-900 to-fuchsia-950',
+      crestBorder: 'border-rose-200',
+      crestText: 'text-rose-800',
+    },
+  },
+  2022: {
+    year: 2022,
+    title: 'Festival Seni Pemuda Gereja (FSPG) se-Sinode GMIM 2022',
+    locationBadge: 'Manado Timur · Kota Manado',
+    theme: 'The Precious Talents For Christ',
+    subTheme:
+      'Bersama seluruh orang percaya, Pemuda GMIM senantiasa mempersembahkan talenta yang Tuhan anugerahkan untuk kemuliaan nama-Nya.',
+    bibleVerse: 'Roma 11:36; Kolose 3:16',
+    logoPath: '/images/fspg-2022-logo.png',
+    logoAlt: 'Logo Resmi FSPG GMIM 2022 Wilayah Manado Timur II, V & VI — The Precious Talents For Christ',
+    logoWidth: 680,
+    logoHeight: 391,
+    welcomeText:
+      '“Sebab segala sesuatu adalah dari Dia, dan oleh Dia, dan kepada Dia: Bagi Dialah kemuliaan sampai selama-lamanya!”',
+    hostRegion: 'Wilayah Manado Timur II, V & VI (15 Jemaat Penyelenggara)',
+    hostDetail: 'Kota Manado · Manado Timur II (5), V (5) & VI (5)',
+    openingService: 'Jumat, 21 Okt 2022 · 09.00 WITA (Lapangan Sparta Tikala)',
+    competitionDates: '21–23 Oktober 2022',
+    committeeChair:
+      'Dkn. Glady E.P. Kandouw, SE (Ketua Umum) · Pnt. Haposan D.P. Saragih, SH, MH (Sekretaris Umum)',
+    kppsLeadership:
+      'Pnt. Rio A. J. Dondokambey, BS (Ketua) · Pnt. Frysto Saul (Sekretaris)',
+    instagram: {
+      label: '@fspg22',
+      url: 'https://www.instagram.com/fspg22/',
+    },
+    accent: {
+      badge: 'border-fuchsia-200 bg-fuchsia-50 text-fuchsia-900',
+      themeText: 'text-indigo-900',
+      logoBg: 'from-fuchsia-50/45 via-indigo-50/30 to-white',
+      crestBg: 'from-indigo-950 via-purple-900 to-pink-700',
+      crestBorder: 'border-fuchsia-200',
+      crestText: 'text-fuchsia-800',
+    },
+  },
 };
+
+export const EDITION_META_2026: EditionMetadata = EDITIONS_META[2026];
+
+export function getEditionMeta(year: number): EditionMetadata | undefined {
+  return EDITIONS_META[year];
+}
 
 export interface TierOfficialMeta {
   hostJemaat: string;
@@ -157,7 +318,7 @@ const CHOIR_FEES: PanduanFeeItem[] = [
   { label: 'Tanda Official', amount: 'Rp 50.000 / orang' },
 ];
 
-export const PANDUAN_2026: Record<CategorySlug, CategoryPanduan> = {
+export const PANDUAN_2026: Partial<Record<CategorySlug, CategoryPanduan>> = {
   'small-choir': {
     officialName: 'Paduan Suara — Small Choir',
     summary:

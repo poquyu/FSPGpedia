@@ -1,0 +1,81 @@
+edition: 2023
+category: vocal-group
+seri: S
+dates: "3–5 November 2023"
+venue:
+  jemaat: "GMIM Rut Suwaan"
+  wilayah: "Kalawat II"
+notes: "Sumber: Rekapan Hasil FSPG 2023 Kalawat Raya."
+results:
+  - nomor_urut: 10
+    jemaat_id: gmim-kalvari-pineleng
+    score: 89.11
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-galilea-teling
+    score: 89.06
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-betlehem-tataaran-ii
+    score: 88.36
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-betlehem-maruasei-malalayang-ii
+    score: 87.7
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-nafiri-malalayang
+    score: 87.6
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-musafir-sukur
+    score: 87.39
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-bethel-teling-atas
+    score: 86.89
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-zaitun-mahakeret
+    score: 86.85
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-viadolorosa-kairagi-ii
+    score: 86.76
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-bukit-moria-tikala-baru
+    score: 86.66
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-betel-sario
+    score: 86.62
+    status: active
+  - nomor_urut: 18
+    jemaat_id: gmim-silo-watuliney
+    score: 86.37
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-damai-sola-fide-uner
+    score: 86.21
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-kinamang-kiawa
+    score: 86.04
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-kuranga-talete-ii
+    score: 85.83
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-musafir-kleak
+    score: 85.75
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-sola-gratia-rerewokan
+    score: 85.57
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-imanuel-laikit
+    score: 85.2
+    status: active

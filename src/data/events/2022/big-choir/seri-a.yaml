@@ -1,0 +1,104 @@
+edition: 2022
+category: big-choir
+seri: A
+dates: 21 Oktober 2022
+venue:
+  jemaat: GMIM Sion Ranomuut
+  wilayah: Manado Timur II
+results:
+  - nomor_urut: 20
+    jemaat_id: gmim-sion-teling
+    score: 84.95
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-damai-sejahtera-lahendong
+    score: 84.12
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-bukit-moria-winangun
+    score: 84.08
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-imanuel-buntong
+    score: 83.36
+    status: active
+  - nomor_urut: 23
+    jemaat_id: gmim-efrata-kalasey-satu
+    score: 83.1
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-pniel-liwutung
+    score: 82.41
+    status: active
+  - nomor_urut: 22
+    jemaat_id: gmim-sion-tempang
+    score: 82.12
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-kakaskasen-eben-haezer
+    score: 82.08
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-nafiri-tempang
+    score: 82.02
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-bait-el-kamasi
+    score: 81.85
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-setia-kudus-pondang
+    score: 81.67
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-sion-wioi
+    score: 81.39
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-efata-rumoong-bawah
+    score: 81.38
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-bukit-moria-rike
+    score: 81.17
+    status: active
+  - nomor_urut: 21
+    jemaat_id: gmim-imanuel-kawangkoan-bawah
+    score: 81.1
+    status: active
+  - nomor_urut: 18
+    jemaat_id: gmim-sion-lowu-ii
+    score: 80.91
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-sion-taraitak
+    score: 80.73
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-sentrum-airmadidi
+    score: 80.54
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-efrata-kaneyan
+    score: 80.51
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-bukit-sion-rurukan
+    score: 80.5
+    status: active
+  - nomor_urut: 19
+    jemaat_id: gmim-makedonia-lopana
+    score: 80.23
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-imanuel-leilem
+    score: 79.39
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-elim-pangu
+    score: 78.89
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-anugerah-lowu-satu
+    score: null
+    status: absent

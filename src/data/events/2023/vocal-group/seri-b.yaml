@@ -1,0 +1,431 @@
+edition: 2023
+category: vocal-group
+seri: B
+dates: "3–5 November 2023"
+venue:
+  jemaat: "GMIM Getsemani Perum Rizky Kolongan Tetempangan"
+  wilayah: "Kalawat III"
+notes: "Sumber: Rekapan Hasil FSPG 2023 Kalawat Raya. Nilai resmi mencerminkan pengurangan penalti / tidak mengikuti Ibadah Pembukaan (-2) bila ada; gunakan toggle pada tabel untuk membandingkan Nilai Juri Murni. Tidak tampil: GMIM MAHANAIM SAWANGAN (Tidak tampil); GMIM BAPA ABRAHAM TATAARAN PATAR (Tidak tampil)."
+results:
+  - nomor_urut: 82
+    jemaat_id: gmim-kalvari-malalayang
+    score: 85.42
+    raw_score: 85.42
+    status: active
+  - nomor_urut: 73
+    jemaat_id: gmim-getsemani-paal-iv
+    score: 85.187
+    raw_score: 85.187
+    status: active
+  - nomor_urut: 46
+    jemaat_id: gmim-kanaan-kulo
+    score: 85.143
+    raw_score: 85.143
+    status: active
+  - nomor_urut: 68
+    jemaat_id: gmim-kinilow-yerusalem
+    score: 85.01
+    raw_score: 85.01
+    status: active
+  - nomor_urut: 59
+    jemaat_id: gmim-eben-haezer-bumi-beringin
+    score: 84.703
+    raw_score: 84.703
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-siloam-tataaran-ii
+    score: 84.67
+    raw_score: 84.67
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-syalom-dendengan-dalam
+    score: 84.597
+    raw_score: 84.597
+    status: active
+  - nomor_urut: 38
+    jemaat_id: gmim-sion-sentrum-sendangan
+    score: 84.577
+    raw_score: 85.577
+    keterangan: "Terlambat naik Panggung (-1)"
+    status: active
+  - nomor_urut: 36
+    jemaat_id: gmim-baitel-tendeki
+    score: 84.573
+    raw_score: 84.573
+    status: active
+  - nomor_urut: 32
+    jemaat_id: gmim-betani-sindulang-singkil
+    score: 84.553
+    raw_score: 84.553
+    status: active
+  - nomor_urut: 54
+    jemaat_id: gmim-marturia-roong
+    score: 84.483
+    raw_score: 84.483
+    status: active
+  - nomor_urut: 55
+    jemaat_id: gmim-bukit-karmel-mapanget
+    score: 84.453
+    raw_score: 84.453
+    status: active
+  - nomor_urut: 25
+    jemaat_id: gmim-sentrum-manado
+    score: 84.44
+    raw_score: 84.44
+    status: active
+  - nomor_urut: 48
+    jemaat_id: gmim-sion-tumaluntung
+    score: 84.44
+    raw_score: 84.44
+    status: active
+  - nomor_urut: 72
+    jemaat_id: gmim-pniel-bahu
+    score: 84.373
+    raw_score: 84.373
+    status: active
+  - nomor_urut: 53
+    jemaat_id: gmim-eben-haezer-kombos
+    score: 84.36
+    raw_score: 84.36
+    status: active
+  - nomor_urut: 70
+    jemaat_id: gmim-tumoutou-kendis
+    score: 84.33
+    raw_score: 84.33
+    status: active
+  - nomor_urut: 58
+    jemaat_id: gmim-sion-warembungan
+    score: 84.317
+    raw_score: 84.317
+    status: active
+  - nomor_urut: 50
+    jemaat_id: gmim-sumber-berkat-malalayang-satu
+    score: 84.3
+    raw_score: 84.3
+    status: active
+  - nomor_urut: 21
+    jemaat_id: gmim-baitel-eris
+    score: 84.287
+    raw_score: 84.287
+    status: active
+  - nomor_urut: 29
+    jemaat_id: gmim-eben-haezer-ampreng
+    score: 84.237
+    raw_score: 84.237
+    status: active
+  - nomor_urut: 83
+    jemaat_id: gmim-pniel-kairagi-i
+    score: 84.223
+    raw_score: 84.223
+    status: active
+  - nomor_urut: 23
+    jemaat_id: gmim-baitani-kopi-wangker
+    score: 84.14
+    raw_score: 84.14
+    status: active
+  - nomor_urut: 40
+    jemaat_id: gmim-paulus-twm
+    score: 84.1
+    raw_score: 84.1
+    status: active
+  - nomor_urut: 67
+    jemaat_id: gmim-kasih-kristus
+    score: 84.083
+    raw_score: 84.083
+    status: active
+  - nomor_urut: 80
+    jemaat_id: gmim-diaspora-perum-bhayangkara-buha-permai
+    score: 84.07
+    raw_score: 84.07
+    status: active
+  - nomor_urut: 63
+    jemaat_id: gmim-elohim-kolongan-satu
+    score: 84.007
+    raw_score: 84.007
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-sesawi-watutumou
+    score: 84.003
+    raw_score: 84.003
+    status: active
+  - nomor_urut: 79
+    jemaat_id: gmim-baitani-paslaten
+    score: 83.997
+    raw_score: 83.997
+    status: active
+  - nomor_urut: 31
+    jemaat_id: gmim-riedel-kembes
+    score: 83.977
+    raw_score: 83.977
+    status: active
+  - nomor_urut: 65
+    jemaat_id: gmim-solafide-kali
+    score: 83.967
+    raw_score: 83.967
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-sangkakala-malalayang-satu
+    score: 83.93
+    raw_score: 83.93
+    status: active
+  - nomor_urut: 19
+    jemaat_id: gmim-moria-sasaran
+    score: 83.893
+    raw_score: 83.893
+    status: active
+  - nomor_urut: 18
+    jemaat_id: gmim-torsina-kembes
+    score: 83.89
+    raw_score: 83.89
+    status: active
+  - nomor_urut: 45
+    jemaat_id: gmim-waleta-pineleng
+    score: 83.883
+    raw_score: 83.883
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-exodus-watuliney
+    score: 83.88
+    raw_score: 83.88
+    status: active
+  - nomor_urut: 57
+    jemaat_id: gmim-firdaus-mayondi-tuminting
+    score: 83.88
+    raw_score: 83.88
+    status: active
+  - nomor_urut: 39
+    jemaat_id: gmim-yerusalem-batukota
+    score: 83.76
+    raw_score: 83.76
+    status: active
+  - nomor_urut: 60
+    jemaat_id: gmim-damai-belang
+    score: 83.733
+    raw_score: 83.733
+    status: active
+  - nomor_urut: 62
+    jemaat_id: gmim-imanuel-sendangan
+    score: 83.697
+    raw_score: 83.697
+    status: active
+  - nomor_urut: 30
+    jemaat_id: gmim-bukit-karmel-kakenturan
+    score: 83.603
+    raw_score: 83.603
+    status: active
+  - nomor_urut: 76
+    jemaat_id: gmim-bukit-zaitun-malalayang
+    score: 83.543
+    raw_score: 83.543
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-dalo-su-ruata-kombos-timur
+    score: 83.523
+    raw_score: 83.523
+    status: active
+  - nomor_urut: 35
+    jemaat_id: gmim-markus-kinilow
+    score: 83.503
+    raw_score: 83.503
+    status: active
+  - nomor_urut: 26
+    jemaat_id: gmim-eklesia-pandu
+    score: 83.393
+    raw_score: 83.393
+    status: active
+  - nomor_urut: 47
+    jemaat_id: gmim-eben-haezer-masarang
+    score: 83.327
+    raw_score: 83.327
+    status: active
+  - nomor_urut: 43
+    jemaat_id: gmim-trifena-kaasar
+    score: 83.307
+    raw_score: 83.307
+    status: active
+  - nomor_urut: 61
+    jemaat_id: gmim-eklesia-tatelu-rondor
+    score: 83.287
+    raw_score: 83.287
+    status: active
+  - nomor_urut: 78
+    jemaat_id: gmim-eben-haezer-buntong
+    score: 83.2
+    raw_score: 83.2
+    status: active
+  - nomor_urut: 49
+    jemaat_id: gmim-anugerah-tatelu
+    score: 83.157
+    raw_score: 83.157
+    status: active
+  - nomor_urut: 56
+    jemaat_id: gmim-paulus-tonsaru
+    score: 83.15
+    raw_score: 83.15
+    status: active
+  - nomor_urut: 20
+    jemaat_id: gmim-hosana-wawonasa
+    score: 83.12
+    raw_score: 83.12
+    status: active
+  - nomor_urut: 77
+    jemaat_id: gmim-eben-haezer-kombi
+    score: 83.12
+    raw_score: 83.12
+    status: active
+  - nomor_urut: 28
+    jemaat_id: gmim-imanuel-bahu
+    score: 83.117
+    raw_score: 83.117
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-petra-wangurer-barat
+    score: 83.077
+    raw_score: 83.077
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-agape-malendeng
+    score: 83.04
+    raw_score: 83.04
+    status: active
+  - nomor_urut: 84
+    jemaat_id: gmim-hidup-baru-maesa-unima
+    score: 82.97
+    raw_score: 82.97
+    status: active
+  - nomor_urut: 71
+    jemaat_id: gmim-elim-suluan
+    score: 82.953
+    raw_score: 82.953
+    status: active
+  - nomor_urut: 22
+    jemaat_id: gmim-sion-noongan
+    score: 82.927
+    raw_score: 82.927
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-baitel-kema-ii
+    score: 82.757
+    raw_score: 83.757
+    keterangan: "Terlambat naik Panggung (-1)"
+    status: active
+  - nomor_urut: 42
+    jemaat_id: gmim-siloam-dendengan-luar
+    score: 82.72
+    raw_score: 82.72
+    status: active
+  - nomor_urut: 81
+    jemaat_id: gmim-gunung-ararat-buha
+    score: 82.69
+    raw_score: 82.69
+    status: active
+  - nomor_urut: 41
+    jemaat_id: gmim-tanjung-pasir-paal-iv
+    score: 82.64
+    raw_score: 82.64
+    status: active
+  - nomor_urut: 37
+    jemaat_id: gmim-kalvari-wangurer
+    score: 82.623
+    raw_score: 82.623
+    status: active
+  - nomor_urut: 64
+    jemaat_id: gmim-getsemani-senduk
+    score: 82.457
+    raw_score: 82.457
+    status: active
+  - nomor_urut: 34
+    jemaat_id: gmim-bukit-sion-airmadidi-atas
+    score: 82.383
+    raw_score: 82.383
+    status: active
+  - nomor_urut: 52
+    jemaat_id: gmim-syalom-raringis
+    score: 82.33
+    raw_score: 82.33
+    status: active
+  - nomor_urut: 66
+    jemaat_id: gmim-abraham-tataaran-patar
+    score: 82.26
+    raw_score: 82.26
+    status: active
+  - nomor_urut: 69
+    jemaat_id: gmim-sentrum-bitung
+    score: 82.24
+    raw_score: 82.24
+    status: active
+  - nomor_urut: 27
+    jemaat_id: gmim-bukit-zaitun-pancuran-atas-singkil
+    score: 82.237
+    raw_score: 82.237
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-getsemani-bailang
+    score: 82.11
+    raw_score: 82.11
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-kalvari-talaitad
+    score: 81.973
+    raw_score: 81.973
+    status: active
+  - nomor_urut: 75
+    jemaat_id: gmim-kalvari-puri-permai-manado
+    score: 81.943
+    raw_score: 81.943
+    status: active
+  - nomor_urut: 51
+    jemaat_id: gmim-eben-haezer-tawarikh
+    score: 81.847
+    raw_score: 81.847
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-firdaus-ranotongkor
+    score: 81.537
+    raw_score: 81.537
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-imanuel-sagerat
+    score: 81.103
+    raw_score: 81.103
+    status: active
+  - nomor_urut: 74
+    jemaat_id: gmim-zebaoth-kairagi
+    score: 81.083
+    raw_score: 81.083
+    status: active
+  - nomor_urut: 24
+    jemaat_id: gmim-kasih-karunia-pancuran
+    score: 80.927
+    raw_score: 80.927
+    status: active
+  - nomor_urut: 33
+    jemaat_id: gmim-tasik-wangurer
+    score: 80.917
+    raw_score: 80.917
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-andreas-banjer
+    score: 80.857
+    raw_score: 80.857
+    status: active
+  - nomor_urut: 44
+    jemaat_id: gmim-maranatha-sarongsong-i
+    score: 80.57
+    raw_score: 80.57
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-yarden-singkil-kampung-islam
+    score: 80.497
+    raw_score: 80.497
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-mahanaim-sawangan
+    score: null
+    keterangan: "Tidak tampil"
+    status: dna
+  - nomor_urut: 11
+    jemaat_id: gmim-abraham-tataaran-patar
+    score: null
+    keterangan: "Tidak tampil"
+    status: dna

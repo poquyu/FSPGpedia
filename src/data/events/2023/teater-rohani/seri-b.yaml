@@ -1,0 +1,62 @@
+edition: 2023
+category: teater-rohani
+seri: B
+dates: "3–5 November 2023"
+venue:
+  jemaat: "Wilayah Kalawat Raya"
+  wilayah: "Kalawat Raya"
+notes: "Sumber: Rekapan Hasil FSPG 2023 Kalawat Raya. Nilai resmi mencerminkan pengurangan penalti / tidak mengikuti Ibadah Pembukaan (-2) bila ada; gunakan toggle pada tabel untuk membandingkan Nilai Juri Murni."
+results:
+  - nomor_urut: 10
+    jemaat_id: gmim-victory-kairagi-weru
+    score: 85.45
+    raw_score: 85.45
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-syalom-kolongan-atas
+    score: 85.43
+    raw_score: 86.43
+    keterangan: "MELEWATI BATAS WAKTU (-1)"
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-sion-malalayang
+    score: 85.32
+    raw_score: 85.32
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-imanuel-sendangan
+    score: 84.87
+    raw_score: 85.87
+    keterangan: "MELEWATI BATAS WAKTU (-1)"
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-petra-bitung-karangria
+    score: 84.81
+    raw_score: 84.81
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-yarden-singkil-kampung-islam
+    score: 82.52
+    raw_score: 82.52
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-petra-sawangan
+    score: 82.5
+    raw_score: 82.5
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-nazareth-talikuran
+    score: 81.39
+    raw_score: 82.39
+    keterangan: "MELEWATI BATAS WAKTU (-1)"
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-bukit-moria-rike
+    score: 81.44
+    raw_score: 81.44
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-lembah-yarden-mawali
+    score: 81.01
+    raw_score: 81.01
+    status: active

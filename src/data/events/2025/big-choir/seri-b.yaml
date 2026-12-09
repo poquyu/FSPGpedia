@@ -1,0 +1,119 @@
+edition: 2025
+category: big-choir
+seri: B
+dates: "24–26 Oktober 2025"
+venue:
+  jemaat: "GMIM Marturia Roong"
+  wilayah: "Tondano II"
+notes: "Peringkat resmi mengikuti NILAI FIX pada Rekapan Nilai FSPG 2025 (termasuk tambahan +2 Ibadah Pembukaan dan penalti teknis bila ada). Gunakan tombol toggle pada tabel untuk membandingkan Nilai Juri Murni. Diskualifikasi: Musafir Tempang Dua (nilai juri 85.85, DOPPING = DISKUALIFIKASI)."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-rut-woloan-satu
+    score: 88.14
+    raw_score: 86.14
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-kawangkoan-bawah
+    score: 88.02
+    raw_score: 86.02
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-kakaskasen-eben-haezer
+    score: 87.92
+    raw_score: 85.92
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezer-motoling
+    score: 87.41
+    raw_score: 85.41
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-pniel-kayawu
+    score: 87.37
+    raw_score: 85.37
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-efrata-pandu-pertigaan
+    score: 87.36
+    raw_score: 85.36
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-wioi
+    score: 87.32
+    raw_score: 85.32
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-baitel-girian-atas
+    score: 87.09
+    raw_score: 85.09
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-lolah
+    score: 86.88
+    raw_score: 84.88
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-nafiri-walewangko
+    score: 86.87
+    raw_score: 84.87
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-tumaluntung
+    score: 86.67
+    raw_score: 84.67
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sentrum-bitung
+    score: 86.29
+    raw_score: 84.29
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-nafiri-pangolombian
+    score: 86.21
+    raw_score: 84.21
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-talawaan
+    score: 86.18
+    raw_score: 84.18
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-providensia-parepei
+    score: 85.93
+    raw_score: 83.93
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-sion-kanonang-dua
+    score: 85.55
+    raw_score: 84.55
+    status: active
+    ibadah_buka: true
+    keterangan: "BATIK HANYA SEBAGAI AKSESORIS (-1)"
+  - nomor_urut: null
+    jemaat_id: gmim-sentrum-airmadidi
+    score: 84.88
+    raw_score: 82.88
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-musafir-tempang-ii
+    score: null
+    status: dna
+    raw_score: 85.85
+    ibadah_buka: true
+    keterangan: "DOPPING = DISKUALIFIKASI"

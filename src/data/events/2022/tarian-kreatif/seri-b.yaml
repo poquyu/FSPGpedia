@@ -1,0 +1,174 @@
+edition: 2022
+category: tarian-kreatif
+seri: B
+dates: 21–23 Oktober 2022
+venue:
+  jemaat: GMIM Yerusalem Paal Dua
+  wilayah: Manado Timur VI
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-zaitun-wanea-bumi-nyiur
+    score: 83.58
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sion-perak-sorong
+    score: 83.42
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kinamang-kiawa
+    score: 83.33
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-efrata-kanonang
+    score: 83.25
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-torsina-tumumpa
+    score: 83.25
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-kinali
+    score: 83.17
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bethesda-ranotana
+    score: 83
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-paulus-tonsaru
+    score: 83
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-alfa-omega-rinegetan
+    score: 82.5
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezar-talikuran
+    score: 82.5
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-solagratia-tikala
+    score: 82.5
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-siloam-tataaran-ii
+    score: 82.33
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sion-ranowangko
+    score: 82.33
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-tonsewer
+    team: Tim B
+    score: 82.25
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-petra-mahakeret
+    score: 82.08
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-koya
+    score: 81.92
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-paulus-twm
+    score: 81.92
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-paal-iv
+    score: 81.83
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-tonsewer
+    team: Tim A
+    score: 81.67
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-nafiri-malalayang
+    score: 81.67
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-samaria-pakowa
+    score: 81.33
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-tataaran-i
+    score: 81.25
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-abraham-tataaran-patar
+    score: 81.17
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-nazaret-touliang-oki
+    score: 81
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-paal-iv
+    score: 80.92
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-tumoutou-kendis
+    score: 80.92
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-maesa-karombasan
+    score: 80.83
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-kinamang-kamanga
+    score: 80.67
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sinai-patmos-sea-ii
+    score: 80.58
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-karangetan-wangurer-utara
+    score: 80.33
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-eklesia-sario-titiwungen
+    score: 80.17
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-lembah-kasih-tataaran-ii
+    score: 80.17
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-sentrum-manado
+    score: 80.08
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-adulam-bumi-nyiur-tingkulu
+    score: 79.83
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-hidup-baru-maesa-unima
+    score: 79.67
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-sumompo
+    score: 79.5
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-petra-sario-tumpaan
+    score: 79.17
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-tikala-baru
+    score: 78.67
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-tiberias-kiniar
+    score: 78.5
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-tumpengan-sea
+    score: 78.5
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-teling-bawah
+    score: 78.17
+    status: active

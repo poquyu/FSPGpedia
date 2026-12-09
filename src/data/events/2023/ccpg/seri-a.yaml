@@ -1,0 +1,43 @@
+edition: 2023
+category: ccpg
+seri: A
+dates: "3–5 November 2023"
+venue:
+  jemaat: "GMIM Lembah Yarden Kuwil"
+  wilayah: "Kalawat Raya"
+format: bracket
+score_unit: pts
+notes: "Sumber: Rekapan Hasil FSPG 2023 Kalawat Raya (Final 3 Besar)."
+rounds:
+  final:
+    - placement: Champion
+      team: "Tim David"
+      jemaat_id: gmim-yerusalem-tataaran-i
+      points: 1975
+    - placement: Runner Up 1
+      team: "Regu C"
+      jemaat_id: gmim-torsina-kembes
+      points: 175
+    - placement: Runner Up 2
+      team: "Regu A"
+      jemaat_id: gmim-betlehem-lansot
+      points: 50
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-yerusalem-tataaran-i
+    team: "Tim David"
+    round_reached: Final (Champion)
+    score: 1975
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-torsina-kembes
+    team: "Regu C"
+    round_reached: Final (Runner Up 1)
+    score: 175
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-lansot
+    team: "Regu A"
+    round_reached: Final (Runner Up 2)
+    score: 50
+    status: active

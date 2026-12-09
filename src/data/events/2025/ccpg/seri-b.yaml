@@ -1,0 +1,43 @@
+edition: 2025
+category: ccpg
+seri: B
+dates: "24–26 Oktober 2025"
+venue:
+  jemaat: "GMIM Zaitun Sumalangka"
+  wilayah: "Tondano V"
+format: bracket
+score_unit: pts
+notes: "Sumber: Rekapan Nilai FSPG 2025 (Final 3 Besar). Nomor urut dan daftar lengkap peserta penyisihan belum tersedia pada dokumen rekapan."
+rounds:
+  final:
+    - placement: Champion
+      team: "Luminous"
+      jemaat_id: gmim-tumoutou-kendis
+      points: 575
+    - placement: Runner Up 1
+      team: "Setianya"
+      jemaat_id: gmim-bait-el-kamasi
+      points: 200
+    - placement: Runner Up 2
+      team: "Electra"
+      jemaat_id: gmim-tumoutou-kendis
+      points: 100
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-tumoutou-kendis
+    team: "Luminous"
+    round_reached: Final (Champion)
+    score: 575
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bait-el-kamasi
+    team: "Setianya"
+    round_reached: Final (Runner Up 1)
+    score: 200
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-tumoutou-kendis
+    team: "Electra"
+    round_reached: Final (Runner Up 2)
+    score: 100
+    status: active

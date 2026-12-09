@@ -1,0 +1,100 @@
+edition: 2024
+category: small-choir
+seri: S
+dates: "27 Oktober 2024"
+venue:
+  jemaat: "GMIM Imanuel Kinali"
+  wilayah: "Kawangkoan"
+notes: "Peringkat resmi mengikuti nilai akhir pada Rekapan Nilai FSPG 2024 (termasuk tambahan +2 Ibadah Pembukaan dan penalti teknis bila ada). Gunakan tombol toggle pada tabel untuk membandingkan Nilai Juri Murni."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-bethel-winangun
+    score: 88.41
+    raw_score: 86.41
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-winangun
+    score: 87.59
+    raw_score: 85.59
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-wanea
+    score: 87.33
+    raw_score: 85.33
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-musafir-kleak
+    score: 86.96
+    raw_score: 84.96
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-tolombukan
+    score: 86.58
+    raw_score: 84.58
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-petra-kinilow
+    score: 86.5
+    raw_score: 84.5
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-elim-kolongan
+    score: 86.39
+    raw_score: 84.39
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-logos-kilu-permai
+    score: 85.22
+    raw_score: 84.22
+    status: active
+    ibadah_buka: true
+    keterangan: "TIDAK MEMAKAI BATIK"
+  - nomor_urut: null
+    jemaat_id: gmim-el-elyon-manibang
+    score: 85.92
+    raw_score: 83.92
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-solagratia-tikala
+    score: 85.62
+    raw_score: 83.62
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-malalayang
+    score: 85.36
+    raw_score: 83.36
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-yordan-ranotana-weru
+    score: 84.83
+    raw_score: 82.83
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-ranomuut
+    score: 84.19
+    raw_score: 82.19
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-baitel-ritey
+    score: 83.58
+    raw_score: 81.58
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-syalom-karombasan
+    score: 85.05
+    raw_score: 85.05
+    status: active
+    ibadah_buka: false

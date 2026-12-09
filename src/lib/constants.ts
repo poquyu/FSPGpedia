@@ -23,13 +23,16 @@ export interface CategoryMeta {
     | 'big-choir'
     | 'vocal-group'
     | 'equal-choir'
+    | 'male-choir'
     | 'ccpg'
     | 'band-rohani'
     | 'teater-rohani'
     | 'tarian-kreatif'
     | 'rebana'
     | 'banners'
-    | 'youth-singer';
+    | 'youth-singer'
+    | 'kolintang'
+    | 'masamper';
   label: string;
   description?: string;
   group: 'pinned' | 'secondary';
@@ -54,8 +57,8 @@ export const CATEGORIES: readonly CategoryMeta[] = [
     description: '41–80 penyanyi (+ 1 dirigen/pengiring) · Paduan suara campuran (SATB)',
     group: 'pinned',
     divisionLabel: 'Seri',
-    divisionSummary: 'Seri S · A · B',
-    tiers: [TIERS.S, TIERS.A, TIERS.B],
+    divisionSummary: 'Seri S · A1 · A · B',
+    tiers: [TIERS.S, TIERS.A1, TIERS.A, TIERS.B],
   },
   {
     slug: 'vocal-group',
@@ -70,6 +73,14 @@ export const CATEGORIES: readonly CategoryMeta[] = [
     slug: 'equal-choir',
     label: 'Equal Choir',
     description: '20–40 penyanyi (+ 1 dirigen/pengiring) · Paduan suara sejenis (TTBB / SSAA)',
+    group: 'secondary',
+    divisionLabel: 'Kategori',
+    tiers: [TIERS.Umum],
+  },
+  {
+    slug: 'male-choir',
+    label: 'Male Choir',
+    description: 'Paduan suara putra Pemuda GMIM (TTBB)',
     group: 'secondary',
     divisionLabel: 'Kategori',
     tiers: [TIERS.Umum],
@@ -135,6 +146,22 @@ export const CATEGORIES: readonly CategoryMeta[] = [
     divisionSummary: '10 Besar Putra · 10 Besar Putri',
     tiers: [TIERS.Umum],
   },
+  {
+    slug: 'kolintang',
+    label: 'Kolintang',
+    description: 'Lomba Musik Kolintang Pemuda GMIM',
+    group: 'secondary',
+    divisionLabel: 'Kategori',
+    tiers: [TIERS.Umum],
+  },
+  {
+    slug: 'masamper',
+    label: 'Masamper',
+    description: 'Lomba Masamper Pemuda GMIM',
+    group: 'secondary',
+    divisionLabel: 'Kategori',
+    tiers: [TIERS.Umum],
+  },
 ] as const;
 
 export type CategorySlug = CategoryMeta['slug'];
@@ -143,21 +170,40 @@ export const SERI_LIST = [TIERS.S, TIERS.A1, TIERS.A, TIERS.B] as const;
 
 export const EDITIONS = [
   { year: 2026, status: 'active' as const, label: '2026' },
-  { year: 2025, status: 'pending' as const, label: '2025' },
-  { year: 2024, status: 'pending' as const, label: '2024' },
-  { year: 2023, status: 'pending' as const, label: '2023' },
+  { year: 2025, status: 'active' as const, label: '2025' },
+  { year: 2024, status: 'active' as const, label: '2024' },
+  { year: 2023, status: 'active' as const, label: '2023' },
+  { year: 2022, status: 'active' as const, label: '2022' },
 ] as const;
 
 export function getCategoryMeta(slug: string): CategoryMeta | undefined {
   return CATEGORIES.find((c) => c.slug === slug);
 }
 
+/**
+ * Returns the division tiers applicable for a category in a specific edition year.
+ * CCPG was a single division (Umum) in 2022 before splitting into Seri A & B in 2023.
+ */
+export function getTiersForYear(
+  categorySlug: string,
+  year: number
+): readonly TierOption[] {
+  if (categorySlug === 'ccpg' && year === 2022) {
+    return [TIERS.Umum];
+  }
+  return getCategoryMeta(categorySlug)?.tiers ?? [];
+}
+
 export function getTierMetaForCategory(
   categorySlug: string,
-  tierSlug: string
+  tierSlug: string,
+  year?: number
 ): TierOption | undefined {
-  const cat = getCategoryMeta(categorySlug);
-  return cat?.tiers.find((t) => t.slug === tierSlug);
+  const tiers =
+    year !== undefined
+      ? getTiersForYear(categorySlug, year)
+      : (getCategoryMeta(categorySlug)?.tiers ?? []);
+  return tiers.find((t) => t.slug === tierSlug);
 }
 
 export function getTierSlugFromCode(code: string): string {
@@ -165,9 +211,12 @@ export function getTierSlugFromCode(code: string): string {
   return match ? match.slug : 'seri-s';
 }
 
-export function getDefaultTierSlug(categorySlug: string): string {
-  const cat = getCategoryMeta(categorySlug);
-  return cat?.tiers[0]?.slug ?? 'seri-s';
+export function getDefaultTierSlug(categorySlug: string, year?: number): string {
+  const tiers =
+    year !== undefined
+      ? getTiersForYear(categorySlug, year)
+      : (getCategoryMeta(categorySlug)?.tiers ?? []);
+  return tiers[0]?.slug ?? 'seri-s';
 }
 
 export function resolveCategoryTierHref(
@@ -175,11 +224,11 @@ export function resolveCategoryTierHref(
   targetCategorySlug: string,
   preferredTierSlug?: string
 ): string {
-  const cat = getCategoryMeta(targetCategorySlug);
+  const tiers = getTiersForYear(targetCategorySlug, year);
   const matchedTier =
-    preferredTierSlug && cat?.tiers.some((t) => t.slug === preferredTierSlug)
+    preferredTierSlug && tiers.some((t) => t.slug === preferredTierSlug)
       ? preferredTierSlug
-      : getDefaultTierSlug(targetCategorySlug);
+      : getDefaultTierSlug(targetCategorySlug, year);
   return withBase(`/${year}/${targetCategorySlug}/${matchedTier}`);
 }
 

@@ -1,0 +1,87 @@
+edition: 2024
+category: equal-choir
+seri: Umum
+dates: "26 Oktober 2024"
+venue:
+  jemaat: "GMIM Eben Haezar Talikuran"
+  wilayah: "Kawangkoan"
+notes: "Peringkat resmi mengikuti nilai akhir pada Rekapan Nilai FSPG 2024 (termasuk tambahan +2 Ibadah Pembukaan dan penalti teknis bila ada). Gunakan tombol toggle pada tabel untuk membandingkan Nilai Juri Murni."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-alfa-omega-kumaraka
+    score: 90.63
+    raw_score: 88.63
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-winangun
+    score: 90.32
+    raw_score: 88.32
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-yordan-ranotana-weru
+    score: 89.3
+    raw_score: 87.3
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-rambunan
+    score: 88.37
+    raw_score: 86.37
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-efrata-kanonang
+    score: 88.32
+    raw_score: 86.32
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-baitlahim-kauneran
+    score: 88.28
+    raw_score: 86.28
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-nazaret-matani
+    score: 87.11
+    raw_score: 85.11
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-setia-kudus-pondang
+    score: 87.04
+    raw_score: 85.04
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-ranomuut
+    score: 86.37
+    raw_score: 84.37
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-tempang
+    score: 85.74
+    raw_score: 83.74
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-baitani-matani
+    score: 85.56
+    raw_score: 83.56
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-yarden-dendengan-dalam
+    score: 84.83
+    raw_score: 82.83
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-alfa-omega-rumengkor
+    score: 83.24
+    raw_score: 81.24
+    status: active
+    ibadah_buka: true

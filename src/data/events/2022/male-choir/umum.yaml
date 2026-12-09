@@ -1,0 +1,109 @@
+edition: 2022
+category: male-choir
+seri: Umum
+dates: 22 Oktober 2022
+venue:
+  jemaat: GMIM Agape Malendeng
+  wilayah: Manado Timur V
+notes: Rekapan nilai akhir Male Choir 2022 belum tersedia; daftar 10 peserta dan jadwal tampil bersumber dari rundown resmi panitia.
+results:
+  - nomor_urut: 1
+    jemaat_id: gmim-boulevard-manado
+    score: null
+    status: active
+    stage:
+      persiapan_a: 12:12-12:27
+      persiapan_b: 12:28-12:43
+      verifikasi: 12:44-12:54
+      meditasi: 12:55-13:00
+      on_stage: 13:01-13:16
+  - nomor_urut: 2
+    jemaat_id: gmim-lahai-roi-malalayang
+    score: null
+    status: active
+    stage:
+      persiapan_a: 12:28-12:43
+      persiapan_b: 12:44-12:59
+      verifikasi: 13:00-13:10
+      meditasi: 13:11-13:16
+      on_stage: 13:17-13:32
+  - nomor_urut: 3
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    score: null
+    status: active
+    stage:
+      persiapan_a: 12:44-12:59
+      persiapan_b: 13:00-13:15
+      verifikasi: 13:16-13:26
+      meditasi: 13:27-13:32
+      on_stage: 13:33-13:48
+  - nomor_urut: 4
+    jemaat_id: gmim-imanuel-leilem
+    score: null
+    status: active
+    stage:
+      persiapan_a: 13:00-13:15
+      persiapan_b: 13:16-13:31
+      verifikasi: 13:32-13:42
+      meditasi: 13:43-13:48
+      on_stage: 13:49-14:04
+  - nomor_urut: 5
+    jemaat_id: gmim-damai-sejahtera-lahendong
+    score: null
+    status: active
+    stage:
+      persiapan_a: 13:16-13:31
+      persiapan_b: 13:32-13:47
+      verifikasi: 13:48-13:58
+      meditasi: 13:59-14:04
+      on_stage: 14:05-14:20
+  - nomor_urut: 6
+    jemaat_id: gmim-bukit-moria-malalayang
+    score: null
+    status: active
+    stage:
+      persiapan_a: 13:32-13:47
+      persiapan_b: 13:48-14:03
+      verifikasi: 14:04-14:14
+      meditasi: 14:15-14:20
+      on_stage: 14:21-14:36
+  - nomor_urut: 7
+    jemaat_id: gmim-eben-haezar-talikuran
+    score: null
+    status: active
+    stage:
+      persiapan_a: 13:48-14:03
+      persiapan_b: 14:04-14:19
+      verifikasi: 14:20-14:30
+      meditasi: 14:31-14:36
+      on_stage: 14:37-14:52
+  - nomor_urut: 8
+    jemaat_id: gmim-efata-rumoong-bawah
+    score: null
+    status: active
+    stage:
+      persiapan_a: 14:04-14:19
+      persiapan_b: 14:20-14:35
+      verifikasi: 14:36-14:46
+      meditasi: 14:47-14:52
+      on_stage: 14:53-15:08
+  - nomor_urut: 9
+    jemaat_id: gmim-alfa-omega-kumaraka
+    score: null
+    status: active
+    stage:
+      persiapan_a: 14:20-14:35
+      persiapan_b: 14:36-14:51
+      verifikasi: 14:52-15:02
+      meditasi: 15:03-15:08
+      on_stage: 15:09-15:24
+  - nomor_urut: 10
+    jemaat_id: gmim-maranatha-paslaten
+    score: null
+    status: active
+    stage:
+      persiapan_a: 14:36-14:51
+      persiapan_b: 14:52-15:07
+      verifikasi: 15:08-15:18
+      meditasi: 15:19-15:24
+      on_stage: 15:25-15:40

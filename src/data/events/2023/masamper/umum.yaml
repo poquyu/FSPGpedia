@@ -1,0 +1,27 @@
+edition: 2023
+category: masamper
+seri: Umum
+dates: "3–5 November 2023"
+venue:
+  jemaat: "Wilayah Kalawat Raya"
+  wilayah: "Kalawat Raya"
+notes: "Skor Masamper 2023 menggunakan skala poin kumulatif (744–750). Masamper perdana dipertandingkan di FSPG 2023. Diskualifikasi: GMIM BUKIT MORIA GUNUNG WOKA (nilai juri 748, DISKUALIFIKASI)."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-el-roi-malalayang
+    score: 750
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-lembah-kanaan-winenet
+    score: 746
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-betel-pintu-kota-besar
+    score: 744
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-gunung-woka
+    score: null
+    raw_score: 748
+    keterangan: "DISKUALIFIKASI"
+    status: dna

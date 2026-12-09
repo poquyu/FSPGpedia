@@ -1,0 +1,61 @@
+edition: 2025
+category: teater-rohani
+seri: A
+dates: "24–26 Oktober 2025"
+venue:
+  jemaat: "GMIM Solagratia Rerewokan"
+  wilayah: "Tondano V"
+links:
+  instagram:
+    label: "@panlokfspg2025solagratiarrwkn"
+    url: "https://www.instagram.com/panlokfspg2025solagratiarrwkn/"
+notes: "Peringkat resmi mengikuti NILAI FIX pada Rekapan Nilai FSPG 2025 (termasuk tambahan +2 Ibadah Pembukaan dan penalti teknis bila ada). Gunakan tombol toggle pada tabel untuk membandingkan Nilai Juri Murni. Catatan resmi panitia pada Rekapan Nilai 2025: \"Semua menggunakan ornamen batik tapi tidak menempel di baju.\""
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-syalom-kolongan-atas
+    score: 86.47
+    raw_score: 84.47
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-sendangan
+    score: 86.43
+    raw_score: 84.43
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-yarden-singkil-kampung-islam
+    score: 86.16
+    raw_score: 84.16
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-betania-teling-tingkulu
+    score: 85.4
+    raw_score: 83.4
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-diaspora-watutumou
+    score: 85.33
+    raw_score: 83.33
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bethesda-ranotana
+    score: 84.75
+    raw_score: 82.75
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-el-elyon-manibang
+    score: 83.95
+    raw_score: 83.95
+    status: active
+    ibadah_buka: false
+  - nomor_urut: null
+    jemaat_id: gmim-anugerah-teling-tingkulu-lembah
+    score: 83.15
+    raw_score: 83.15
+    status: active
+    ibadah_buka: false

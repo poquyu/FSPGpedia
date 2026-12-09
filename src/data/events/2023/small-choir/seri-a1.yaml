@@ -1,0 +1,109 @@
+edition: 2023
+category: small-choir
+seri: A1
+dates: "3–5 November 2023"
+venue:
+  jemaat: "GMIM Kanaan Perum Asabri Kolongan"
+  wilayah: "Kalawat IV"
+notes: "Sumber: Rekapan Hasil FSPG 2023 Kalawat Raya."
+results:
+  - nomor_urut: 15
+    jemaat_id: gmim-bukit-moria-winangun
+    score: 86.63
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-petra-kinilow
+    score: 86
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-sion-malalayang
+    score: 85.41
+    status: active
+  - nomor_urut: 20
+    jemaat_id: gmim-imanuel-wanea
+    score: 85.04
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-sion-ranomuut
+    score: 84.89
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-baitlahim-kauneran
+    score: 84.59
+    status: active
+  - nomor_urut: 19
+    jemaat_id: gmim-moria-towuntu
+    score: 84.5
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-getsemani-paal-iv
+    score: 84.1
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-imanuel-kamangta
+    score: 84
+    status: active
+  - nomor_urut: 22
+    jemaat_id: gmim-solagratia-kairagi-ii
+    score: 83.45
+    status: active
+  - nomor_urut: 25
+    jemaat_id: gmim-nafiri-malalayang
+    score: 83.24
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-imanuel-ranolambot
+    score: 83.2
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-bukit-hermon-malalayang
+    score: 83.12
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-imanuel-kinali
+    score: 83.07
+    status: active
+  - nomor_urut: 24
+    jemaat_id: gmim-yobel-winangun
+    score: 83.05
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-syaloom-tondegesan
+    score: 83
+    status: active
+  - nomor_urut: 21
+    jemaat_id: gmim-musafir-paniki-baru
+    score: 82.58
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-yarden-dendengan-dalam
+    score: 82
+    status: active
+  - nomor_urut: 23
+    jemaat_id: gmim-haleluya-kayuuwi
+    score: 81.81
+    status: active
+  - nomor_urut: 18
+    jemaat_id: gmim-syalom-esandom
+    score: 81.64
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-tiberias-kiniar
+    score: 81.42
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-imanuel-wawali
+    score: 81.05
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-baitani-matani
+    score: 81
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-imanuel-rumoong-atas-ii
+    score: 80.9
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-baitel-tuutu
+    score: 79
+    status: active

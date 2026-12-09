@@ -1,0 +1,130 @@
+edition: 2024
+category: small-choir
+seri: A1
+dates: "26 Oktober 2024"
+venue:
+  jemaat: "GMIM Imanuel Kinali"
+  wilayah: "Kawangkoan"
+notes: "Peringkat resmi mengikuti nilai akhir pada Rekapan Nilai FSPG 2024 (termasuk tambahan +2 Ibadah Pembukaan dan penalti teknis bila ada). Gunakan tombol toggle pada tabel untuk membandingkan Nilai Juri Murni. Tidak tampil / tidak dinilai: Immanuel Ranolambot (TIDAK TAMPIL)."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-paal-iv
+    score: 85.82
+    raw_score: 83.82
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezer-bumi-beringin
+    score: 85.66
+    raw_score: 83.66
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-yesus-memberkati-citraland
+    score: 85.37
+    raw_score: 83.37
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-moria-towuntu
+    score: 85.33
+    raw_score: 83.33
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-betani-sindulang-singkil
+    score: 84.3
+    raw_score: 83.3
+    status: active
+    ibadah_buka: true
+    keterangan: "TIDAK MEMAKAI BATIK"
+  - nomor_urut: null
+    jemaat_id: gmim-kanaan-perum-asabri-kolongan
+    score: 85.26
+    raw_score: 83.26
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-mapakamang-tosuraya-selatan
+    score: 85.24
+    raw_score: 83.24
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-galilea-teling
+    score: 85.06
+    raw_score: 83.06
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bethel-teling-atas
+    score: 84.97
+    raw_score: 82.97
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-taar-era-rumoong-atas
+    score: 84.87
+    raw_score: 82.87
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-baitlahim-kauneran
+    score: 84.62
+    raw_score: 82.62
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-yobel-winangun
+    score: 84.55
+    raw_score: 82.55
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-buntong
+    score: 84.48
+    raw_score: 82.48
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-elim-pinaras
+    score: 84.46
+    raw_score: 82.46
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezer-tombasian-bawah
+    score: 84.45
+    raw_score: 82.45
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-golgota-tondangow
+    score: 83.8
+    raw_score: 81.8
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-petra-sario-tumpaan
+    score: 83.54
+    raw_score: 81.54
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-rondor-paniki-bawah
+    score: 83.51
+    raw_score: 81.51
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-viadolorosa-kairagi-ii
+    score: 83.14
+    raw_score: 81.14
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-ranolambot
+    score: null
+    status: dna
+    ibadah_buka: true
+    keterangan: "TIDAK TAMPIL"

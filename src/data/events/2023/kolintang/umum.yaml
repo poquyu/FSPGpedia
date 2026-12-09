@@ -1,0 +1,70 @@
+edition: 2023
+category: kolintang
+seri: Umum
+dates: "3–5 November 2023"
+venue:
+  jemaat: "Wilayah Kalawat Raya"
+  wilayah: "Kalawat Raya"
+notes: "Sumber: Rekapan Hasil FSPG 2023 Kalawat Raya. Nilai resmi mencerminkan pengurangan penalti / tidak mengikuti Ibadah Pembukaan (-2) bila ada; gunakan toggle pada tabel untuk membandingkan Nilai Juri Murni."
+results:
+  - nomor_urut: 6
+    jemaat_id: gmim-musafir-kleak
+    score: 86.8
+    raw_score: 86.8
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-bethel-winangun
+    score: 86.75
+    raw_score: 86.75
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-nazareth-velden-de-cappelan
+    score: 86.25
+    raw_score: 86.25
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-haleluya-kayuuwi
+    score: 86
+    raw_score: 86
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-musafir-paniki-baru
+    score: 85.75
+    raw_score: 85.75
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-karmel-lembean
+    score: 85.25
+    raw_score: 85.25
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-baitani-matani
+    score: 85.05
+    raw_score: 85.05
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-imanuel-klabat
+    score: 84.25
+    raw_score: 84.25
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-yerusalem-paal-ii
+    score: 84.15
+    raw_score: 84.15
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-sentrum-tondano
+    score: 83.8
+    raw_score: 85.8
+    keterangan: "PENYANYI HANYA 1 ORANG (-2)"
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-sion-ranowangko
+    score: 83.2
+    raw_score: 83.2
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-paulus-kauditan
+    score: 82.4
+    raw_score: 82.4
+    status: active

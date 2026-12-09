@@ -1,0 +1,219 @@
+---
+import { withBase } from '../lib/constants';
+import type { EditionMetadata } from '../lib/panduan';
+
+interface Props {
+  meta: EditionMetadata;
+  categoryCount: number;
+  eventCount: number;
+  jemaatCount: number;
+  wilayahCount: number;
+  headingAs?: 'h1' | 'h2';
+  showOpenButton?: boolean;
+}
+
+const {
+  meta,
+  categoryCount,
+  eventCount,
+  jemaatCount,
+  wilayahCount,
+  headingAs = 'h2',
+  showOpenButton = false,
+} = Astro.props;
+
+const HeadingTag = headingAs;
+const headingId = `heading-fspg-${meta.year}-meta`;
+---
+
+<section aria-labelledby={headingId}>
+  <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+    <div class="grid grid-cols-1 lg:grid-cols-12">
+      <!-- Official Year Logo (or Typographic Crest when unavailable) -->
+      <div
+        class:list={[
+          'flex items-center justify-center border-b border-slate-200 bg-gradient-to-b p-6 lg:col-span-3 lg:border-b-0 lg:border-r',
+          meta.accent.logoBg,
+        ]}
+      >
+        {
+          meta.logoPath ? (
+            <img
+              src={withBase(meta.logoPath)}
+              alt={meta.logoAlt ?? `Logo Resmi FSPG GMIM ${meta.year}`}
+              width={meta.logoWidth ?? 260}
+              height={meta.logoHeight ?? 320}
+              loading="eager"
+              class="max-h-48 w-auto max-w-full object-contain sm:max-h-56 lg:max-h-60"
+            />
+          ) : (
+            <div
+              class:list={[
+                'flex h-48 w-44 flex-col items-center justify-center rounded-2xl bg-gradient-to-br p-5 text-center text-white shadow-md sm:h-52 sm:w-48',
+                meta.accent.crestBg,
+              ]}
+            >
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-200">
+                FSPG GMIM
+              </span>
+              <span class="mt-1 text-5xl font-black tracking-tight tabular-nums leading-none">
+                {meta.year}
+              </span>
+              <span class="mt-2.5 h-px w-12 bg-white/30" aria-hidden="true" />
+              <span class="mt-2.5 text-[11px] font-semibold leading-snug text-blue-100">
+                {meta.locationBadge}
+              </span>
+              <span class="mt-2 text-[10px] italic leading-snug text-white/80 line-clamp-2">
+                “{meta.theme}”
+              </span>
+            </div>
+          )
+        }
+      </div>
+
+      <!-- Edition Welcome, Motto & Structured Metadata -->
+      <div class="flex flex-col justify-between gap-5 p-5 sm:p-6 lg:col-span-9">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center rounded bg-slate-900 px-2 py-0.5 text-xs font-bold text-white tabular-nums">
+                FSPG {meta.year}
+              </span>
+              <span
+                class:list={[
+                  'inline-flex items-center rounded border px-2 py-0.5 text-xs font-semibold',
+                  meta.accent.badge,
+                ]}
+              >
+                {meta.locationBadge}
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              {
+                meta.instagram && (
+                  <a
+                    href={meta.instagram.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-md border border-pink-200 bg-pink-50 px-2.5 py-1 text-[11px] font-semibold text-pink-800 hover:border-pink-300 hover:bg-pink-100 transition-colors"
+                  >
+                    <svg class="h-3.5 w-3.5 shrink-0 text-pink-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 1.8A3.95 3.95 0 003.8 7.75v8.5a3.95 3.95 0 003.95 3.95h8.5a3.95 3.95 0 003.95-3.95v-8.5a3.95 3.95 0 00-3.95-3.95h-8.5zm8.95 1.35a1.15 1.15 0 110 2.3 1.15 1.15 0 010-2.3zM12 7a5 5 0 110 10 5 5 0 010-10zm0 1.8a3.2 3.2 0 100 6.4 3.2 3.2 0 000-6.4z" />
+                    </svg>
+                    <span>{meta.instagram.label}</span>
+                    <span class="text-[10px] text-pink-600">↗</span>
+                  </a>
+                )
+              }
+              {
+                meta.driveUrl && (
+                  <a
+                    href={meta.driveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-800 hover:border-blue-300 hover:bg-blue-100 transition-colors"
+                  >
+                    <svg class="h-3.5 w-3.5 shrink-0 text-blue-700" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path
+                        fill-rule="evenodd"
+                        d="M4.5 2A1.5 1.5 0 003 3.5v13A1.5 1.5 0 004.5 18h11a1.5 1.5 0 001.5-1.5V7.621a1.5 1.5 0 00-.44-1.06l-4.12-4.122A1.5 1.5 0 0011.378 2H4.5zm2.25 8.5a.75.75 0 000 1.5h6.5a.75.75 0 000-1.5h-6.5zm0 3a.75.75 0 000 1.5h6.5a.75.75 0 000-1.5h-6.5z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                    <span>Buku Panduan FSPG {meta.year}</span>
+                    <span class="text-[10px] text-blue-600">↗</span>
+                  </a>
+                )
+              }
+              {
+                showOpenButton && (
+                  <a
+                    href={withBase(`/${meta.year}`)}
+                    class="inline-flex items-center gap-1 rounded-md bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-blue-700 transition-colors"
+                  >
+                    <span>Halaman FSPG {meta.year}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                )
+              }
+            </div>
+          </div>
+
+          <HeadingTag
+            id={headingId}
+            class:list={[
+              'mt-2.5 font-bold tracking-tight text-slate-900',
+              headingAs === 'h1' ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl',
+            ]}
+          >
+            {meta.title}
+          </HeadingTag>
+
+          <p class:list={['mt-1.5 text-sm font-semibold sm:text-base', meta.accent.themeText]}>
+            “{meta.theme}”
+            {
+              meta.bibleVerse && (
+                <span class="ml-1.5 text-xs font-medium text-slate-500">
+                  ({meta.bibleVerse})
+                </span>
+              )
+            }
+          </p>
+
+          {
+            meta.subTheme && (
+              <p class="mt-1 text-xs font-medium text-slate-600">
+                {meta.subTheme}
+              </p>
+            )
+          }
+
+          <p class="mt-2 text-xs italic leading-relaxed text-slate-600 sm:text-sm">
+            {meta.welcomeText}
+          </p>
+        </div>
+
+        <dl class="grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 text-xs sm:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2.5">
+            <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              Wilayah Pelaksana
+            </dt>
+            <dd class="mt-1 font-semibold text-slate-900">{meta.hostRegion}</dd>
+            <dd class="mt-0.5 text-[11px] text-slate-500">{meta.hostDetail}</dd>
+          </div>
+          <div class="rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2.5">
+            <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              Jadwal Pelaksanaan
+            </dt>
+            <dd class="mt-1 font-semibold text-slate-900">{meta.competitionDates}</dd>
+            <dd class="mt-0.5 text-[11px] text-slate-500">Pembukaan: {meta.openingService}</dd>
+          </div>
+          <div class="rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2.5 sm:col-span-2 lg:col-span-1">
+            <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              Cakupan Arsip {meta.year}
+            </dt>
+            <dd class="mt-1 font-semibold text-slate-900 tabular-nums">
+              {categoryCount} Kategori Lomba · {eventCount} Seri Terdata
+            </dd>
+            <dd class="mt-0.5 text-[11px] text-slate-500 tabular-nums">
+              {jemaatCount} Jemaat · {wilayahCount} Wilayah GMIM
+            </dd>
+          </div>
+          <div class="rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2.5 sm:col-span-1 lg:col-span-2">
+            <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              Panitia Pelaksana
+            </dt>
+            <dd class="mt-1 font-medium text-slate-800">{meta.committeeChair}</dd>
+          </div>
+          <div class="rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2.5 sm:col-span-1 lg:col-span-1">
+            <dt class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              KPPS GMIM
+            </dt>
+            <dd class="mt-1 font-medium text-slate-800">{meta.kppsLeadership}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>

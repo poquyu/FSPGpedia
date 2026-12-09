@@ -1,0 +1,105 @@
+edition: 2022
+category: band-rohani
+seri: B
+dates: 21–23 Oktober 2022
+venue:
+  jemaat: GMIM Betesda Perkamil
+  wilayah: Manado Timur V
+notes: "Skor Band Rohani 2022 menggunakan skala poin akumulasi juri (598–860). Terbaik Seri B: Vokal — GMIM Alfa Omega Rinegetan · Gitar — GMIM Pniel Bahu · Bass — GMIM Pniel Bahu · Keyboard — GMIM Alfa Omega Rinegetan · Drum — GMIM Maranatha Paslaten."
+results:
+  - nomor_urut: 8
+    jemaat_id: gmim-alfa-omega-rinegetan
+    score: 860
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-pniel-bahu
+    score: 801
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-maranatha-paslaten
+    score: 753
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-riedel-wawalintouwan
+    score: 745
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-eklesia-sario-titiwungen
+    score: 740
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-yarden-singkil-kampung-islam
+    score: 739
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-bukit-moria-rike
+    score: 729
+    status: active
+  - nomor_urut: 18
+    jemaat_id: gmim-daniel-karumengan
+    score: 727
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-pniel-watulambot
+    score: 722
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-pinaesaan-griya-paniki-indah
+    score: 712
+    status: active
+  - nomor_urut: 24
+    jemaat_id: gmim-solagratia-girian-weru
+    score: 689
+    status: active
+  - nomor_urut: 20
+    jemaat_id: gmim-sentrum-likupang
+    score: 676
+    status: active
+  - nomor_urut: 21
+    jemaat_id: gmim-baitel-tuutu
+    score: 668
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-kineret-urongo
+    score: 665
+    status: active
+  - nomor_urut: 19
+    jemaat_id: gmim-petra-bitung-karangria
+    score: 654
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-zebaoth-kairagi
+    score: 647
+    status: active
+  - nomor_urut: 22
+    jemaat_id: gmim-sion-malalayang
+    score: 647
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-solagratia-tikala
+    score: 645
+    status: active
+  - nomor_urut: 23
+    jemaat_id: gmim-petra-perum-permata-asri-sea
+    score: 642
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-nazareth-wongkay
+    score: 618
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-bukit-zaitun-wanea-bumi-nyiur
+    score: 612
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-tabur-kasih-malalayang-satu
+    score: 608
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-maranatha-karame
+    score: 598
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-sion-tounelet
+    score: null
+    status: absent

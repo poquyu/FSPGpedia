@@ -3,6 +3,7 @@ import {
   CATEGORIES,
   getCategoryMeta,
   getTierMetaForCategory,
+  getTiersForYear,
   resolveCategoryTierHref,
   withBase,
   type CategorySlug,
@@ -25,8 +26,8 @@ const {
 } = Astro.props;
 
 const currentCategory = getCategoryMeta(activeCategory);
-const currentTiers = currentCategory?.tiers ?? [];
-const currentTier = getTierMetaForCategory(activeCategory, activeSeriSlug);
+const currentTiers = getTiersForYear(activeCategory, year);
+const currentTier = getTierMetaForCategory(activeCategory, activeSeriSlug, year);
 const isSingleDivision = currentTiers.length <= 1;
 ---
 
@@ -36,7 +37,7 @@ const isSingleDivision = currentTiers.length <= 1;
     <nav aria-label="Breadcrumb" class="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
       <a href={withBase('/')} class="hover:text-blue-700 hover:underline">Beranda</a>
       <span aria-hidden="true" class="text-slate-300">/</span>
-      <a href={withBase('/#edisi-arsip')} class="hover:text-blue-700 hover:underline">FSPG {year}</a>
+      <a href={withBase(`/${year}`)} class="hover:text-blue-700 hover:underline">FSPG {year}</a>
       <span aria-hidden="true" class="text-slate-300">/</span>
       {
         isSingleDivision ? (

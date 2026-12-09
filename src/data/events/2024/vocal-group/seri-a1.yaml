@@ -1,0 +1,123 @@
+edition: 2024
+category: vocal-group
+seri: A1
+dates: "26 Oktober 2024"
+venue:
+  jemaat: "GMIM Solafide Uner"
+  wilayah: "Kawangkoan"
+notes: "Peringkat resmi mengikuti nilai akhir pada Rekapan Nilai FSPG 2024 (termasuk tambahan +2 Ibadah Pembukaan dan penalti teknis bila ada). Gunakan tombol toggle pada tabel untuk membandingkan Nilai Juri Murni."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-elim-malalayang-satu-barat
+    score: 88.7
+    raw_score: 86.7
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-perak-sorong
+    score: 88.66
+    raw_score: 86.66
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-pinaesaan-griya-paniki-indah
+    score: 88.35
+    raw_score: 86.35
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-rike
+    score: 88.25
+    raw_score: 86.25
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-hermon-malalayang
+    score: 88.22
+    raw_score: 86.22
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-musafir-kleak
+    score: 88.2
+    raw_score: 86.2
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-mahanaim-wewelen
+    score: 88.13
+    raw_score: 86.13
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-solafide-tinoor
+    score: 88.12
+    raw_score: 86.12
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-sion-rurukan
+    score: 87.87
+    raw_score: 85.87
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-tiberias-kiniar
+    score: 87.84
+    raw_score: 85.84
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-riedel-wawalintouwan
+    score: 87.61
+    raw_score: 85.61
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-tumpengan-sea
+    score: 87.41
+    raw_score: 85.41
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-sumompo
+    score: 87.23
+    raw_score: 85.23
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-laikit
+    score: 87.09
+    raw_score: 85.09
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezer-treman
+    score: 86.85
+    raw_score: 84.85
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-lolah
+    score: 86.05
+    raw_score: 84.05
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-winuangan-paal-ii
+    score: 86.01
+    raw_score: 84.01
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bethesda-taas-tikala-baru
+    score: 85.98
+    raw_score: 83.98
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sola-gratia-rerewokan
+    score: 85.35
+    raw_score: 83.35
+    status: active
+    ibadah_buka: true

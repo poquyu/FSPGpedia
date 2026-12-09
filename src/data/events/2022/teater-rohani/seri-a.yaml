@@ -1,0 +1,48 @@
+edition: 2022
+category: teater-rohani
+seri: A
+dates: 22–23 Oktober 2022
+venue:
+  jemaat: GMIM Victory Kairagi Weru
+  wilayah: Manado Timur VI
+results:
+  - nomor_urut: 5
+    jemaat_id: gmim-bethesda-ranotana
+    score: 86.74
+    keterangan: 'Judul: "Puisi Pengharapan" (23 Okt 2022)'
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-betania-teling-tingkulu
+    score: 86.48
+    keterangan: 'Judul: "Tarman Sang Perampok" (23 Okt 2022)'
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-yerusalem-kolongan-atas
+    score: 86.3
+    keterangan: 'Judul: "Hadineas Sang Prajurit" (23 Okt 2022)'
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-petra-mahakeret
+    score: 85.49
+    keterangan: 'Judul: "Anak-Anak Yerusalem" (22 Okt 2022)'
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-sion-teling
+    score: 85.41
+    keterangan: 'Judul: "Rumah Singgah" (23 Okt 2022)'
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-imanuel-sendangan
+    score: 85.35
+    keterangan: 'Judul: "Orang-Orang Terusir" (22 Okt 2022)'
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-syalom-kolongan-atas
+    score: 84.38
+    keterangan: 'Judul: "Doa-Doa Samara" (23 Okt 2022)'
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-abraham-sario-sentra
+    score: 84.08
+    keterangan: 'Judul: "Hadineas Sang Prajurit" (22 Okt 2022)'
+    status: active

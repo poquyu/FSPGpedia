@@ -1,0 +1,246 @@
+edition: 2023
+category: tarian-kreatif
+seri: B
+dates: "3–5 November 2023"
+venue:
+  jemaat: "Wilayah Kalawat Raya"
+  wilayah: "Kalawat Raya"
+notes: "Sumber: Rekapan Hasil FSPG 2023 Kalawat Raya. Nilai resmi mencerminkan pengurangan penalti / tidak mengikuti Ibadah Pembukaan (-2) bila ada; gunakan toggle pada tabel untuk membandingkan Nilai Juri Murni. Diskualifikasi: GMIM FIRDAUS TUMUMPA (nilai juri 82.506, DISKUALIFIKASI). Tidak tampil: GMIM BAPA ABRAHAM TATAARAN PATAR (TIDAK TAMPIL)."
+results:
+  - nomor_urut: 10
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    score: 82.9
+    raw_score: 82.9
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-imanuel-kinali
+    score: 82.667
+    raw_score: 82.667
+    status: active
+  - nomor_urut: 26
+    jemaat_id: gmim-getsemani-teling-bawah
+    score: 82.65
+    raw_score: 82.65
+    status: active
+  - nomor_urut: 24
+    jemaat_id: gmim-imanuel-wanea
+    team: "Tim B"
+    score: 82.64
+    raw_score: 82.64
+    status: active
+  - nomor_urut: 38
+    jemaat_id: gmim-nafiri-malalayang
+    team: "Tim A"
+    score: 82.533
+    raw_score: 82.533
+    status: active
+  - nomor_urut: 19
+    jemaat_id: gmim-tumoutou-kendis
+    score: 82.473
+    raw_score: 82.473
+    status: active
+  - nomor_urut: 20
+    jemaat_id: gmim-imanuel-wanea
+    team: "Tim A"
+    score: 82.313
+    raw_score: 82.313
+    status: active
+  - nomor_urut: 40
+    jemaat_id: gmim-getsemani-sumompo
+    score: 82.283
+    raw_score: 82.283
+    status: active
+  - nomor_urut: 21
+    jemaat_id: gmim-yerusalem-paal-ii
+    score: 82.16
+    raw_score: 82.16
+    status: active
+  - nomor_urut: 46
+    jemaat_id: gmim-getsemani-paal-iv
+    score: 82.05
+    raw_score: 82.05
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-syalom-karimbow
+    score: 81.95
+    raw_score: 81.95
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-efrata-kamasi-i
+    score: 81.95
+    raw_score: 81.95
+    status: active
+  - nomor_urut: 42
+    jemaat_id: gmim-petra-sario-tumpaan
+    score: 81.9
+    raw_score: 81.9
+    status: active
+  - nomor_urut: 43
+    jemaat_id: gmim-petra-mahakeret
+    score: 81.883
+    raw_score: 81.883
+    status: active
+  - nomor_urut: 44
+    jemaat_id: gmim-siloam-tataaran-ii
+    score: 81.8
+    raw_score: 81.8
+    status: active
+  - nomor_urut: 37
+    jemaat_id: gmim-victory-kairagi-weru
+    score: 81.767
+    raw_score: 81.767
+    status: active
+  - nomor_urut: 33
+    jemaat_id: gmim-abraham-banjer
+    score: 81.75
+    raw_score: 81.75
+    status: active
+  - nomor_urut: 23
+    jemaat_id: gmim-genezareth-pateten
+    score: 81.653
+    raw_score: 81.653
+    status: active
+  - nomor_urut: 32
+    jemaat_id: gmim-imanuel-koya
+    score: 81.55
+    raw_score: 81.55
+    status: active
+  - nomor_urut: 34
+    jemaat_id: gmim-eben-haezar-talikuran
+    score: 81.45
+    raw_score: 81.45
+    status: active
+  - nomor_urut: 30
+    jemaat_id: gmim-bethesda-ranotana
+    score: 81.283
+    raw_score: 81.283
+    status: active
+  - nomor_urut: 45
+    jemaat_id: gmim-imanuel-kamangta
+    score: 81.28
+    raw_score: 81.28
+    status: active
+  - nomor_urut: 22
+    jemaat_id: gmim-eirene-kema-i
+    score: 81.133
+    raw_score: 81.133
+    status: active
+  - nomor_urut: 39
+    jemaat_id: gmim-damai-sola-fide-uner
+    score: 81.117
+    raw_score: 81.117
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-sion-sentrum-sendangan
+    score: 80.903
+    raw_score: 80.903
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-alfa-omega-rinegetan
+    score: 80.697
+    raw_score: 80.697
+    status: active
+  - nomor_urut: 35
+    jemaat_id: gmim-sentrum-manado
+    score: 80.66
+    raw_score: 80.66
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-kinamang-kamanga
+    score: 80.65
+    raw_score: 80.65
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-abraham-tataaran-patar
+    score: 80.637
+    raw_score: 80.637
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-sion-ranowangko
+    score: 80.637
+    raw_score: 80.637
+    status: active
+  - nomor_urut: 29
+    jemaat_id: gmim-tumpengan-sea
+    score: 80.5
+    raw_score: 80.5
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-paulus-tonsaru
+    score: 80.323
+    raw_score: 80.323
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-zaitun-kiawa
+    score: 80.283
+    raw_score: 80.283
+    status: active
+  - nomor_urut: 27
+    jemaat_id: gmim-viadolorosa-kairagi-ii
+    score: 80.28
+    raw_score: 80.28
+    status: active
+  - nomor_urut: 25
+    jemaat_id: gmim-nazaret-touliang-oki
+    score: 80.27
+    raw_score: 81.27
+    keterangan: "TERLAMBAT NAIK PANGGUNG (-1)"
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-getsemani-senduk
+    score: 80.073
+    raw_score: 80.073
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-sinai-patmos-sea-ii
+    score: 80
+    raw_score: 80
+    status: active
+  - nomor_urut: 28
+    jemaat_id: gmim-karangetan-wangurer-utara
+    score: 79.983
+    raw_score: 79.983
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-yarden-singkil-kampung-islam
+    score: 79.97
+    raw_score: 79.97
+    status: active
+  - nomor_urut: 36
+    jemaat_id: gmim-betlehem-tataaran-i
+    score: 79.933
+    raw_score: 79.933
+    status: active
+  - nomor_urut: 18
+    jemaat_id: gmim-debora-lilang
+    score: 79.6
+    raw_score: 79.6
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-agape-malendeng
+    score: 79.267
+    raw_score: 79.267
+    status: active
+  - nomor_urut: 31
+    jemaat_id: gmim-getsemani-tonsewer
+    score: 79.7
+    raw_score: 81.7
+    keterangan: "TIDAK MENGIKUTI IBADAH BUKA (-2)"
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-nafiri-malalayang
+    team: "Tim B"
+    score: 78.357
+    raw_score: 78.357
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-abraham-tataaran-patar
+    score: null
+    keterangan: "TIDAK TAMPIL"
+    status: dna
+  - nomor_urut: 41
+    jemaat_id: gmim-firdaus-tumumpa
+    score: null
+    raw_score: 82.506
+    keterangan: "DISKUALIFIKASI"
+    status: dna

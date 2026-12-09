@@ -1,0 +1,99 @@
+edition: 2024
+category: big-choir
+seri: A
+dates: "27 Oktober 2024"
+venue:
+  jemaat: "GMIM Zaitun Kiawa"
+  wilayah: "Kawangkoan"
+notes: "Peringkat resmi mengikuti nilai akhir pada Rekapan Nilai FSPG 2024 (termasuk tambahan +2 Ibadah Pembukaan dan penalti teknis bila ada). Gunakan tombol toggle pada tabel untuk membandingkan Nilai Juri Murni."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-tara-tara
+    score: 88.5
+    raw_score: 86.5
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-pniel-liwutung
+    score: 88.19
+    raw_score: 86.19
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-filadelfia-tinoor
+    score: 87.88
+    raw_score: 85.88
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-tempang
+    score: 87.15
+    raw_score: 85.15
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-syalom-rasi
+    score: 87.13
+    raw_score: 85.13
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-nafiri-tempang
+    score: 87.12
+    raw_score: 85.12
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-woloan
+    score: 87.1
+    raw_score: 85.1
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-nazaret-matani
+    score: 87.05
+    raw_score: 85.05
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-efrata-kanonang
+    score: 86.92
+    raw_score: 84.92
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-zaitun-kumelembuai
+    score: 86.88
+    raw_score: 84.88
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-kawangkoan-bawah
+    score: 86.43
+    raw_score: 84.43
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-pniel-kayawu
+    score: 85.28
+    raw_score: 83.28
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-lolah
+    score: 84.77
+    raw_score: 82.77
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-lowu-ii
+    score: 84.53
+    raw_score: 82.53
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-tumaluntung
+    score: 84.17
+    raw_score: 82.17
+    status: active
+    ibadah_buka: true

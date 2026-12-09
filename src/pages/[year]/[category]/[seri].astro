@@ -7,9 +7,10 @@ import PanduanSection from '../../../components/PanduanSection.astro';
 import TopTenByGroup from '../../../components/TopTenByGroup.astro';
 import {
   CATEGORIES,
+  EDITIONS,
   getCategoryMeta,
   getTierMetaForCategory,
-  resolveCategoryTierHref,
+  getTiersForYear,
   withBase,
   type CategorySlug,
 } from '../../../lib/constants';
@@ -23,13 +24,17 @@ import {
   formatScore,
   getPlacementBadge,
 } from '../../../lib/stats';
+import {
+  getJemaatHref,
+  isLinkableJemaat,
+} from '../../../lib/jemaatStats';
 
 export async function getStaticPaths() {
   const jemaatEntries = await getCollection('jemaat');
   const eventEntries = await getCollection('events');
   const jemaatMap = buildJemaatMap(jemaatEntries);
 
-  const years = [2026];
+  const years = EDITIONS.map((e) => e.year);
   const paths = [];
 
   for (const year of years) {
@@ -44,7 +49,7 @@ export async function getStaticPaths() {
       );
       const populatedSerisForCategory = eventsForCategory.map((e) => e.data.seri);
 
-      for (const tier of cat.tiers) {
+      for (const tier of getTiersForYear(cat.slug, year)) {
         const matchedEvent = eventsForCategory.find(
           (e) => e.data.seri === tier.code
         );
@@ -85,9 +90,10 @@ const {
 } = Astro.props;
 
 const categoryMeta = getCategoryMeta(categorySlug);
-const tierMeta = getTierMetaForCategory(categorySlug, seriSlug);
+const yearTiers = getTiersForYear(categorySlug, year);
+const tierMeta = getTierMetaForCategory(categorySlug, seriSlug, year);
 const categoryLabel = categoryMeta?.label ?? categorySlug;
-const isSingleDivision = (categoryMeta?.tiers.length ?? 0) <= 1;
+const isSingleDivision = yearTiers.length <= 1;
 const seriLabel = tierMeta?.label ?? seriSlug;
 
 const panduan = tierMeta
@@ -297,7 +303,16 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                             </span>
                           </div>
                           <p class="mt-1 text-xs font-semibold text-slate-700">
-                            {entry.jemaat_name}
+                            {isLinkableJemaat(entry.jemaat_id) ? (
+                              <a
+                                href={getJemaatHref(entry.jemaat_id)}
+                                class="hover:text-blue-700 hover:underline transition-colors"
+                              >
+                                {entry.jemaat_name}
+                              </a>
+                            ) : (
+                              entry.jemaat_name
+                            )}
                           </p>
                           <p class="mt-0.5 text-xs text-slate-500">
                             Wilayah {entry.wilayah}
@@ -306,7 +321,16 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                       ) : (
                         <>
                           <h3 class="mt-2.5 text-base font-bold text-slate-900 leading-snug">
-                            {entry.jemaat_name}
+                            {isLinkableJemaat(entry.jemaat_id) ? (
+                              <a
+                                href={getJemaatHref(entry.jemaat_id)}
+                                class="hover:text-blue-700 hover:underline transition-colors"
+                              >
+                                {entry.jemaat_name}
+                              </a>
+                            ) : (
+                              entry.jemaat_name
+                            )}
                           </h3>
                           <p class="mt-0.5 text-xs text-slate-600">
                             Wilayah {entry.wilayah}
@@ -416,7 +440,16 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                           <dt class="col-span-2 font-semibold text-slate-500">Champion</dt>
                           <dd class="col-span-3 text-right">
                             <div class="font-bold text-slate-900">
-                              {podiumEntries[0].team ?? podiumEntries[0].jemaat_name}
+                              {isLinkableJemaat(podiumEntries[0].jemaat_id) ? (
+                                <a
+                                  href={getJemaatHref(podiumEntries[0].jemaat_id)}
+                                  class="hover:text-blue-700 hover:underline transition-colors"
+                                >
+                                  {podiumEntries[0].team ?? podiumEntries[0].jemaat_name}
+                                </a>
+                              ) : (
+                                podiumEntries[0].team ?? podiumEntries[0].jemaat_name
+                              )}
                             </div>
                             <div class="text-[11px] font-semibold text-blue-700 tabular-nums">
                               {formatScore(podiumEntries[0].score, computed.scoreUnit)}
@@ -663,7 +696,16 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                                       {row.team ?? '—'}
                                     </td>
                                     <td class="whitespace-nowrap px-3.5 py-2.5 font-medium text-slate-800">
-                                      {row.jemaat_name}
+                                      {isLinkableJemaat(row.jemaat_id) ? (
+                                        <a
+                                          href={getJemaatHref(row.jemaat_id)}
+                                          class="hover:text-blue-700 hover:underline transition-colors"
+                                        >
+                                          {row.jemaat_name}
+                                        </a>
+                                      ) : (
+                                        row.jemaat_name
+                                      )}
                                     </td>
                                     <td class="whitespace-nowrap px-3.5 py-2.5 text-slate-600">
                                       {row.wilayah}
@@ -736,7 +778,16 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                                         {entry.team}
                                       </td>
                                       <td class="whitespace-nowrap px-3.5 py-2.5 font-medium text-slate-800">
-                                        {entry.jemaat_name}
+                                        {isLinkableJemaat(entry.jemaat_id) ? (
+                                          <a
+                                            href={getJemaatHref(entry.jemaat_id)}
+                                            class="hover:text-blue-700 hover:underline transition-colors"
+                                          >
+                                            {entry.jemaat_name}
+                                          </a>
+                                        ) : (
+                                          entry.jemaat_name
+                                        )}
                                       </td>
                                       <td class="whitespace-nowrap px-3.5 py-2.5 text-slate-600">
                                         {entry.wilayah}
@@ -777,7 +828,16 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                                       {entry.team}
                                     </td>
                                     <td class="whitespace-nowrap px-3.5 py-2.5 font-medium text-slate-800">
-                                      {entry.jemaat_name}
+                                      {isLinkableJemaat(entry.jemaat_id) ? (
+                                        <a
+                                          href={getJemaatHref(entry.jemaat_id)}
+                                          class="hover:text-blue-700 hover:underline transition-colors"
+                                        >
+                                          {entry.jemaat_name}
+                                        </a>
+                                      ) : (
+                                        entry.jemaat_name
+                                      )}
                                     </td>
                                     <td class="whitespace-nowrap px-3.5 py-2.5 text-slate-600">
                                       {entry.wilayah}
@@ -817,7 +877,16 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                                       {entry.team}
                                     </td>
                                     <td class="whitespace-nowrap px-3.5 py-2.5 font-medium text-slate-800">
-                                      {entry.jemaat_name}
+                                      {isLinkableJemaat(entry.jemaat_id) ? (
+                                        <a
+                                          href={getJemaatHref(entry.jemaat_id)}
+                                          class="hover:text-blue-700 hover:underline transition-colors"
+                                        >
+                                          {entry.jemaat_name}
+                                        </a>
+                                      ) : (
+                                        entry.jemaat_name
+                                      )}
                                     </td>
                                     <td class="whitespace-nowrap px-3.5 py-2.5 text-slate-600">
                                       {entry.wilayah}
@@ -959,7 +1028,16 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                                       {index + 1}
                                     </td>
                                     <td class="whitespace-nowrap px-3.5 py-2 font-semibold text-slate-900">
-                                      {p.jemaat_name}
+                                      {isLinkableJemaat(p.jemaat_id) ? (
+                                        <a
+                                          href={getJemaatHref(p.jemaat_id)}
+                                          class="hover:text-blue-700 hover:underline transition-colors"
+                                        >
+                                          {p.jemaat_name}
+                                        </a>
+                                      ) : (
+                                        p.jemaat_name
+                                      )}
                                     </td>
                                     <td class="whitespace-nowrap px-3.5 py-2 text-slate-600">
                                       {p.wilayah}
@@ -1045,8 +1123,8 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                           </button>
                         </div>
 
-                        {/* Medal Filter Pills */}
-                        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                        {/* Medal Filter Pills + Optional Official/Jury Score Toggle */}
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
                           <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Filter Medali">
                             <span class="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                               Medali:
@@ -1061,6 +1139,8 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                             <button
                               type="button"
                               data-filter-medal="Gold"
+                              data-count-final={computed.stats.gold_count}
+                              data-count-raw={computed.rawMedalCounts.gold}
                               class="filter-pill rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 tabular-nums"
                             >
                               Gold ({computed.stats.gold_count})
@@ -1068,6 +1148,8 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                             <button
                               type="button"
                               data-filter-medal="Silver"
+                              data-count-final={computed.stats.silver_count}
+                              data-count-raw={computed.rawMedalCounts.silver}
                               class="filter-pill rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 tabular-nums"
                             >
                               Silver ({computed.stats.silver_count})
@@ -1075,11 +1157,42 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                             <button
                               type="button"
                               data-filter-medal="Bronze"
+                              data-count-final={computed.stats.bronze_count}
+                              data-count-raw={computed.rawMedalCounts.bronze}
                               class="filter-pill rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 tabular-nums"
                             >
                               Bronze ({computed.stats.bronze_count})
                             </button>
                           </div>
+
+                          {computed.hasScoreBreakdown && (
+                            <div
+                              class="flex flex-wrap items-center gap-1"
+                              role="group"
+                              aria-label="Mode Tampilan Nilai"
+                              data-score-mode-group
+                            >
+                              <span class="mr-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                                Mode:
+                              </span>
+                              <button
+                                type="button"
+                                data-score-mode="final"
+                                aria-pressed="true"
+                                class="rounded-md border border-slate-900 bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white transition-colors"
+                              >
+                                Nilai Akhir (Resmi)
+                              </button>
+                              <button
+                                type="button"
+                                data-score-mode="raw"
+                                aria-pressed="false"
+                                class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
+                              >
+                                Nilai Juri Murni
+                              </button>
+                            </div>
+                          )}
                         </div>
                       </div>
 
@@ -1092,23 +1205,84 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                               <th scope="col" class="w-24 whitespace-nowrap px-3 py-2.5 text-center">No. Urut</th>
                               <th scope="col" class="min-w-[240px] whitespace-nowrap px-3.5 py-2.5">Jemaat</th>
                               <th scope="col" class="min-w-[160px] whitespace-nowrap px-3.5 py-2.5">Wilayah</th>
-                              <th scope="col" class="w-28 whitespace-nowrap px-3.5 py-2.5 text-right">Nilai Akhir</th>
+                              <th
+                                scope="col"
+                                id="score-column-header"
+                                class="w-36 whitespace-nowrap px-3.5 py-2.5 text-right"
+                              >
+                                Nilai Akhir
+                              </th>
                               <th scope="col" class="w-24 whitespace-nowrap px-3.5 py-2.5 text-center">Medali</th>
                             </tr>
                           </thead>
                           <tbody id="results-table-body" class="divide-y divide-slate-100">
-                            {computed.results.map((row) => {
-                              const searchBlob = `${row.jemaat_name} ${row.wilayah}`.toLowerCase();
+                            {computed.results.map((row, rowIdx) => {
+                              const searchBlob = `${row.jemaat_name} ${row.wilayah} ${row.team ?? ''}`.toLowerCase();
+                              const hasRowBreakdown =
+                                computed.hasScoreBreakdown &&
+                                row.status === 'active' &&
+                                typeof row.raw_score === 'number';
+                              const rawDelta =
+                                hasRowBreakdown && typeof row.score === 'number' && typeof row.raw_score === 'number'
+                                  ? Number((row.score - (row.raw_score + (row.ibadah_buka === true ? 2 : 0))).toFixed(3))
+                                  : 0;
+                              const hasUnlabeledPenalty = rawDelta < -0.005;
+                              const missedIbadah = row.ibadah_buka === false;
+                              const hasTechPenalty = Boolean(row.keterangan) || hasUnlabeledPenalty;
+                              const hasPenalty = hasTechPenalty || missedIbadah;
+                              const asteriskColor = hasTechPenalty ? 'text-rose-600' : 'text-amber-600';
+                              const triggerHover = hasTechPenalty
+                                ? 'hover:bg-rose-50 focus:bg-rose-50 focus:ring-rose-500/30'
+                                : 'hover:bg-amber-50 focus:bg-amber-50 focus:ring-amber-500/30';
+
+                              const tipJuri =
+                                typeof row.raw_score === 'number'
+                                  ? formatScore(row.raw_score)
+                                  : '';
+                              const tipIbadah =
+                                row.ibadah_buka === true
+                                  ? '+2.000 (Hadir)'
+                                  : row.ibadah_buka === false
+                                    ? '0 (Tidak hadir)'
+                                    : '';
+                              const tipFinal =
+                                row.status === 'active'
+                                  ? formatScore(row.score)
+                                  : row.keterangan?.toLowerCase().includes('diskualifikasi')
+                                    ? 'Diskualifikasi'
+                                    : 'Tidak Dinilai';
+                              const tipKet =
+                                row.keterangan ||
+                                (hasUnlabeledPenalty
+                                  ? `Pengurangan teknis (${rawDelta})`
+                                  : '');
+                              const tipPlain = [
+                                tipJuri ? `Nilai Juri: ${tipJuri}` : null,
+                                tipIbadah ? `Ibadah Pembukaan: ${tipIbadah}` : null,
+                                tipKet ? `Penalti/Catatan: ${tipKet}` : null,
+                                `Nilai Akhir: ${tipFinal}`,
+                              ]
+                                .filter(Boolean)
+                                .join(' · ');
+
                               return (
                                 <tr
                                   data-result-row
                                   data-search={searchBlob}
                                   data-medal={row.medal ?? row.status}
+                                  data-final-medal={row.medal ?? row.status}
+                                  data-raw-medal={row.raw_medal ?? row.status}
+                                  data-final-order={rowIdx}
+                                  data-raw-order={row.raw_rank !== null ? row.raw_rank : 100000 + rowIdx}
+                                  data-raw-score-num={typeof row.raw_score === 'number' && row.status === 'active' ? row.raw_score : -1}
+                                  data-final-rank={row.rank ?? ''}
+                                  data-raw-rank={row.raw_rank ?? ''}
                                   class="hover:bg-slate-50 transition-colors"
                                 >
                                   <td class="whitespace-nowrap px-3.5 py-2.5 text-center font-bold text-slate-900 tabular-nums">
                                     {row.rank !== null ? (
                                       <span
+                                        data-rank-badge
                                         class:list={[
                                           'inline-flex h-6 min-w-6 items-center justify-center rounded px-1.5 text-xs',
                                           row.rank === 1
@@ -1130,37 +1304,114 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                                     {row.nomor_urut ?? '—'}
                                   </td>
                                   <td class="whitespace-nowrap px-3.5 py-2.5 font-semibold text-slate-900">
-                                    {row.jemaat_name}
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                      {isLinkableJemaat(row.jemaat_id) ? (
+                                        <a
+                                          href={getJemaatHref(row.jemaat_id)}
+                                          class="hover:text-blue-700 hover:underline transition-colors"
+                                        >
+                                          {row.jemaat_name}
+                                        </a>
+                                      ) : (
+                                        <span>{row.jemaat_name}</span>
+                                      )}
+                                      {row.team && (
+                                        <span class="inline-flex items-center rounded border border-slate-200 bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600">
+                                          {row.team}
+                                        </span>
+                                      )}
+                                    </div>
                                   </td>
                                   <td class="whitespace-nowrap px-3.5 py-2.5 text-slate-600">
                                     {row.wilayah}
                                   </td>
-                                  <td class="whitespace-nowrap px-3.5 py-2.5 text-right font-bold text-slate-900 tabular-nums">
-                                    {formatScore(row.score)}
+                                  <td class="whitespace-nowrap px-3.5 py-2.5 text-right tabular-nums">
+                                    {hasPenalty ? (
+                                      <button
+                                        type="button"
+                                        data-score-tip-trigger
+                                        data-tip-juri={tipJuri}
+                                        data-tip-ibadah={tipIbadah}
+                                        data-tip-ket={tipKet}
+                                        data-tip-final={tipFinal}
+                                        title={tipPlain}
+                                        aria-label={`${formatScore(row.score)} — ${tipPlain}`}
+                                        class:list={[
+                                          'group inline-flex items-baseline gap-0.5 rounded px-1 -mr-1 font-bold text-slate-900 cursor-help focus:outline-none focus:ring-2',
+                                          triggerHover,
+                                        ]}
+                                      >
+                                        <span
+                                          data-score-display
+                                          data-score-final={formatScore(row.score)}
+                                          data-score-raw={hasRowBreakdown ? formatScore(row.raw_score!) : formatScore(row.score)}
+                                        >
+                                          {formatScore(row.score)}
+                                        </span>
+                                        <sup
+                                          aria-hidden="true"
+                                          class:list={['text-[11px] font-bold leading-none', asteriskColor]}
+                                        >
+                                          *
+                                        </sup>
+                                      </button>
+                                    ) : (
+                                      <span
+                                        data-score-display
+                                        data-score-final={formatScore(row.score)}
+                                        data-score-raw={hasRowBreakdown ? formatScore(row.raw_score!) : formatScore(row.score)}
+                                        class="font-bold text-slate-900"
+                                      >
+                                        {formatScore(row.score)}
+                                      </span>
+                                    )}
                                   </td>
                                   <td class="whitespace-nowrap px-3.5 py-2.5 text-center">
-                                    {row.medal === 'Gold' && (
-                                      <span class="inline-flex items-center rounded border border-amber-300 bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">
-                                        Gold
-                                      </span>
-                                    )}
-                                    {row.medal === 'Silver' && (
-                                      <span class="inline-flex items-center rounded border border-slate-300 bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
-                                        Silver
-                                      </span>
-                                    )}
-                                    {row.medal === 'Bronze' && (
-                                      <span class="inline-flex items-center rounded border border-orange-300 bg-orange-100 px-2 py-0.5 text-[11px] font-bold text-orange-900">
-                                        Bronze
-                                      </span>
-                                    )}
-                                    {row.medal === null && (
-                                      <span class="inline-flex items-center rounded border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-500">
-                                        {row.status === 'absent'
-                                          ? 'Tidak Tampil'
-                                          : row.status === 'dna'
-                                            ? 'Tidak Dinilai'
-                                            : '—'}
+                                    <span data-medal-final>
+                                      {row.medal === 'Gold' && (
+                                        <span class="inline-flex items-center rounded border border-amber-300 bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">
+                                          Gold
+                                        </span>
+                                      )}
+                                      {row.medal === 'Silver' && (
+                                        <span class="inline-flex items-center rounded border border-slate-300 bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
+                                          Silver
+                                        </span>
+                                      )}
+                                      {row.medal === 'Bronze' && (
+                                        <span class="inline-flex items-center rounded border border-orange-300 bg-orange-100 px-2 py-0.5 text-[11px] font-bold text-orange-900">
+                                          Bronze
+                                        </span>
+                                      )}
+                                      {row.medal === null && (
+                                        <span class="inline-flex items-center rounded border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-500">
+                                          {row.status === 'absent'
+                                            ? 'Tidak Tampil'
+                                            : row.status === 'dna'
+                                              ? row.keterangan?.toLowerCase().includes('diskualifikasi')
+                                                ? 'Diskualifikasi'
+                                                : 'Tidak Dinilai'
+                                              : '—'}
+                                        </span>
+                                      )}
+                                    </span>
+                                    {hasRowBreakdown && (
+                                      <span data-medal-raw class="hidden">
+                                        {row.raw_medal === 'Gold' && (
+                                          <span class="inline-flex items-center rounded border border-amber-300 bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">
+                                            Gold
+                                          </span>
+                                        )}
+                                        {row.raw_medal === 'Silver' && (
+                                          <span class="inline-flex items-center rounded border border-slate-300 bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
+                                            Silver
+                                          </span>
+                                        )}
+                                        {row.raw_medal === 'Bronze' && (
+                                          <span class="inline-flex items-center rounded border border-orange-300 bg-orange-100 px-2 py-0.5 text-[11px] font-bold text-orange-900">
+                                            Bronze
+                                          </span>
+                                        )}
                                       </span>
                                     )}
                                   </td>
@@ -1175,7 +1426,52 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                           </tbody>
                         </table>
                       </div>
+
+                      {computed.results.some((r) => {
+                        const delta =
+                          computed.hasScoreBreakdown &&
+                          r.status === 'active' &&
+                          typeof r.score === 'number' &&
+                          typeof r.raw_score === 'number'
+                            ? r.score - (r.raw_score + (r.ibadah_buka === true ? 2 : 0))
+                            : 0;
+                        return Boolean(r.keterangan) || delta < -0.005 || r.ibadah_buka === false;
+                      }) && (
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/60 px-4 py-2 text-[11px] text-slate-500">
+                          <span>
+                            Arahkan kursor atau ketuk tanda <strong class="font-bold text-slate-700">*</strong> pada nilai untuk detail penalti / catatan panitia.
+                          </span>
+                          <span class="flex items-center gap-2.5 text-[10px] font-medium">
+                            <span><strong class="text-amber-600">*</strong> Tidak hadir Ibadah Buka (tanpa +2)</span>
+                            <span><strong class="text-rose-600">*</strong> Penalti teknis / DQ</span>
+                          </span>
+                        </div>
+                      )}
                     </div>
+
+                    {computed.hasScoreBreakdown && (
+                      <div
+                        id="score-breakdown-tooltip"
+                        role="tooltip"
+                        class="fixed z-50 hidden pointer-events-none w-60 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-left text-[11px] text-slate-100 shadow-lg"
+                      >
+                        <div data-tt-juri-row class="flex items-center justify-between gap-3 py-0.5">
+                          <span class="text-slate-400">Nilai Juri</span>
+                          <span data-tt-juri class="font-semibold tabular-nums text-white"></span>
+                        </div>
+                        <div data-tt-ibadah-row class="flex items-center justify-between gap-3 py-0.5">
+                          <span class="text-slate-400">Ibadah Buka</span>
+                          <span data-tt-ibadah class="font-semibold tabular-nums"></span>
+                        </div>
+                        <div data-tt-ket-row class="mt-1 rounded bg-rose-950/70 border border-rose-800/60 px-2 py-1 text-[10px] font-medium text-rose-200 leading-snug">
+                          <span data-tt-ket></span>
+                        </div>
+                        <div class="mt-1.5 flex items-center justify-between gap-3 border-t border-slate-700/80 pt-1.5">
+                          <span class="font-semibold text-slate-300">Nilai Akhir</span>
+                          <span data-tt-final class="font-bold tabular-nums text-amber-300"></span>
+                        </div>
+                      </div>
+                    )}
                   </section>
 
                   {/* Daftar Nomor Urut Naik Panggung (rendered when stage schedule exists) */}
@@ -1226,7 +1522,16 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                                         {item.nomor_urut}
                                       </td>
                                       <td class="whitespace-nowrap px-3.5 py-2 font-semibold text-slate-900">
-                                        {item.jemaat_name}
+                                        {isLinkableJemaat(item.jemaat_id) ? (
+                                          <a
+                                            href={getJemaatHref(item.jemaat_id)}
+                                            class="hover:text-blue-700 hover:underline transition-colors"
+                                          >
+                                            {item.jemaat_name}
+                                          </a>
+                                        ) : (
+                                          item.jemaat_name
+                                        )}
                                       </td>
                                       <td class="whitespace-nowrap px-3.5 py-2 text-slate-600">
                                         {item.wilayah}
@@ -1461,18 +1766,26 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
                   </div>
                   <div class="min-w-0 flex-1">
                     <h2 class="text-base font-bold text-slate-900">
-                      Belum Ada Data Hasil Lomba
+                      Hasil Lomba Belum Tersedia
                     </h2>
                     <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                      Hasil lomba untuk kategori <strong class="font-semibold text-slate-800">{displayHeading}</strong> belum tersedia. Ketentuan dan panduan resmi pelaksanaan dapat dibaca di bawah ini.
+                      {panduan ? (
+                        <>
+                          Rekap hasil untuk kategori <strong class="font-semibold text-slate-800">{displayHeading}</strong> belum tersedia. Ketentuan dan panduan resmi pelaksanaan dapat dibaca di bawah ini.
+                        </>
+                      ) : (
+                        <>
+                          Rekap hasil untuk kategori <strong class="font-semibold text-slate-800">{displayHeading}</strong> belum tersedia, atau kategori ini tidak diperlombakan pada edisi FSPG {year}.
+                        </>
+                      )}
                     </p>
 
                     <div class="mt-4 flex flex-wrap items-center gap-2.5">
                       <a
-                        href={resolveCategoryTierHref(year, 'small-choir', seriSlug)}
+                        href={withBase(`/${year}`)}
                         class="inline-flex items-center rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700 transition-colors"
                       >
-                        Lihat Small Choir
+                        Kembali ke FSPG {year}
                       </a>
                       <a
                         href={withBase('/')}
@@ -1623,6 +1936,177 @@ const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
             applyResultFilters();
           });
         });
+
+        // Official (NILAI FIX) vs Raw Jury (NILAI) score view toggle
+        const scoreModeGroup = root.querySelector('[data-score-mode-group]');
+        const tableBody = document.getElementById('results-table-body');
+        const scoreHeader = document.getElementById('score-column-header');
+
+        function applyRankTone(el, rankNum) {
+          el.classList.remove(
+            'bg-amber-100', 'text-amber-900',
+            'bg-slate-200', 'text-slate-800',
+            'bg-orange-100', 'text-orange-900',
+            'text-slate-700'
+          );
+          if (rankNum === 1) {
+            el.classList.add('bg-amber-100', 'text-amber-900');
+          } else if (rankNum === 2) {
+            el.classList.add('bg-slate-200', 'text-slate-800');
+          } else if (rankNum === 3) {
+            el.classList.add('bg-orange-100', 'text-orange-900');
+          } else {
+            el.classList.add('text-slate-700');
+          }
+        }
+
+        if (scoreModeGroup && tableBody) {
+          scoreModeGroup.querySelectorAll('[data-score-mode]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const mode = btn.getAttribute('data-score-mode') === 'raw' ? 'raw' : 'final';
+              setPillGroupActive(scoreModeGroup, 'data-score-mode', mode);
+              scoreModeGroup.querySelectorAll('[data-score-mode]').forEach((b) => {
+                b.setAttribute('aria-pressed', b.getAttribute('data-score-mode') === mode ? 'true' : 'false');
+              });
+
+              if (scoreHeader) {
+                scoreHeader.textContent = mode === 'raw' ? 'Nilai Juri' : 'Nilai Akhir';
+              }
+
+              // Update medal filter button counts
+              root.querySelectorAll('[data-filter-medal]').forEach((mBtn) => {
+                const medalKey = mBtn.getAttribute('data-filter-medal');
+                if (medalKey === 'Gold' || medalKey === 'Silver' || medalKey === 'Bronze') {
+                  const countAttr = mode === 'raw' ? 'data-count-raw' : 'data-count-final';
+                  const count = mBtn.getAttribute(countAttr);
+                  if (count !== null) mBtn.textContent = `${medalKey} (${count})`;
+                }
+              });
+
+              // Re-order rows and swap rank, score, sub-label, and medal badge
+              const sortedRows = [...rows].sort((a, b) => {
+                if (mode === 'raw') {
+                  const oa = Number(a.getAttribute('data-raw-order') || '999999');
+                  const ob = Number(b.getAttribute('data-raw-order') || '999999');
+                  if (oa !== ob) return oa - ob;
+                  return Number(a.getAttribute('data-final-order') || '0') - Number(b.getAttribute('data-final-order') || '0');
+                }
+                return Number(a.getAttribute('data-final-order') || '0') - Number(b.getAttribute('data-final-order') || '0');
+              });
+
+              sortedRows.forEach((row) => {
+                const rankBadge = row.querySelector('[data-rank-badge]');
+                if (rankBadge) {
+                  const rStr = row.getAttribute(mode === 'raw' ? 'data-raw-rank' : 'data-final-rank') || '';
+                  if (rStr) {
+                    rankBadge.textContent = rStr;
+                    applyRankTone(rankBadge, Number(rStr));
+                  }
+                }
+
+                const scoreEl = row.querySelector('[data-score-display]');
+                if (scoreEl) {
+                  scoreEl.textContent = scoreEl.getAttribute(mode === 'raw' ? 'data-score-raw' : 'data-score-final') || '—';
+                }
+
+                const medalFinal = row.querySelector('[data-medal-final]');
+                const medalRaw = row.querySelector('[data-medal-raw]');
+                if (medalFinal && medalRaw) {
+                  medalFinal.classList.toggle('hidden', mode === 'raw');
+                  medalRaw.classList.toggle('hidden', mode !== 'raw');
+                }
+
+                const activeRowMedal = row.getAttribute(mode === 'raw' ? 'data-raw-medal' : 'data-final-medal') || '';
+                row.setAttribute('data-medal', activeRowMedal);
+
+                if (emptyRow) {
+                  tableBody.insertBefore(row, emptyRow);
+                } else {
+                  tableBody.appendChild(row);
+                }
+              });
+
+              applyResultFilters();
+            });
+          });
+        }
+
+        // Floating hover/focus/tap tooltip for score breakdown asterisk (*)
+        const tooltip = document.getElementById('score-breakdown-tooltip');
+        if (tooltip) {
+          const ttJuriRow = tooltip.querySelector('[data-tt-juri-row]');
+          const ttJuri = tooltip.querySelector('[data-tt-juri]');
+          const ttIbadahRow = tooltip.querySelector('[data-tt-ibadah-row]');
+          const ttIbadah = tooltip.querySelector('[data-tt-ibadah]');
+          const ttKetRow = tooltip.querySelector('[data-tt-ket-row]');
+          const ttKet = tooltip.querySelector('[data-tt-ket]');
+          const ttFinal = tooltip.querySelector('[data-tt-final]');
+          let activeTrigger = null;
+
+          function showTooltip(trigger) {
+            const juri = trigger.getAttribute('data-tip-juri') || '';
+            const ibadah = trigger.getAttribute('data-tip-ibadah') || '';
+            const ket = trigger.getAttribute('data-tip-ket') || '';
+            const finalVal = trigger.getAttribute('data-tip-final') || '—';
+
+            if (ttJuriRow && ttJuri) {
+              ttJuriRow.classList.toggle('hidden', !juri);
+              ttJuri.textContent = juri;
+            }
+            if (ttIbadahRow && ttIbadah) {
+              ttIbadahRow.classList.toggle('hidden', !ibadah);
+              ttIbadah.textContent = ibadah;
+              ttIbadah.classList.toggle('text-emerald-300', ibadah.startsWith('+2'));
+              ttIbadah.classList.toggle('text-amber-300', !ibadah.startsWith('+2'));
+            }
+            if (ttKetRow && ttKet) {
+              ttKetRow.classList.toggle('hidden', !ket);
+              ttKet.textContent = ket;
+            }
+            if (ttFinal) {
+              ttFinal.textContent = finalVal;
+            }
+
+            tooltip.classList.remove('hidden');
+            const rect = trigger.getBoundingClientRect();
+            const ttRect = tooltip.getBoundingClientRect();
+            const gap = 8;
+            let left = rect.right - ttRect.width;
+            if (left < 8) left = 8;
+            if (left + ttRect.width > window.innerWidth - 8) {
+              left = window.innerWidth - ttRect.width - 8;
+            }
+            let top = rect.top - ttRect.height - gap;
+            if (top < 8) {
+              top = rect.bottom + gap;
+            }
+            tooltip.style.left = `${Math.round(left)}px`;
+            tooltip.style.top = `${Math.round(top)}px`;
+            activeTrigger = trigger;
+          }
+
+          function hideTooltip() {
+            tooltip.classList.add('hidden');
+            activeTrigger = null;
+          }
+
+          root.querySelectorAll('[data-score-tip-trigger]').forEach((trigger) => {
+            trigger.addEventListener('mouseenter', () => showTooltip(trigger));
+            trigger.addEventListener('mouseleave', hideTooltip);
+            trigger.addEventListener('focus', () => showTooltip(trigger));
+            trigger.addEventListener('blur', hideTooltip);
+            trigger.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (activeTrigger === trigger) hideTooltip();
+              else showTooltip(trigger);
+            });
+          });
+
+          window.addEventListener('scroll', hideTooltip, { passive: true });
+          document.addEventListener('click', () => {
+            if (activeTrigger) hideTooltip();
+          });
+        }
 
         searchInput?.addEventListener('input', () => {
           fromQueryParam = false;

@@ -1,0 +1,72 @@
+edition: 2023
+category: band-rohani
+seri: A
+dates: "3–5 November 2023"
+venue:
+  jemaat: "GMIM Imanuel Maumbi"
+  wilayah: "Kalawat I"
+notes: "Skor Band Rohani 2023 menggunakan skala poin kumulatif (868–1268)."
+results:
+  - nomor_urut: 7
+    jemaat_id: gmim-alfa-omega-rinegetan
+    score: 1268
+    raw_score: 1268
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-sion-perak-sorong
+    score: 1196
+    raw_score: 1196
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-sion-winangun
+    score: 1116
+    raw_score: 1116
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-kalvari-malalayang
+    score: 1110
+    raw_score: 1110
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-riedel-wawalintouwan
+    score: 1110
+    raw_score: 1110
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    score: 1107
+    raw_score: 1107
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-bukit-moria-rike
+    team: "Tim 2"
+    score: 1101
+    raw_score: 1101
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-pniel-bahu
+    score: 1070
+    raw_score: 1070
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-imanuel-bahu
+    score: 1048
+    raw_score: 1048
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-bukit-moria-winangun
+    score: 1007
+    raw_score: 1007
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-maranatha-paslaten
+    score: 1004
+    raw_score: 1005
+    keterangan: "MELEWATI BATAS WAKTU (-1)"
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-bukit-moria-rike
+    team: "Tim 1"
+    score: 868
+    raw_score: 868
+    status: active

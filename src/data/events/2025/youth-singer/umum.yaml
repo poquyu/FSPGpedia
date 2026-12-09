@@ -1,0 +1,151 @@
+edition: 2025
+category: youth-singer
+seri: Umum
+dates: "24–26 Oktober 2025"
+venue:
+  jemaat: "GMIM Alfa Omega Baru Rinegetan"
+  wilayah: "Tondano II"
+notes: "Sumber: Rekapan Nilai FSPG 2025 (10 Besar Putra & 10 Besar Putri). Dokumen resmi hanya mencantumkan nama peserta tanpa asal jemaat, serta memuat catatan: 'Semua nilai sudah ditambah dengan nilai +2 (Ibadah Buka)'."
+results:
+  # 10 Besar Putra (Final)
+  - nomor_urut: null
+    group: Putra
+    peserta: "Sandro Lalinsa"
+    jemaat_id: unknown-jemaat
+    round_reached: Final (Juara 1)
+    score: 85.76
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: "Van Halen Sanger"
+    jemaat_id: unknown-jemaat
+    round_reached: Final (Juara 2)
+    score: 85.74
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: "Yosua Wowor"
+    jemaat_id: unknown-jemaat
+    round_reached: Final (Juara 3)
+    score: 85.73
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: "Alfian Gara"
+    jemaat_id: unknown-jemaat
+    round_reached: Final (Peringkat 4)
+    score: 85.68
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: "Ichiro Mokoagow"
+    jemaat_id: unknown-jemaat
+    round_reached: Final (Peringkat 5)
+    score: 85.64
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: "Gilbert Ahmad"
+    jemaat_id: unknown-jemaat
+    round_reached: Final (Peringkat 6)
+    score: 85.5
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: "Owen Sirambang"
+    jemaat_id: unknown-jemaat
+    round_reached: Final (Peringkat 7)
+    score: 85.26
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: "Alvaro Paat"
+    jemaat_id: unknown-jemaat
+    round_reached: Final (Peringkat 8)
+    score: 85.18
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: "Jerro Tambuwun"
+    jemaat_id: unknown-jemaat
+    round_reached: Final (Peringkat 9)
+    score: 85.01
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: "Richard Lengkong"
+    jemaat_id: unknown-jemaat
+    round_reached: Final (Peringkat 10)
+    score: 84.55
+    status: active
+  # 10 Besar Putri (Final)
+  - nomor_urut: null
+    group: Putri
+    peserta: "Avryl Supit"
+    jemaat_id: unknown-jemaat
+    round_reached: Final (Juara 1)
+    score: 86.5
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: "Venesia Kasehung"
+    jemaat_id: unknown-jemaat
+    round_reached: Final (Juara 2)
+    score: 86.48
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: "Judita Balowahani"
+    jemaat_id: unknown-jemaat
+    round_reached: Final (Juara 3)
+    score: 86.47
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: "Gracia Masabentiro"
+    jemaat_id: unknown-jemaat
+    round_reached: Final (Peringkat 4)
+    score: 86.26
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: "Tania Sumakud"
+    jemaat_id: unknown-jemaat
+    round_reached: Final (Peringkat 5)
+    score: 86.24
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: "Marsya Maspaitella"
+    jemaat_id: unknown-jemaat
+    round_reached: Final (Peringkat 6)
+    score: 86.19
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: "Desi Kumaunang"
+    jemaat_id: unknown-jemaat
+    round_reached: Final (Peringkat 7)
+    score: 86.14
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: "Gebby Muskita"
+    jemaat_id: unknown-jemaat
+    round_reached: Final (Peringkat 8)
+    score: 86
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: "Stephannie Barrie"
+    jemaat_id: unknown-jemaat
+    round_reached: Final (Peringkat 9)
+    score: 85.53
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: "Febriola Waluyan"
+    jemaat_id: unknown-jemaat
+    round_reached: Final (Peringkat 10)
+    score: 84.95
+    status: active

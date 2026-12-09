@@ -1,0 +1,686 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CautionNotice from '../../components/CautionNotice.astro';
+import EditionSpotlight from '../../components/EditionSpotlight.astro';
+import {
+  CATEGORIES,
+  EDITIONS,
+  getCategoryMeta,
+  getTierSlugFromCode,
+  getTiersForYear,
+  withBase,
+} from '../../lib/constants';
+import { getEditionMeta, PANDUAN_2026 } from '../../lib/panduan';
+import {
+  buildJemaatMap,
+  computeEventStandings,
+  formatScore,
+  getPlacementBadge,
+} from '../../lib/stats';
+import { getJemaatHref, isLinkableJemaat } from '../../lib/jemaatStats';
+
+export async function getStaticPaths() {
+  return EDITIONS.filter((ed) => ed.status === 'active').map((ed) => ({
+    params: { year: String(ed.year) },
+    props: { year: ed.year },
+  }));
+}
+
+interface Props {
+  year: number;
+}
+
+const { year } = Astro.props;
+const editionMeta = getEditionMeta(year);
+
+if (!editionMeta) {
+  throw new Error(`Missing edition metadata for FSPG ${year}`);
+}
+
+const jemaatEntries = await getCollection('jemaat');
+const eventEntries = await getCollection('events');
+const jemaatMap = buildJemaatMap(jemaatEntries);
+
+const eventsForYear = eventEntries.filter((e) => e.data.edition === year);
+
+const computedByKey = new Map<string, ReturnType<typeof computeEventStandings>>();
+const yearJemaatIds = new Set<string>();
+const yearWilayahs = new Set<string>();
+
+interface SearchAppearance {
+  categoryLabel: string;
+  seriLabel: string;
+  badgeText: string;
+  url: string;
+}
+
+interface SearchJemaatItem {
+  id: string;
+  name: string;
+  wilayah: string;
+  profileUrl?: string;
+  appearances: SearchAppearance[];
+}
+
+const appearancesByJemaat = new Map<string, SearchAppearance[]>();
+
+for (const entry of eventsForYear) {
+  const computed = computeEventStandings(entry.data, jemaatMap);
+  computedByKey.set(`${entry.data.category}:${entry.data.seri}`, computed);
+
+  const catMeta = getCategoryMeta(entry.data.category);
+  const yearTiers = getTiersForYear(entry.data.category, year);
+  const seriSlug = getTierSlugFromCode(entry.data.seri);
+  const isSingleDiv = yearTiers.length <= 1;
+  const tierLabel =
+    yearTiers.find((t) => t.code === entry.data.seri)?.label ??
+    `Seri ${entry.data.seri}`;
+
+  const seenInEvent = new Set<string>();
+
+  for (const row of computed.results) {
+    yearJemaatIds.add(row.jemaat_id);
+    if (row.wilayah && row.wilayah !== '—') {
+      yearWilayahs.add(row.wilayah);
+    }
+
+    if (seenInEvent.has(row.jemaat_id)) continue;
+    seenInEvent.add(row.jemaat_id);
+
+    let badgeText = '';
+    if (computed.isBracket) {
+      const placement = getPlacementBadge(row.round_reached);
+      const pts = row.score !== null ? formatScore(row.score, computed.scoreUnit) : '';
+      badgeText = [placement?.label, pts].filter(Boolean).join(' · ');
+    } else if (computed.isGrouped && row.rank !== null) {
+      badgeText = `${row.group ?? ''} #${row.rank} · ${formatScore(row.score, computed.scoreUnit)}`.trim();
+    } else if (row.rank !== null) {
+      badgeText = `#${row.rank} · ${formatScore(row.score, computed.scoreUnit)}`;
+    }
+
+    const list = appearancesByJemaat.get(row.jemaat_id) ?? [];
+    list.push({
+      categoryLabel: catMeta?.label ?? entry.data.category,
+      seriLabel: isSingleDiv ? '' : tierLabel,
+      badgeText,
+      url: withBase(
+        `/${year}/${entry.data.category}/${seriSlug}?q=${encodeURIComponent(row.jemaat_name)}`
+      ),
+    });
+    appearancesByJemaat.set(row.jemaat_id, list);
+  }
+
+  for (const p of computed.participants) {
+    yearJemaatIds.add(p.jemaat_id);
+    if (p.wilayah && p.wilayah !== '—') {
+      yearWilayahs.add(p.wilayah);
+    }
+
+    if (seenInEvent.has(p.jemaat_id)) continue;
+    seenInEvent.add(p.jemaat_id);
+
+    const list = appearancesByJemaat.get(p.jemaat_id) ?? [];
+    list.push({
+      categoryLabel: catMeta?.label ?? entry.data.category,
+      seriLabel: isSingleDiv ? '' : tierLabel,
+      badgeText: `${p.teams} Tim`,
+      url: withBase(
+        `/${year}/${entry.data.category}/${seriSlug}?q=${encodeURIComponent(p.jemaat_name)}`
+      ),
+    });
+    appearancesByJemaat.set(p.jemaat_id, list);
+  }
+}
+
+function getChampionSummary(
+  computed: ReturnType<typeof computeEventStandings> | undefined
+): string | null {
+  if (!computed) return null;
+  if (computed.isGrouped) {
+    const winners = computed.results.filter((r) => r.rank === 1);
+    if (winners.length === 0) return null;
+    return winners
+      .map((w) => (w.group ? `${w.group}: ${w.jemaat_name}` : w.jemaat_name))
+      .join(' · ');
+  }
+  const first = computed.results.find((r) => r.rank === 1);
+  return first ? first.jemaat_name : null;
+}
+
+// Build edition-accurate category cards (only categories held in this edition)
+const categoryCards = CATEGORIES.map((cat) => {
+  const officialCat = year === 2026 ? PANDUAN_2026[cat.slug] : undefined;
+  const yearTiers = getTiersForYear(cat.slug, year);
+
+  const relevantTiers = yearTiers
+    .map((tier) => {
+      const computed = computedByKey.get(`${cat.slug}:${tier.code}`);
+      const officialTier = officialCat?.tiers[tier.code];
+      const isHeldInYear = Boolean(computed) || Boolean(officialTier);
+      return {
+        ...tier,
+        isHeldInYear,
+        hasData: Boolean(computed),
+        isBracket: computed?.isBracket ?? false,
+        count: computed?.stats.total_participants ?? 0,
+        teams: computed?.stats.total_teams ?? null,
+        venue: computed?.event.venue.jemaat ?? officialTier?.hostJemaat ?? null,
+        wilayah: computed?.event.venue.wilayah ?? officialTier?.hostWilayah ?? null,
+        champion: getChampionSummary(computed),
+      };
+    })
+    .filter((t) => t.isHeldInYear);
+
+  const populatedTiers = relevantTiers.filter((t) => t.hasData);
+  const firstTierSlug = populatedTiers[0]?.slug ?? relevantTiers[0]?.slug ?? cat.tiers[0]?.slug ?? 'umum';
+
+  return {
+    ...cat,
+    tiers: relevantTiers,
+    isHeldInYear: relevantTiers.length > 0,
+    hasData: populatedTiers.length > 0,
+    primaryHref: withBase(`/${year}/${cat.slug}/${firstTierSlug}`),
+  };
+}).filter((cat) => cat.isHeldInYear);
+
+const activeCategories = categoryCards.filter((c) => c.hasData);
+const unpopulatedCategories = categoryCards.filter((c) => !c.hasData);
+
+// Build year-scoped search index
+interface SearchCompetition {
+  title: string;
+  subtitle: string;
+  badge: string;
+  hasData: boolean;
+  url: string;
+  searchBlob: string;
+}
+
+const competitionSearchIndex: SearchCompetition[] = categoryCards.flatMap((cat) =>
+  cat.tiers.map((tier) => {
+    const isSingleDiv = cat.tiers.length <= 1;
+    const title = isSingleDiv
+      ? `${cat.label} — FSPG ${year}`
+      : `${cat.label} · ${tier.label} — FSPG ${year}`;
+    const subtitle = tier.hasData
+      ? [tier.venue, tier.wilayah ? `Wilayah ${tier.wilayah}` : '']
+          .filter(Boolean)
+          .join(' · ')
+      : [tier.venue, 'Belum ada data hasil'].filter(Boolean).join(' · ');
+    const badge = tier.hasData
+      ? tier.teams !== null
+        ? `${tier.count} Jemaat · ${tier.teams} Tim`
+        : `${tier.count} Peserta`
+      : '';
+    const searchBlob = [
+      'fspg',
+      String(year),
+      cat.label,
+      cat.slug.replace(/-/g, ' '),
+      isSingleDiv ? '' : tier.label,
+      isSingleDiv ? '' : tier.code,
+      tier.venue ?? '',
+      tier.wilayah ?? '',
+      tier.champion ?? '',
+    ]
+      .join(' ')
+      .toLowerCase();
+
+    return {
+      title,
+      subtitle,
+      badge,
+      hasData: tier.hasData,
+      url: withBase(`/${year}/${cat.slug}/${tier.slug}`),
+      searchBlob,
+    };
+  })
+);
+
+const jemaatSearchIndex: SearchJemaatItem[] = Array.from(appearancesByJemaat.entries())
+  .filter(([jemaatId]) => isLinkableJemaat(jemaatId))
+  .map(([jemaatId, appearances]) => {
+    const j = jemaatMap.get(jemaatId);
+    return {
+      id: jemaatId,
+      name: j?.name ?? jemaatId,
+      wilayah: j?.wilayah ?? '—',
+      profileUrl: getJemaatHref(jemaatId),
+      appearances,
+    };
+  })
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+const searchPayload = {
+  competitions: competitionSearchIndex,
+  jemaat: jemaatSearchIndex,
+};
+
+const fallbackCompetitionUrl =
+  activeCategories[0]?.primaryHref ?? withBase(`/${year}/small-choir/seri-s`);
+
+const pageTitle = `FSPG ${year} (${editionMeta.locationBadge}) — FSPGpedia`;
+const pageDescription = `${editionMeta.title} — “${editionMeta.theme}”. Arsip lengkap hasil lomba, juara, dan daftar peserta FSPG GMIM ${year} di ${editionMeta.hostRegion}.`;
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <!-- Main Edition Content -->
+  <div class="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6 sm:py-8">
+    <nav aria-label="Breadcrumb" class="-mb-4 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+      <a href={withBase('/')} class="hover:text-blue-700 hover:underline">Beranda</a>
+      <span aria-hidden="true" class="text-slate-300">/</span>
+      <span class="font-semibold text-slate-800">FSPG {year}</span>
+    </nav>
+
+    <!-- Edition Hero Spotlight (Logo + Motto + Official Info) -->
+    <EditionSpotlight
+      meta={editionMeta}
+      categoryCount={categoryCards.length}
+      eventCount={eventsForYear.length}
+      jemaatCount={yearJemaatIds.size}
+      wilayahCount={yearWilayahs.size}
+      headingAs="h1"
+    />
+
+    <!-- Year-Scoped Live Search -->
+    <section aria-labelledby="heading-search-year">
+      <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
+        <label
+          id="heading-search-year"
+          for="year-jemaat-search"
+          class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500"
+        >
+          Cari Lomba, Jemaat, atau Wilayah di FSPG {year}
+        </label>
+        <div class="relative">
+          <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </div>
+          <input
+            id="year-jemaat-search"
+            type="search"
+            autocomplete="off"
+            placeholder={`Cari lomba, seri, jemaat, atau wilayah pada FSPG ${year} (contoh: Small Choir, CCPG, Sion, Manado)...`}
+            class="w-full rounded-lg border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-14 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+          />
+          <button
+            type="button"
+            id="year-search-clear"
+            class="hidden absolute inset-y-0 right-0 items-center pr-3 text-xs font-medium text-slate-400 hover:text-slate-700"
+          >
+            Hapus
+          </button>
+        </div>
+
+        <div
+          id="year-search-results"
+          class="hidden mt-2 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-md"
+        >
+          <div id="year-search-header" class="border-b border-slate-100 bg-slate-50 px-3.5 py-2 text-xs font-medium text-slate-500"></div>
+          <ul id="year-search-list" class="max-h-80 divide-y divide-slate-100 overflow-y-auto"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Edition Category & Seri Grid -->
+    <section aria-labelledby="heading-kategori-year">
+      <div class="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 id="heading-kategori-year" class="text-lg font-bold tracking-tight text-slate-900">
+            FSPG {year} — Kategori Lomba
+          </h2>
+          <p class="text-xs text-slate-500">
+            Daftar seluruh kategori dan seri yang dipertandingkan pada edisi FSPG {year}.
+          </p>
+        </div>
+        <span class="text-xs font-medium text-slate-500 tabular-nums">
+          {categoryCards.length} Kategori · {eventsForYear.length} Seri Terdata
+        </span>
+      </div>
+
+      <div class="space-y-4">
+        {
+          activeCategories.map((cat) => (
+            <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="text-xl font-bold text-slate-900">
+                    <a href={cat.primaryHref} class="hover:text-blue-700 transition-colors">
+                      {cat.label}
+                    </a>
+                  </h3>
+                  {cat.description && (
+                    <p class="mt-1 text-xs text-slate-500">
+                      {cat.description}
+                    </p>
+                  )}
+                </div>
+                <a
+                  href={cat.primaryHref}
+                  class="shrink-0 rounded-md bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 transition-colors"
+                >
+                  Lihat Semua
+                </a>
+              </div>
+
+              <div
+                class:list={[
+                  'mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2',
+                  cat.tiers.length === 1
+                    ? 'lg:grid-cols-1 max-w-2xl'
+                    : cat.tiers.length === 2
+                      ? 'lg:grid-cols-2'
+                      : cat.tiers.length === 3
+                        ? 'lg:grid-cols-3'
+                        : 'lg:grid-cols-4',
+                ]}
+              >
+                {cat.tiers.map((tier) =>
+                  tier.hasData ? (
+                    <a
+                      href={withBase(`/${year}/${cat.slug}/${tier.slug}`)}
+                      class="group flex flex-col justify-between rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 hover:border-blue-300 hover:bg-blue-50/40 transition-colors"
+                    >
+                      <div>
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-sm font-bold text-slate-900 group-hover:text-blue-700">
+                            {cat.tiers.length <= 1 ? cat.label : tier.label}
+                          </span>
+                          <span class="shrink-0 rounded border border-slate-200 bg-white px-2 py-0.5 text-xs font-semibold text-slate-700 tabular-nums">
+                            {tier.teams !== null
+                              ? `${tier.count} Jemaat · ${tier.teams} Tim`
+                              : `${tier.count} Peserta`}
+                          </span>
+                        </div>
+
+                        {tier.champion && (
+                          <div class="mt-2 flex items-start gap-1.5 rounded-md border border-amber-200/80 bg-amber-50/70 px-2 py-1 text-[11px] text-amber-950">
+                            <span class="shrink-0 font-bold text-amber-700">Juara 1:</span>
+                            <span class="truncate font-medium" title={tier.champion}>
+                              {tier.champion}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+
+                      <div class="mt-2.5 flex flex-col gap-0.5 border-t border-slate-200/60 pt-2 text-[11px] text-slate-500">
+                        {tier.venue && (
+                          <span class="truncate font-medium text-slate-700" title={tier.venue}>
+                            {tier.venue}
+                          </span>
+                        )}
+                        {tier.wilayah && (
+                          <span class="truncate text-slate-500">
+                            Wilayah {tier.wilayah}
+                          </span>
+                        )}
+                      </div>
+                    </a>
+                  ) : (
+                    <a
+                      href={withBase(`/${year}/${cat.slug}/${tier.slug}`)}
+                      class="flex flex-col justify-between rounded-lg border border-slate-200 bg-slate-100/80 p-3.5 text-slate-400 opacity-75 hover:opacity-100 transition-opacity"
+                    >
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-sm font-semibold text-slate-500">
+                          {tier.label}
+                        </span>
+                      </div>
+                      <div class="mt-2 text-[11px] text-slate-400">
+                        Belum ada data hasil
+                      </div>
+                    </a>
+                  )
+                )}
+              </div>
+            </div>
+          ))
+        }
+
+        {
+          unpopulatedCategories.length > 0 && (
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
+              {unpopulatedCategories.map((cat) => (
+                <a
+                  href={cat.primaryHref}
+                  class="group flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-100 p-4 text-slate-400 opacity-75 hover:opacity-100 hover:border-slate-300 transition-all"
+                >
+                  <div>
+                    <h3 class="text-base font-bold text-slate-600 group-hover:text-slate-800">
+                      {cat.label}
+                    </h3>
+                    {cat.divisionSummary && (
+                      <p class="mt-1 text-xs text-slate-500">
+                        {cat.divisionSummary}
+                      </p>
+                    )}
+                    <p class="mt-1.5 text-[11px] text-slate-400">
+                      Panduan resmi tersedia · Belum ada data hasil
+                    </p>
+                  </div>
+                  <div class="mt-4 flex items-center justify-between border-t border-slate-200/80 pt-2.5 text-xs font-medium text-slate-500 group-hover:text-slate-700">
+                    <span>Lihat halaman</span>
+                    <span>→</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </section>
+
+    <!-- Caution Notice -->
+    <CautionNotice />
+  </div>
+
+  <script
+    type="application/json"
+    id="fspg-year-search-index"
+    data-fallback-url={fallbackCompetitionUrl}
+    data-year={String(year)}
+    set:html={JSON.stringify(searchPayload)}
+  />
+
+  <script is:inline>
+    (() => {
+      const dataEl = document.getElementById('fspg-year-search-index');
+      const input = document.getElementById('year-jemaat-search');
+      const clearBtn = document.getElementById('year-search-clear');
+      const panel = document.getElementById('year-search-results');
+      const header = document.getElementById('year-search-header');
+      const list = document.getElementById('year-search-list');
+
+      if (!dataEl || !input || !clearBtn || !panel || !header || !list) return;
+
+      const payload = JSON.parse(dataEl.textContent || '{}');
+      const competitions = Array.isArray(payload.competitions) ? payload.competitions : [];
+      const items = Array.isArray(payload.jemaat) ? payload.jemaat : [];
+      const fallbackUrl = dataEl.getAttribute('data-fallback-url') || '/';
+      const editionYear = dataEl.getAttribute('data-year') || '';
+
+      function matchesTokens(blob, tokens) {
+        return tokens.every((token) => blob.includes(token));
+      }
+
+      function renderResults(rawQuery) {
+        const query = rawQuery.trim().toLowerCase();
+        const tokens = query.split(/\s+/).filter(Boolean);
+        clearBtn.classList.toggle('hidden', query.length === 0);
+        clearBtn.classList.toggle('flex', query.length > 0);
+
+        if (tokens.length === 0) {
+          panel.classList.add('hidden');
+          list.replaceChildren();
+          return;
+        }
+
+        const compMatches = competitions
+          .filter((comp) => matchesTokens(comp.searchBlob, tokens))
+          .sort((a, b) => Number(b.hasData) - Number(a.hasData));
+
+        const jemaatMatches = items.filter((item) => {
+          const blob = `${item.name} ${item.wilayah}`.toLowerCase();
+          return matchesTokens(blob, tokens);
+        });
+
+        const totalMatches = compMatches.length + jemaatMatches.length;
+
+        panel.classList.remove('hidden');
+        if (totalMatches > 0) {
+          const parts = [];
+          if (compMatches.length > 0) parts.push(`${compMatches.length} lomba`);
+          if (jemaatMatches.length > 0) parts.push(`${jemaatMatches.length} jemaat`);
+          header.textContent = `Ditemukan ${parts.join(' & ')} di FSPG ${editionYear} untuk "${rawQuery.trim()}"`;
+        } else {
+          header.textContent = `Tidak ada lomba, jemaat, atau wilayah di FSPG ${editionYear} yang cocok dengan "${rawQuery.trim()}"`;
+        }
+
+        list.replaceChildren();
+
+        if (totalMatches === 0) {
+          const emptyLi = document.createElement('li');
+          emptyLi.className = 'px-4 py-4 text-xs text-slate-500';
+          emptyLi.textContent =
+            'Coba kata kunci seperti nama lomba (Small Choir, CCPG, Band Rohani), nama jemaat, atau nama wilayah.';
+          list.appendChild(emptyLi);
+          return;
+        }
+
+        for (const comp of compMatches.slice(0, 8)) {
+          const li = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = comp.url;
+          link.className =
+            'flex flex-col gap-1.5 px-4 py-3 hover:bg-blue-50/50 transition-colors sm:flex-row sm:items-center sm:justify-between';
+
+          const left = document.createElement('div');
+          left.className = 'min-w-0';
+
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-center gap-2';
+
+          const typePill = document.createElement('span');
+          typePill.className =
+            'shrink-0 rounded border border-blue-200 bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-blue-700';
+          typePill.textContent = 'Lomba';
+
+          const titleEl = document.createElement('span');
+          titleEl.className = comp.hasData
+            ? 'text-sm font-semibold text-slate-900'
+            : 'text-sm font-semibold text-slate-500';
+          titleEl.textContent = comp.title;
+
+          topRow.appendChild(typePill);
+          topRow.appendChild(titleEl);
+
+          const subEl = document.createElement('div');
+          subEl.className = 'mt-0.5 text-xs text-slate-500';
+          subEl.textContent = comp.subtitle;
+
+          left.appendChild(topRow);
+          left.appendChild(subEl);
+          link.appendChild(left);
+
+          if (comp.badge) {
+            const badgeEl = document.createElement('span');
+            badgeEl.className =
+              'shrink-0 self-start rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-700 tabular-nums sm:self-center';
+            badgeEl.textContent = comp.badge;
+            link.appendChild(badgeEl);
+          }
+
+          li.appendChild(link);
+          list.appendChild(li);
+        }
+
+        for (const item of jemaatMatches.slice(0, 12)) {
+          const li = document.createElement('li');
+          li.className = 'px-4 py-3 hover:bg-blue-50/40 transition-colors';
+
+          const wrapper = document.createElement('div');
+          wrapper.className =
+            'flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between';
+
+          const primaryApp = item.appearances[0];
+
+          const leftLink = document.createElement('a');
+          leftLink.href = item.profileUrl || (primaryApp ? primaryApp.url : fallbackUrl);
+          leftLink.className = 'group min-w-0';
+
+          const nameEl = document.createElement('div');
+          nameEl.className =
+            'text-sm font-semibold text-slate-900 group-hover:text-blue-700';
+          nameEl.textContent = item.name;
+
+          const wilayahEl = document.createElement('div');
+          wilayahEl.className = 'text-xs text-slate-500';
+          wilayahEl.textContent = `Wilayah ${item.wilayah}`;
+
+          leftLink.appendChild(nameEl);
+          leftLink.appendChild(wilayahEl);
+
+          const right = document.createElement('div');
+          right.className = 'flex flex-wrap items-center gap-1.5';
+
+          for (const app of item.appearances.slice(0, 4)) {
+            const appLink = document.createElement('a');
+            appLink.href = app.url;
+            appLink.className =
+              'inline-flex items-center gap-1.5 rounded border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-medium text-slate-700 hover:border-blue-300 hover:bg-blue-50 transition-colors';
+
+            const catText = document.createElement('span');
+            catText.textContent = app.seriLabel
+              ? `${app.categoryLabel} · ${app.seriLabel}`
+              : app.categoryLabel;
+            appLink.appendChild(catText);
+
+            if (app.badgeText) {
+              const badge = document.createElement('span');
+              badge.className =
+                'rounded border border-amber-200 bg-amber-50 px-1.5 py-0.25 text-[10px] font-semibold text-amber-800 tabular-nums';
+              badge.textContent = app.badgeText;
+              appLink.appendChild(badge);
+            }
+
+            right.appendChild(appLink);
+          }
+
+          wrapper.appendChild(leftLink);
+          wrapper.appendChild(right);
+          li.appendChild(wrapper);
+          list.appendChild(li);
+        }
+      }
+
+      input.addEventListener('input', (e) => {
+        renderResults(e.target.value);
+      });
+
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        renderResults('');
+        input.focus();
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          input.value = '';
+          renderResults('');
+        } else if (e.key === 'Enter') {
+          const firstLink = list.querySelector('a');
+          if (firstLink) {
+            window.location.href = firstLink.href;
+          }
+        }
+      });
+    })();
+  </script>
+</BaseLayout>

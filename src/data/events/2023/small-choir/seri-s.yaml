@@ -1,0 +1,53 @@
+edition: 2023
+category: small-choir
+seri: S
+dates: "3–5 November 2023"
+venue:
+  jemaat: "GMIM Kanaan Perum Asabri Kolongan"
+  wilayah: "Kalawat IV"
+notes: "Sumber: Rekapan Hasil FSPG 2023 Kalawat Raya."
+results:
+  - nomor_urut: 7
+    jemaat_id: gmim-bethel-winangun
+    score: 86.42
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-musafir-kleak
+    score: 86.02
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-el-elyon-manibang
+    score: 85.33
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-yordan-ranotana-weru
+    score: 84.53
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-baitel-ritey
+    score: 84.5
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-syalom-karombasan
+    score: 84.43
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-solagratia-tikala
+    score: 83.36
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-logos-kilu-permai
+    score: 82.87
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-elim-kolongan
+    score: 82.64
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-imanuel-tolombukan
+    score: 82.28
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-rondor-paniki-bawah
+    score: 81.48
+    status: active

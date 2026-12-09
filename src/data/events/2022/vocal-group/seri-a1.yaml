@@ -1,0 +1,84 @@
+edition: 2022
+category: vocal-group
+seri: A1
+dates: 21–22 Oktober 2022
+venue:
+  jemaat: GMIM Betlehem Winuangan Paal Dua
+  wilayah: Manado Timur VI
+results:
+  - nomor_urut: 11
+    jemaat_id: gmim-kalvari-pineleng
+    score: 84.96
+    status: active
+  - nomor_urut: 18
+    jemaat_id: gmim-galilea-teling
+    score: 84.74
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-zaitun-mahakeret
+    score: 84.28
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-nafiri-malalayang
+    score: 84.2
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-betlehem-maruasei-malalayang-ii
+    score: 83.98
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-kuranga-talete-ii
+    score: 83.967
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-bethel-teling-atas
+    score: 83.96
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-sola-gratia-rerewokan
+    score: 83.567
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-eben-haezer-suwaan
+    score: 83.55
+    status: active
+  - nomor_urut: 19
+    jemaat_id: gmim-viadolorosa-kairagi-ii
+    score: 83.38
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-betel-sario
+    score: 83.25
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-silo-watuliney
+    score: 83.017
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-musafir-sukur
+    score: 82.98
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-damai-sola-fide-uner
+    score: 82.93
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-musafir-kleak
+    score: 82.5
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-bukit-moria-tikala-baru
+    score: 82.45
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-samaria-pakowa
+    score: 82.417
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-kinamang-kiawa
+    score: 81.887
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-imanuel-laikit
+    score: 81.5
+    status: active

@@ -1,0 +1,87 @@
+edition: 2024
+category: big-choir
+seri: A1
+dates: "25 Oktober 2024"
+venue:
+  jemaat: "GMIM Sion Sentrum Sendangan"
+  wilayah: "Kawangkoan"
+notes: "Peringkat resmi mengikuti nilai akhir pada Rekapan Nilai FSPG 2024 (termasuk tambahan +2 Ibadah Pembukaan dan penalti teknis bila ada). Gunakan tombol toggle pada tabel untuk membandingkan Nilai Juri Murni."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-rike
+    score: 88.54
+    raw_score: 86.54
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-tesalonika-buyungon
+    score: 88.3
+    raw_score: 86.3
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    score: 88.08
+    raw_score: 86.08
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-gloria-taratara
+    score: 87.24
+    raw_score: 85.24
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-malalayang
+    score: 87.05
+    raw_score: 85.05
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-solafide-tinoor
+    score: 86.79
+    raw_score: 84.79
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-kakaskasen-pniel
+    score: 86.63
+    raw_score: 84.63
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-alfa-omega-kumaraka
+    score: 86.62
+    raw_score: 84.62
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-lahai-roi-malalayang
+    score: 85.85
+    raw_score: 83.85
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-exodus-paniki-ii
+    score: 84.22
+    raw_score: 82.22
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-baitel-wailan
+    score: 84.17
+    raw_score: 82.17
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-efata-rumoong-bawah
+    score: 84.08
+    raw_score: 82.08
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-setia-kudus-pondang
+    score: 82.35
+    raw_score: 80.35
+    status: active
+    ibadah_buka: true

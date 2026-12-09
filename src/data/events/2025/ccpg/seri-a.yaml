@@ -1,0 +1,43 @@
+edition: 2025
+category: ccpg
+seri: A
+dates: "24–26 Oktober 2025"
+venue:
+  jemaat: "GMIM Zaitun Sumalangka"
+  wilayah: "Tondano V"
+format: bracket
+score_unit: pts
+notes: "Sumber: Rekapan Nilai FSPG 2025 (Final 3 Besar). Nomor urut dan daftar lengkap peserta penyisihan belum tersedia pada dokumen rekapan."
+rounds:
+  final:
+    - placement: Champion
+      team: "Krisolit"
+      jemaat_id: gmim-yerusalem-tataaran-i
+      points: 1375
+    - placement: Runner Up 1
+      team: "Torsina"
+      jemaat_id: gmim-torsina-kembes
+      points: 500
+    - placement: Runner Up 2
+      team: "Krisopras"
+      jemaat_id: gmim-yerusalem-tataaran-i
+      points: 275
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-yerusalem-tataaran-i
+    team: "Krisolit"
+    round_reached: Final (Champion)
+    score: 1375
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-torsina-kembes
+    team: "Torsina"
+    round_reached: Final (Runner Up 1)
+    score: 500
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-yerusalem-tataaran-i
+    team: "Krisopras"
+    round_reached: Final (Runner Up 2)
+    score: 275
+    status: active

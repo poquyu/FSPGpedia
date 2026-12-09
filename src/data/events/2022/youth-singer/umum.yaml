@@ -1,0 +1,128 @@
+edition: 2022
+category: youth-singer
+seri: Umum
+dates: 21–23 Oktober 2022
+venue:
+  jemaat: GMIM Bukit Zaitun Ranomuut
+  wilayah: Manado Timur II
+results:
+  - nomor_urut: null
+    group: Putra
+    peserta: Mordechai Agung Yudas
+    jemaat_id: gmim-yarden-dendengan-dalam
+    score: 85.083
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: Johanes J.f. Ngongoloy
+    jemaat_id: gmim-paulus-kauditan
+    score: 83.97
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: Ravael Ratumbuysang
+    jemaat_id: gmim-yerusalem-tataaran-i
+    score: 83.587
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: Febryan David Kojo
+    jemaat_id: gmim-eben-haezer-bumi-beringin
+    score: 83.49
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: Jonathan Timothy Tintingon
+    jemaat_id: gmim-imanuel-wanea
+    score: 83.113
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: Van Halen Sanger
+    jemaat_id: gmim-imanuel-passo
+    score: 81.55
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: Robin Ricky Katili
+    jemaat_id: gmim-bukit-sion-mapanget
+    score: 81.36
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: Jarsel Ferliandi Salasa
+    jemaat_id: gmim-yarden-bolung-wori
+    score: 81.063
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: Rolando Koming
+    jemaat_id: gmim-efrata-kalasey-satu
+    score: 80.8
+    status: active
+  - nomor_urut: null
+    group: Putra
+    peserta: Renaldy Nayoan
+    jemaat_id: gmim-nazareth-talikuran
+    score: 80.167
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: Kintana Mumpel
+    jemaat_id: gmim-betlehem-tataaran-i
+    score: 84.703
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: Cynthia Tambingon
+    jemaat_id: gmim-tesalonika-buyungon
+    score: 84.333
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: Auryl Pinkan Ccilia Supit
+    jemaat_id: gmim-betlehem-tataaran-i
+    score: 83
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: Amelia Natali Sambominangan
+    jemaat_id: gmim-karunia-sea-satu
+    score: 82.477
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: Violita Angelina Tongkeles
+    jemaat_id: gmim-sion-tompaso-ii
+    score: 81.797
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: Claudia Putri Karaeng
+    jemaat_id: gmim-petra-bitung-karangria
+    score: 81.693
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: Sella Tumbelaka
+    jemaat_id: gmim-imanuel-passo
+    score: 81.597
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: Abigael Elsa Kapoh
+    jemaat_id: gmim-sentrum-likupang
+    score: 81.483
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: Bella Jenifer Rachael Maria Kesek
+    jemaat_id: gmim-sion-teling
+    score: 81.44
+    status: active
+  - nomor_urut: null
+    group: Putri
+    peserta: Julie Angeline Polii
+    jemaat_id: gmim-bukit-sion-rurukan
+    score: 80.33
+    status: active

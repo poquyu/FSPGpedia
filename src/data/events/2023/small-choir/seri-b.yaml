@@ -1,0 +1,390 @@
+edition: 2023
+category: small-choir
+seri: B
+dates: "3–5 November 2023"
+venue:
+  jemaat: "GMIM Betlehem Kawangkoan Baru"
+  wilayah: "Kalawat II"
+notes: "Sumber: Rekapan Hasil FSPG 2023 Kalawat Raya. Nilai resmi mencerminkan pengurangan penalti / tidak mengikuti Ibadah Pembukaan (-2) bila ada; gunakan toggle pada tabel untuk membandingkan Nilai Juri Murni. Diskualifikasi: GMIM EBEN HAEZER PASLATEN (nilai juri 83.82, DISKUALIFIKASI); GMIM IMANUEL PASSO (nilai juri 83.28, DISKUALIFIKASI); GMIM NAFIRI TOLOMBUKAN SATU (nilai juri 83.36, DISKUALIFIKASI)."
+results:
+  - nomor_urut: 36
+    jemaat_id: gmim-siloam-sosonopan
+    score: 83.94
+    raw_score: 83.94
+    status: active
+  - nomor_urut: 21
+    jemaat_id: gmim-getsemani-teep
+    score: 83.65
+    raw_score: 83.65
+    status: active
+  - nomor_urut: 30
+    jemaat_id: gmim-air-terang-malalayang-i
+    score: 83.44
+    raw_score: 83.44
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-sion-tounelet
+    score: 83.32
+    raw_score: 83.32
+    status: active
+  - nomor_urut: 69
+    jemaat_id: gmim-pinaesaan-griya-paniki-indah
+    score: 83.19
+    raw_score: 83.19
+    status: active
+  - nomor_urut: 70
+    jemaat_id: gmim-pniel-bahu
+    score: 83.16
+    raw_score: 83.16
+    status: active
+  - nomor_urut: 43
+    jemaat_id: gmim-bethesda-perum-sagerat
+    score: 83.14
+    raw_score: 83.14
+    status: active
+  - nomor_urut: 64
+    jemaat_id: gmim-bukit-sion-mapanget
+    score: 83.1
+    raw_score: 83.1
+    status: active
+  - nomor_urut: 33
+    jemaat_id: gmim-damai-lahendong
+    score: 83.07
+    raw_score: 83.07
+    status: active
+  - nomor_urut: 44
+    jemaat_id: gmim-baitani-lapangan
+    score: 83.06
+    raw_score: 83.06
+    status: active
+  - nomor_urut: 56
+    jemaat_id: gmim-petra-mahakeret
+    score: 82.98
+    raw_score: 82.98
+    status: active
+  - nomor_urut: 39
+    jemaat_id: gmim-imanuel-bahu
+    score: 82.82
+    raw_score: 82.82
+    status: active
+  - nomor_urut: 57
+    jemaat_id: gmim-moria-kali
+    score: 82.66
+    raw_score: 82.66
+    status: active
+  - nomor_urut: 73
+    jemaat_id: gmim-petra-sawangan
+    score: 82.62
+    raw_score: 82.62
+    status: active
+  - nomor_urut: 74
+    jemaat_id: gmim-syalom-paniki-atas
+    score: 82.58
+    raw_score: 82.58
+    status: active
+  - nomor_urut: 72
+    jemaat_id: gmim-yudea-paal-ii
+    score: 82.45
+    raw_score: 82.45
+    status: active
+  - nomor_urut: 22
+    jemaat_id: gmim-koinonia-ranomea
+    score: 82.34
+    raw_score: 82.34
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-sion-tompaso-ii
+    score: 82.32
+    raw_score: 82.32
+    status: active
+  - nomor_urut: 66
+    jemaat_id: gmim-pniel-kairagi-i
+    score: 82.28
+    raw_score: 82.28
+    status: active
+  - nomor_urut: 26
+    jemaat_id: gmim-eben-haezer-tatelu
+    score: 81.98
+    raw_score: 81.98
+    status: active
+  - nomor_urut: 45
+    jemaat_id: gmim-betlehem-koka
+    score: 81.96
+    raw_score: 81.96
+    status: active
+  - nomor_urut: 54
+    jemaat_id: gmim-metanoia-wioi
+    score: 81.91
+    raw_score: 81.91
+    status: active
+  - nomor_urut: 28
+    jemaat_id: gmim-silo-watuliney
+    score: 81.86
+    raw_score: 81.86
+    status: active
+  - nomor_urut: 41
+    jemaat_id: gmim-sinai-patmos-sea-ii
+    score: 81.67
+    raw_score: 81.67
+    status: active
+  - nomor_urut: 71
+    jemaat_id: gmim-eben-haezer-camar-buha
+    score: 81.6
+    raw_score: 81.6
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-efrata-uwuran-ii
+    score: 81.51
+    raw_score: 81.51
+    status: active
+  - nomor_urut: 25
+    jemaat_id: gmim-daniel-kiawa
+    score: 81.46
+    raw_score: 81.46
+    status: active
+  - nomor_urut: 19
+    jemaat_id: gmim-bukit-karmel-batu-kota
+    score: 81.45
+    raw_score: 81.45
+    status: active
+  - nomor_urut: 42
+    jemaat_id: gmim-hidup-baru-maesa-unima
+    score: 81.43
+    raw_score: 81.43
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-zaitun-madidir-weru
+    score: 81.4
+    raw_score: 81.4
+    status: active
+  - nomor_urut: 55
+    jemaat_id: gmim-betlehem-ranomea
+    score: 81.3
+    raw_score: 81.3
+    status: active
+  - nomor_urut: 20
+    jemaat_id: gmim-sentrum-airmadidi
+    score: 81.24
+    raw_score: 81.24
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-nafiri-bitung
+    score: 81.21
+    raw_score: 82.21
+    keterangan: "TIDAK MENGIKUTI IBADAH BUKA (-2)"
+    status: active
+  - nomor_urut: 32
+    jemaat_id: gmim-golgota-bukit-ranomuut-permai
+    score: 81.16
+    raw_score: 81.16
+    status: active
+  - nomor_urut: 46
+    jemaat_id: gmim-maranatha-bengkol
+    score: 81.04
+    raw_score: 81.04
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-getsemani-tateli
+    score: 81.02
+    raw_score: 81.02
+    status: active
+  - nomor_urut: 59
+    jemaat_id: gmim-zaitun-noongan
+    score: 80.99
+    raw_score: 80.99
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-musafir-tempang-ii
+    score: 80.81
+    raw_score: 82.81
+    keterangan: "TIDAK MENGIKUTI IBADAH BUKA (-2)"
+    status: active
+  - nomor_urut: 60
+    jemaat_id: gmim-karmel-pinokalan
+    score: 80.8
+    raw_score: 80.8
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-bukit-zaitun-ranomuut
+    score: 80.75
+    raw_score: 80.75
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-imanuel-sawangan
+    score: 80.74
+    raw_score: 80.74
+    status: active
+  - nomor_urut: 61
+    jemaat_id: gmim-bukit-zaitun-walian-ii
+    score: 80.66
+    raw_score: 80.66
+    status: active
+  - nomor_urut: 24
+    jemaat_id: gmim-abraham-tataaran-patar
+    score: 80.66
+    raw_score: 80.66
+    status: active
+  - nomor_urut: 58
+    jemaat_id: gmim-bukit-karmel-sarongsong
+    score: 80.65
+    raw_score: 80.65
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-kalvari-munte
+    score: 80.65
+    raw_score: 80.65
+    status: active
+  - nomor_urut: 18
+    jemaat_id: gmim-bukit-zaitun-tewasen
+    score: 80.62
+    raw_score: 80.62
+    status: active
+  - nomor_urut: 38
+    jemaat_id: gmim-alfa-omega-tumpaan
+    score: 80.61
+    raw_score: 80.61
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-immanuel-pinapalangkow
+    score: 80.56
+    raw_score: 80.56
+    status: active
+  - nomor_urut: 63
+    jemaat_id: gmim-eirene-kema-i
+    score: 80.53
+    raw_score: 80.53
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-nazaret-touliang-oki
+    score: 80.51
+    raw_score: 80.51
+    status: active
+  - nomor_urut: 35
+    jemaat_id: gmim-damai-belang
+    score: 80.41
+    raw_score: 80.41
+    status: active
+  - nomor_urut: 27
+    jemaat_id: gmim-musoma-tosuraya-barat
+    score: 80.39
+    raw_score: 80.39
+    status: active
+  - nomor_urut: 49
+    jemaat_id: gmim-tamporok-airmadidi-atas
+    score: 80.38
+    raw_score: 80.38
+    status: active
+  - nomor_urut: 62
+    jemaat_id: gmim-eben-haezer-tanjung-merah
+    score: 80.36
+    raw_score: 80.36
+    status: active
+  - nomor_urut: 31
+    jemaat_id: gmim-eben-haezer-tenga
+    score: 80.36
+    raw_score: 80.36
+    status: active
+  - nomor_urut: 47
+    jemaat_id: gmim-sion-picuan
+    score: 80.32
+    raw_score: 80.32
+    status: active
+  - nomor_urut: 53
+    jemaat_id: gmim-yerusalem-tumpaan-baru
+    score: 80.26
+    raw_score: 80.26
+    status: active
+  - nomor_urut: 50
+    jemaat_id: gmim-bethesda-perkamil
+    score: 80.24
+    raw_score: 80.24
+    status: active
+  - nomor_urut: 23
+    jemaat_id: gmim-nazaret-bitung-tengah
+    score: 80.23
+    raw_score: 80.23
+    status: active
+  - nomor_urut: 34
+    jemaat_id: gmim-galilea-amurang
+    score: 80.19
+    raw_score: 80.19
+    status: active
+  - nomor_urut: 68
+    jemaat_id: gmim-sobat-kristus
+    score: 80.11
+    raw_score: 80.11
+    status: active
+  - nomor_urut: 51
+    jemaat_id: gmim-elim-pangu
+    score: 79.99
+    raw_score: 81.99
+    keterangan: "TIDAK MENGIKUTI IBADAH BUKA (-2)"
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-baitel-girian-atas
+    score: 79.96
+    raw_score: 79.96
+    status: active
+  - nomor_urut: 37
+    jemaat_id: gmim-imanuel-tatengesan-makalu
+    score: 79.92
+    raw_score: 81.92
+    keterangan: "TIDAK MENGIKUTI IBADAH BUKA (-2)"
+    status: active
+  - nomor_urut: 67
+    jemaat_id: gmim-syalom-sukur
+    score: 79.83
+    raw_score: 79.83
+    status: active
+  - nomor_urut: 52
+    jemaat_id: gmim-moria-temboan
+    score: 79.76
+    raw_score: 79.76
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-syaloom-tumatangtang
+    score: 79.75
+    raw_score: 81.75
+    keterangan: "TIDAK MENGIKUTI IBADAH BUKA (-2)"
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-tesalonika-mapanget
+    score: 79.63
+    raw_score: 81.63
+    keterangan: "TIDAK MENGIKUTI IBADAH BUKA (-2)"
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-solafide-radey
+    score: 79.61
+    raw_score: 79.61
+    status: active
+  - nomor_urut: 29
+    jemaat_id: gmim-eben-haezer-molompar
+    score: 78.25
+    raw_score: 80.25
+    keterangan: "TIDAK MENGIKUTI IBADAH BUKA (-2)"
+    status: active
+  - nomor_urut: 40
+    jemaat_id: gmim-bukit-kasih-girian-permai
+    score: 77.1
+    raw_score: 79.1
+    keterangan: "TIDAK MENGIKUTI IBADAH BUKA (-2)"
+    status: active
+  - nomor_urut: 48
+    jemaat_id: gmim-eben-haezer-paslaten
+    score: null
+    raw_score: 83.82
+    keterangan: "DISKUALIFIKASI"
+    status: dna
+  - nomor_urut: 14
+    jemaat_id: gmim-imanuel-passo
+    score: null
+    raw_score: 83.28
+    keterangan: "DISKUALIFIKASI"
+    status: dna
+  - nomor_urut: 65
+    jemaat_id: gmim-nafiri-tolombukan-satu
+    score: null
+    raw_score: 83.36
+    keterangan: "DISKUALIFIKASI"
+    status: dna

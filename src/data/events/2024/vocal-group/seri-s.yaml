@@ -1,0 +1,99 @@
+edition: 2024
+category: vocal-group
+seri: S
+dates: "27 Oktober 2024"
+venue:
+  jemaat: "GMIM Solafide Uner"
+  wilayah: "Kawangkoan"
+notes: "Peringkat resmi mengikuti nilai akhir pada Rekapan Nilai FSPG 2024 (termasuk tambahan +2 Ibadah Pembukaan dan penalti teknis bila ada). Gunakan tombol toggle pada tabel untuk membandingkan Nilai Juri Murni."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-galilea-teling
+    score: 88.7933
+    raw_score: 86.7933
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-koya
+    score: 88.7233
+    raw_score: 86.7233
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-eklesia-sario-titiwungen
+    score: 88.5833
+    raw_score: 86.5833
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-petra-sawangan
+    score: 88.5667
+    raw_score: 86.5667
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-kalvari-pineleng
+    score: 88.5433
+    raw_score: 86.5433
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-tikala-baru
+    score: 88.4767
+    raw_score: 86.4767
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-maruasei-malalayang-ii
+    score: 88.45
+    raw_score: 86.45
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-syalom-toungkuramber
+    score: 88.3233
+    raw_score: 86.3233
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-tataaran-ii
+    score: 88.1833
+    raw_score: 86.1833
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-viadolorosa-kairagi-ii
+    score: 87.7267
+    raw_score: 85.7267
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-musafir-sukur
+    score: 87.6433
+    raw_score: 85.6433
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezer-suwaan
+    score: 87.6
+    raw_score: 85.6
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bethel-teling-atas
+    score: 87.3833
+    raw_score: 85.3833
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-nafiri-malalayang
+    score: 86.6233
+    raw_score: 84.6233
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-silo-watuliney
+    score: 86.4
+    raw_score: 84.4
+    status: active
+    ibadah_buka: true

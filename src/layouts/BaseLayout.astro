@@ -1,16 +1,37 @@
 ---
 import '../styles/global.css';
-import { withBase } from '../lib/constants';
+import { EDITIONS, withBase } from '../lib/constants';
 
 interface Props {
   title: string;
   description?: string;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
 }
 
 const {
   title,
   description = 'FSPGpedia — Ensiklopedia digital dan arsip historis Festival Seni Pemuda Gereja (FSPG) GMIM.',
+  noindex = false,
+  ogType = 'website',
 } = Astro.props;
+
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const siteOrigin = Astro.site ?? new URL('https://fspgpedia.web.id');
+const canonicalUrl = new URL(pathname === '/' ? '/' : pathname, siteOrigin).toString();
+const ogImageUrl = new URL(withBase('/images/fspgpedia-logo-stacked.png'), siteOrigin).toString();
+const isHome = pathname === '/';
+const websiteSchema = isHome
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'FSPGpedia',
+      alternateName: 'Ensiklopedia & Arsip FSPG GMIM',
+      url: new URL('/', siteOrigin).toString(),
+      inLanguage: 'id-ID',
+      description,
+    })
+  : null;
 ---
 
 <!doctype html>
@@ -19,10 +40,26 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <link rel="canonical" href={canonicalUrl} />
+    )}
     <link rel="icon" type="image/png" href={withBase('/favicon.png')} />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
-    <meta property="og:image" content={withBase('/images/fspgpedia-logo-stacked.png')} />
+    <meta property="og:site_name" content="FSPGpedia" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <title>{title}</title>
+    {websiteSchema && <script type="application/ld+json" set:html={websiteSchema} />}
   </head>
   <body class="min-h-screen bg-slate-50 text-slate-900 antialiased flex flex-col">
     <!-- Preview Entry Notice Modal (shown once per session before accessing the site) -->
@@ -121,19 +158,60 @@ const {
           />
         </a>
 
-        <nav class="flex items-center gap-1 sm:gap-2 text-sm">
+        <nav class="flex items-center gap-1 overflow-x-auto whitespace-nowrap text-xs sm:gap-1.5 sm:text-sm" aria-label="Navigasi Utama">
           <a
             href={withBase('/')}
-            class="rounded-md px-2.5 py-1.5 font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+            class:list={[
+              'rounded-md px-2.5 py-1.5 font-medium transition-colors',
+              pathname === '/'
+                ? 'bg-slate-100 text-slate-900 font-semibold'
+                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+            ]}
           >
             Beranda
           </a>
           <a
-            href={withBase('/2026/small-choir/seri-s')}
-            class="rounded-md px-2.5 py-1.5 font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+            href={withBase('/jemaat')}
+            class:list={[
+              'rounded-md px-2.5 py-1.5 font-medium transition-colors',
+              pathname === '/jemaat' || pathname.startsWith('/jemaat/')
+                ? 'bg-slate-100 text-slate-900 font-semibold'
+                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+            ]}
           >
-            FSPG 2026
+            Jemaat
           </a>
+          <a
+            href={withBase('/peringkat')}
+            class:list={[
+              'rounded-md px-2.5 py-1.5 font-medium transition-colors',
+              pathname === '/peringkat'
+                ? 'bg-slate-100 text-slate-900 font-semibold'
+                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+            ]}
+          >
+            Peringkat
+          </a>
+          <span aria-hidden="true" class="mx-0.5 hidden h-4 w-px bg-slate-200 sm:inline-block" />
+          {
+            EDITIONS.map((ed) => {
+              const yearPath = `/${ed.year}`;
+              const isActive = pathname === yearPath || pathname.startsWith(`${yearPath}/`);
+              return (
+                <a
+                  href={withBase(yearPath)}
+                  class:list={[
+                    'rounded-md px-2 py-1.5 font-medium tabular-nums transition-colors sm:px-2.5',
+                    isActive
+                      ? 'bg-slate-900 text-white font-semibold'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+                  ]}
+                >
+                  {ed.year}
+                </a>
+              );
+            })
+          }
         </nav>
       </div>
     </header>

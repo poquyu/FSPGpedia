@@ -1,0 +1,45 @@
+edition: 2024
+category: kolintang
+seri: Umum
+dates: "26 Oktober 2024"
+venue:
+  jemaat: "GMIM Sion Sentrum Sendangan"
+  wilayah: "Kawangkoan"
+notes: "Sumber: Rekapan Nilai FSPG 2024 (semua peserta hadir Ibadah Pembukaan)."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-sentrum-tondano
+    score: 87.88
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-maranatha-paslaten
+    score: 87.83
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-haleluya-kayuuwi
+    score: 87.39
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-betel-kembuan
+    score: 86.96
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-musafir-paniki-baru
+    score: 86.66
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-musafir-kleak
+    score: 85.96
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-tataaran-ii
+    score: 85.75
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bethel-winangun
+    score: 85.31
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-lansot
+    score: 85
+    status: active

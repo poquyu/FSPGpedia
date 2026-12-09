@@ -1,0 +1,87 @@
+edition: 2024
+category: band-rohani
+seri: A
+dates: "26–27 Oktober 2024"
+venue:
+  jemaat: "Terminal Kawangkoan"
+  wilayah: "Kawangkoan"
+  location: "Terminal Kawangkoan"
+notes: "Peringkat resmi mengikuti nilai akhir pada Rekapan Nilai FSPG 2024 (termasuk tambahan +2 Ibadah Pembukaan dan penalti teknis bila ada). Gunakan tombol toggle pada tabel untuk membandingkan Nilai Juri Murni. The Best Player: The Best Vocal: GMIM Bukit Moria Rike · The Best Guitar: GMIM Petra Bitung Karang Ria · The Best Bass: GMIM Alfa Omega Rinegetan · The Best Keyboard: GMIM Sion Perak Sorong · The Best Drum: GMIM Sion Perak Sorong."
+special_awards:
+  - award: "The Best Vocal"
+    winner: "GMIM Bukit Moria Rike"
+  - award: "The Best Guitar"
+    winner: "GMIM Petra Bitung Karang Ria"
+  - award: "The Best Bass"
+    winner: "GMIM Alfa Omega Rinegetan"
+  - award: "The Best Keyboard"
+    winner: "GMIM Sion Perak Sorong"
+  - award: "The Best Drum"
+    winner: "GMIM Sion Perak Sorong"
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-alfa-omega-rinegetan
+    score: 86.57
+    raw_score: 84.57
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-rike
+    score: 86.47
+    raw_score: 84.47
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-perak-sorong
+    score: 86.41
+    raw_score: 84.41
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-winangun
+    score: 85.9
+    raw_score: 83.9
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    score: 85.6
+    raw_score: 83.6
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-betani-sindulang-singkil
+    score: 85.52
+    raw_score: 83.52
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-petra-bitung-karangria
+    score: 85.26
+    raw_score: 83.26
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-betel-sario
+    score: 85.08
+    raw_score: 83.08
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-nafiri-malalayang
+    score: 84.79
+    raw_score: 82.79
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-betania-mahakeret-timur
+    score: 84.75
+    raw_score: 82.75
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-zaitun-sumalangka
+    score: 84.42
+    raw_score: 82.42
+    status: active
+    ibadah_buka: true

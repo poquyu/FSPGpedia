@@ -1,0 +1,63 @@
+edition: 2024
+category: big-choir
+seri: S
+dates: "27 Oktober 2024"
+venue:
+  jemaat: "GMIM Eben Haezar Talikuran"
+  wilayah: "Kawangkoan"
+notes: "Peringkat resmi mengikuti nilai akhir pada Rekapan Nilai FSPG 2024 (termasuk tambahan +2 Ibadah Pembukaan dan penalti teknis bila ada). Gunakan tombol toggle pada tabel untuk membandingkan Nilai Juri Murni."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-kalvari-pineleng
+    score: 86.83
+    raw_score: 84.83
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-damai-sejahtera-lahendong
+    score: 86.73
+    raw_score: 84.73
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-kalvari-tombasian-atas
+    score: 86.63
+    raw_score: 84.63
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-maranatha-paslaten
+    score: 86.58
+    raw_score: 84.58
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-teling
+    score: 86.13
+    raw_score: 84.13
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bethesda-ranotana
+    score: 85.44
+    raw_score: 83.44
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-kakaskasen-maranatha
+    score: 84.83
+    raw_score: 82.83
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-baitlahim-talete
+    score: 84.72
+    raw_score: 82.72
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-lansot
+    score: 84.13
+    raw_score: 82.13
+    status: active
+    ibadah_buka: true

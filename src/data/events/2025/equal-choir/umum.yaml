@@ -1,0 +1,99 @@
+edition: 2025
+category: equal-choir
+seri: Umum
+dates: "24–26 Oktober 2025"
+venue:
+  jemaat: "GMIM Moria Sasaran"
+  wilayah: "Tondano V"
+notes: "Peringkat resmi mengikuti NILAI FIX pada Rekapan Nilai FSPG 2025 (termasuk tambahan +2 Ibadah Pembukaan dan penalti teknis bila ada). Gunakan tombol toggle pada tabel untuk membandingkan Nilai Juri Murni."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-alfa-omega-kumaraka
+    score: 89.1
+    raw_score: 87.1
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezer-tatelu
+    score: 89.05
+    raw_score: 87.05
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-petra-ranomuut
+    score: 89.02
+    raw_score: 87.02
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-rambunan
+    score: 89.01
+    raw_score: 87.01
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-setia-kudus-pondang
+    score: 88.8
+    raw_score: 86.8
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-baitlahim-kauneran
+    score: 88.63
+    raw_score: 86.63
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-winangun
+    score: 87.84
+    raw_score: 87.84
+    status: active
+    ibadah_buka: false
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    score: 87.82
+    raw_score: 87.82
+    status: active
+    ibadah_buka: false
+  - nomor_urut: null
+    jemaat_id: gmim-yordan-ranotana-weru
+    score: 87.44
+    raw_score: 85.44
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-filadelfia-tinoor
+    score: 87.21
+    raw_score: 85.21
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-talawaan
+    score: 87.11
+    raw_score: 85.11
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-baitani-matani
+    score: 87.07
+    raw_score: 85.07
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-syalom-esandom
+    score: 87.05
+    raw_score: 85.05
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-daniel-karumengan
+    score: 87.03
+    raw_score: 85.03
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-solafide-tinoor
+    score: 85.47
+    raw_score: 83.47
+    status: active
+    ibadah_buka: true

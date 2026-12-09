@@ -1,0 +1,140 @@
+edition: 2022
+category: small-choir
+seri: A
+dates: 21–23 Oktober 2022
+venue:
+  jemaat: GMIM Golgota Bukit Ranomuut Permai
+  wilayah: Manado Timur V
+results:
+  - nomor_urut: 27
+    jemaat_id: gmim-imanuel-kamangta
+    score: 83.92
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-imanuel-wanea
+    score: 83.58
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-sion-malalayang
+    score: 83.52
+    status: active
+  - nomor_urut: 20
+    jemaat_id: gmim-syaloom-tondegesan
+    score: 83.03
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-moria-towuntu
+    score: 82.6
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-petra-kinilow
+    score: 82.57
+    status: active
+  - nomor_urut: 26
+    jemaat_id: gmim-musafir-paniki-baru
+    score: 82.23
+    status: active
+  - nomor_urut: 21
+    jemaat_id: gmim-solagratia-kairagi-ii
+    score: 82.12
+    status: active
+  - nomor_urut: 30
+    jemaat_id: gmim-baitlahim-kauneran
+    score: 81.93
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-imanuel-ranolambot
+    score: 81.82
+    status: active
+  - nomor_urut: 19
+    jemaat_id: gmim-eben-haezer-watutumou
+    score: 81.65
+    status: active
+  - nomor_urut: 25
+    jemaat_id: gmim-sion-winangun
+    score: 81
+    status: active
+  - nomor_urut: 31
+    jemaat_id: gmim-siloam-tataaran-ii
+    score: 80.92
+    status: active
+  - nomor_urut: 18
+    jemaat_id: gmim-getsemani-sumompo
+    score: 80.6
+    status: active
+  - nomor_urut: 28
+    jemaat_id: gmim-sion-woloan
+    score: 80.3
+    status: active
+  - nomor_urut: 33
+    jemaat_id: gmim-golgota-tondangow
+    score: 80.28
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-imanuel-walian
+    score: 80.25
+    status: active
+  - nomor_urut: 32
+    jemaat_id: gmim-damai-sola-fide-uner
+    score: 79.61
+    status: active
+  - nomor_urut: 23
+    jemaat_id: gmim-nafiri-sion-wuwuk
+    score: 79.33
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-sion-perak-sorong
+    score: 79.25
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-lembah-yarden-mawali
+    score: 79.11
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-eben-haezer-ranomerut
+    score: 79
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-kakaskasen-pniel
+    score: 78.21
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-nimahesaan-pinaras
+    score: 77.94
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-syalom-dimembe
+    score: 77.93
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-imanuel-pinokalan-indah
+    score: 77.43
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-bukit-sion-kanonang-dua
+    score: 77.25
+    status: active
+  - nomor_urut: 22
+    jemaat_id: gmim-exodus-sagerat-weru-ii
+    score: 77.01
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-patmos-pasir-panjang
+    score: 76.72
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-sola-gratia-rerewokan
+    score: 75.22
+    status: active
+  - nomor_urut: 24
+    jemaat_id: gmim-getsemani-teling-bawah
+    score: 74.88
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-bahtera-lirang
+    score: null
+    status: absent
+  - nomor_urut: 29
+    jemaat_id: gmim-bethesda-perum-sagerat
+    score: null
+    status: absent

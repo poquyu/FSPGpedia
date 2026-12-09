@@ -1,0 +1,72 @@
+edition: 2023
+category: tarian-kreatif
+seri: A
+dates: "3–5 November 2023"
+venue:
+  jemaat: "Wilayah Kalawat Raya"
+  wilayah: "Kalawat Raya"
+notes: "Sumber: Rekapan Hasil FSPG 2023 Kalawat Raya. Tidak tampil: GMIM KINAMANG KIAWA (TIDAK TAMPIL)."
+results:
+  - nomor_urut: 13
+    jemaat_id: gmim-musafir-kleak
+    score: 83.78
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-logos-kilu-permai
+    score: 83.47
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-bukit-zaitun-wanea-bumi-nyiur
+    score: 82.85
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-efrata-kanonang
+    team: "Tim 2"
+    score: 82.71
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-sion-perak-sorong
+    score: 82.71
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-bukit-moria-rike
+    score: 81.71
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-betania-teling-tingkulu
+    score: 81.66
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-solafide-saptamarga-perkamil
+    score: 81.52
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-betlehem-tataaran-ii
+    score: 81.04
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-torsina-tumumpa
+    score: 80.95
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-eben-haezar-talikuran
+    score: 80.13
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-solagratia-tikala
+    score: 80.09
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-efrata-kanonang
+    team: "Tim 1"
+    score: 79.23
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-syalom-molas
+    score: 79.09
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-kinamang-kiawa
+    score: null
+    keterangan: "TIDAK TAMPIL"
+    status: dna

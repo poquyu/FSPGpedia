@@ -1,0 +1,158 @@
+edition: 2023
+category: vocal-group
+seri: A
+dates: "3–5 November 2023"
+venue:
+  jemaat: "GMIM Eben Haezer Suwaan"
+  wilayah: "Kalawat II"
+notes: "Sumber: Rekapan Hasil FSPG 2023 Kalawat Raya. Tidak tampil: GMIM SENTRUM TONDANO (TIDAK TAMPIL)."
+results:
+  - nomor_urut: 8
+    jemaat_id: gmim-elim-malalayang-satu-barat
+    score: 87.17
+    status: active
+  - nomor_urut: 29
+    jemaat_id: gmim-solafide-tinoor
+    score: 86.74
+    status: active
+  - nomor_urut: 35
+    jemaat_id: gmim-riedel-wawalintouwan
+    score: 86.63
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-sion-perak-sorong
+    score: 86.6
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-yobel-perum-girian-weru-ii
+    score: 86.56
+    status: active
+  - nomor_urut: 26
+    jemaat_id: gmim-bukit-sion-rurukan
+    score: 86.36
+    status: active
+  - nomor_urut: 32
+    jemaat_id: gmim-imanuel-lolah
+    score: 86.32
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-pinaesaan-griya-paniki-indah
+    score: 86.2
+    status: active
+  - nomor_urut: 22
+    jemaat_id: gmim-bethesda-taas-tikala-baru
+    score: 86.13
+    status: active
+  - nomor_urut: 30
+    jemaat_id: gmim-tiberias-kiniar
+    score: 85.88
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-betlehem-winuangan-paal-ii
+    score: 85.85
+    status: active
+  - nomor_urut: 34
+    jemaat_id: gmim-tabita-sarongsong-satu
+    score: 85.8
+    status: active
+  - nomor_urut: 23
+    jemaat_id: gmim-pniel-tuna-wawonasa
+    score: 85.68
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-daniel-kiawa
+    score: 85.26
+    status: active
+  - nomor_urut: 21
+    jemaat_id: gmim-adulam-bumi-nyiur-tingkulu
+    score: 85.2
+    status: active
+  - nomor_urut: 37
+    jemaat_id: gmim-solagratia-tikala
+    score: 85.06
+    status: active
+  - nomor_urut: 33
+    jemaat_id: gmim-imanuel-passo
+    score: 84.82
+    status: active
+  - nomor_urut: 18
+    jemaat_id: gmim-lembah-kasih-tataaran-ii
+    score: 84.81
+    status: active
+  - nomor_urut: 36
+    jemaat_id: gmim-imanuel-sumarayar
+    score: 84.77
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-petra-kinilow
+    score: 84.28
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-alfa-omega-rinegetan
+    score: 84.25
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-siloam-tonsea-lama
+    score: 84.15
+    status: active
+  - nomor_urut: 25
+    jemaat_id: gmim-karunia-sea-satu
+    score: 84.07
+    status: active
+  - nomor_urut: 28
+    jemaat_id: gmim-yerusalem-tataaran-i
+    score: 84.06
+    status: active
+  - nomor_urut: 27
+    jemaat_id: gmim-filadelfia-tinoor
+    score: 84
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-lotta-pineleng
+    score: 83.9
+    status: active
+  - nomor_urut: 20
+    jemaat_id: gmim-zaitun-sumalangka
+    score: 83.46
+    status: active
+  - nomor_urut: 31
+    jemaat_id: gmim-karmel-mahakeret-barat
+    score: 83.17
+    status: active
+  - nomor_urut: 19
+    jemaat_id: gmim-bukit-sion-taas-tikala-baru
+    score: 83.04
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-imanuel-tatengesan-makalu
+    score: 82.82
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-bait-el-tanggari
+    score: 82.75
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-viadolorosa-wanea
+    score: 82.53
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-imanuel-sendangan
+    score: 82.18
+    status: active
+  - nomor_urut: 24
+    jemaat_id: gmim-kanaan-ranotana-weru
+    score: 82.17
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-damai-bukit-moria-singkil
+    score: 82.15
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-tamporok-airmadidi-atas
+    score: 81.87
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-sentrum-tondano
+    score: null
+    keterangan: "TIDAK TAMPIL"
+    status: dna

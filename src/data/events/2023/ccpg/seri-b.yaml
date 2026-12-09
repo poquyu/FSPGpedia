@@ -1,0 +1,43 @@
+edition: 2023
+category: ccpg
+seri: B
+dates: "3–5 November 2023"
+venue:
+  jemaat: "GMIM Lembah Yarden Kuwil"
+  wilayah: "Kalawat Raya"
+format: bracket
+score_unit: pts
+notes: "Sumber: Rekapan Hasil FSPG 2023 Kalawat Raya (Final 3 Besar)."
+rounds:
+  final:
+    - placement: Champion
+      team: "Regu B"
+      jemaat_id: gmim-victory-kairagi-weru
+      points: 875
+    - placement: Runner Up 1
+      team: "Tim El-Roi"
+      jemaat_id: gmim-paulus-twm
+      points: 700
+    - placement: Runner Up 2
+      team: "Tim Elshadai"
+      jemaat_id: gmim-paulus-twm
+      points: 200
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-victory-kairagi-weru
+    team: "Regu B"
+    round_reached: Final (Champion)
+    score: 875
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-paulus-twm
+    team: "Tim El-Roi"
+    round_reached: Final (Runner Up 1)
+    score: 700
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-paulus-twm
+    team: "Tim Elshadai"
+    round_reached: Final (Runner Up 2)
+    score: 200
+    status: active

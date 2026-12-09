@@ -26,6 +26,11 @@ export interface RankedResult {
   prelim_score?: number;
   pelatih?: string;
   score: number | null;
+  raw_score?: number | null;
+  raw_rank: number | null;
+  raw_medal: Medal | null;
+  ibadah_buka?: boolean | null;
+  keterangan?: string | null;
   status: 'active' | 'dna' | 'absent';
   medal: Medal | null;
   stage?: StageSchedule;
@@ -85,6 +90,8 @@ export interface ComputedEvent {
   event: EventData;
   isBracket: boolean;
   isGrouped: boolean;
+  hasScoreBreakdown: boolean;
+  rawMedalCounts: { gold: number; silver: number; bronze: number };
   scoreUnit?: string;
   results: RankedResult[];
   stageOrder: StageOrderRow[];
@@ -166,6 +173,8 @@ export function computeEventStandings(
     const congregation = resolveCongregation(row.jemaat_id, jemaatMap, contextLabel);
     const isScoredActive = row.status === 'active' && row.score !== null;
     const medal = !bracketMode && isScoredActive ? getMedal(row.score!) : null;
+    const hasRawActive = row.status === 'active' && typeof row.raw_score === 'number';
+    const raw_medal = !bracketMode && hasRawActive ? getMedal(row.raw_score!) : null;
 
     return {
       ...row,
@@ -173,7 +182,29 @@ export function computeEventStandings(
       jemaat_name: congregation.name,
       wilayah: congregation.wilayah,
       medal,
+      raw_rank: null as number | null,
+      raw_medal,
     };
+  });
+
+  // Precompute raw jury ranks (among active entries with raw_score)
+  const rawScored = enriched
+    .filter((r) => r.status === 'active' && typeof r.raw_score === 'number')
+    .sort((a, b) => {
+      const diff = (b.raw_score ?? 0) - (a.raw_score ?? 0);
+      if (diff !== 0) return diff;
+      const scoreDiff = (b.score ?? 0) - (a.score ?? 0);
+      if (scoreDiff !== 0) return scoreDiff;
+      return a._idx - b._idx;
+    });
+
+  let rawLastScore: number | null = null;
+  let rawLastRank = 0;
+  rawScored.forEach((row, idx) => {
+    const rRank = rawLastScore !== null && row.raw_score === rawLastScore ? rawLastRank : idx + 1;
+    rawLastScore = row.raw_score!;
+    rawLastRank = rRank;
+    row.raw_rank = rRank;
   });
 
   // Sort active scored entries by score descending; place unscored / dna / absent below in original order.
@@ -332,18 +363,29 @@ export function computeEventStandings(
   let gold_count = 0;
   let silver_count = 0;
   let bronze_count = 0;
+  const rawMedalCounts = { gold: 0, silver: 0, bronze: 0 };
   if (!bracketMode) {
     for (const row of rankedResults) {
       if (row.medal === 'Gold') gold_count += 1;
       else if (row.medal === 'Silver') silver_count += 1;
       else if (row.medal === 'Bronze') bronze_count += 1;
+      if (row.raw_medal === 'Gold') rawMedalCounts.gold += 1;
+      else if (row.raw_medal === 'Silver') rawMedalCounts.silver += 1;
+      else if (row.raw_medal === 'Bronze') rawMedalCounts.bronze += 1;
     }
   }
+
+  const hasScoreBreakdown =
+    !bracketMode &&
+    !isGrouped &&
+    rankedResults.some((r) => r.status === 'active' && typeof r.raw_score === 'number');
 
   return {
     event,
     isBracket: bracketMode,
     isGrouped,
+    hasScoreBreakdown,
+    rawMedalCounts,
     scoreUnit,
     results: rankedResults,
     stageOrder,

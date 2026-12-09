@@ -1,0 +1,109 @@
+edition: 2023
+category: banners
+seri: Umum
+dates: "3–5 November 2023"
+venue:
+  jemaat: "Wilayah Kalawat Raya"
+  wilayah: "Kalawat Raya"
+notes: "Sumber: Rekapan Hasil FSPG 2023 Kalawat Raya."
+results:
+  - nomor_urut: 21
+    jemaat_id: gmim-trifena-karegesan
+    score: 83.16
+    status: active
+  - nomor_urut: 20
+    jemaat_id: gmim-eben-haezer-suwaan
+    score: 82.96
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-bukit-maesa-karombasan-winangun
+    score: 82.86
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-sentrum-tatelu-warukapas
+    score: 82.2
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-imanuel-bahu
+    score: 81.96
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-imanuel-rumoong-atas-ii
+    score: 81.63
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-baitel-ritey
+    score: 81.2
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-sion-winangun
+    score: 80.63
+    status: active
+  - nomor_urut: 23
+    jemaat_id: gmim-pniel-kairagi-i
+    score: 80.4
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-efrata-kanonang
+    score: 80.3
+    status: active
+  - nomor_urut: 25
+    jemaat_id: gmim-galilea-teling
+    score: 79.76
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-petra-sawangan
+    score: 79.46
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-sejahtera-lembah-nugraha-pandu
+    score: 79.43
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-solafide-saptamarga-perkamil
+    score: 79
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-haleluya-kayuuwi
+    score: 78.93
+    status: active
+  - nomor_urut: 22
+    jemaat_id: gmim-getsemani-sea
+    score: 78.63
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-bukit-moria-rike
+    score: 78.4
+    status: active
+  - nomor_urut: 24
+    jemaat_id: gmim-siloam-sosonopan
+    score: 78.4
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-abraham-matungkas
+    score: 77.77
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-berhikmat-karombasan
+    score: 76.96
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-imanuel-wawali
+    score: 76.9
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-nazaret-touliang-oki
+    score: 76.7
+    status: active
+  - nomor_urut: 19
+    jemaat_id: gmim-stefanus-perumahan-taman-sari
+    score: 76.6
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-getsemani-senduk
+    score: 74.9
+    status: active
+  - nomor_urut: 18
+    jemaat_id: gmim-eben-haezar-talikuran
+    score: 72.16
+    status: active

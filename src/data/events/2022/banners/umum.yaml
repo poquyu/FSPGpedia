@@ -1,0 +1,74 @@
+edition: 2022
+category: banners
+seri: Umum
+dates: 21–23 Oktober 2022
+venue:
+  jemaat: GMIM Betania Malendeng
+  wilayah: Manado Timur V
+results:
+  - nomor_urut: 13
+    jemaat_id: gmim-betania-kawangkoan
+    score: 80.8
+    status: active
+  - nomor_urut: 35
+    jemaat_id: gmim-sion-winangun
+    score: 80.7
+    status: active
+  - nomor_urut: 27
+    jemaat_id: gmim-pniel-kairagi-i
+    score: 80.63
+    status: active
+  - nomor_urut: 41
+    jemaat_id: gmim-efrata-kanonang
+    score: 80.5
+    status: active
+  - nomor_urut: 42
+    jemaat_id: gmim-petra-sawangan
+    score: 80.4
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-imanuel-wawali
+    score: 80.03
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-kapernaum-peleloan
+    score: 80
+    status: active
+  - nomor_urut: 38
+    jemaat_id: gmim-imanuel-bahu
+    team: Tim B
+    score: 78.96
+    status: active
+  - nomor_urut: 21
+    jemaat_id: gmim-betlehem-kawangkoan-baru
+    score: 77.4
+    status: active
+  - nomor_urut: 45
+    jemaat_id: gmim-bukit-moria-rike
+    score: 73.26
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-kalvari-kalait
+    score: 72.63
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-marturia-roong
+    score: 71.66
+    status: active
+  - nomor_urut: 32
+    jemaat_id: gmim-imanuel-bahu
+    team: Tim A
+    score: 70.63
+    status: active
+  - nomor_urut: 18
+    jemaat_id: gmim-stefanus-taman-sari
+    score: 66.53
+    status: active
+  - nomor_urut: 25
+    jemaat_id: gmim-galilea-teling
+    score: 61.33
+    status: active
+  - nomor_urut: 23
+    jemaat_id: gmim-nazaret-touliang-oki
+    score: 60.5
+    status: active

@@ -1,0 +1,49 @@
+edition: 2023
+category: male-choir
+seri: Umum
+dates: "3–5 November 2023"
+venue:
+  jemaat: "GMIM Patmos Kaleosan"
+  wilayah: "Kalawat Raya"
+notes: "Sumber: Rekapan Hasil FSPG 2023 Kalawat Raya."
+results:
+  - nomor_urut: 10
+    jemaat_id: gmim-eben-haezar-talikuran
+    score: 86.07
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    score: 85.5
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-baitani-matani
+    score: 84.12
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-sion-rambunan
+    score: 83.97
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-syalom-kolongan-atas
+    score: 83.33
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-betlehem-tataaran-ii
+    score: 82.79
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-alfa-omega-kumaraka
+    score: 82.7
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-sion-perak-sorong
+    score: 82.57
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-efata-rumoong-bawah
+    score: 82.28
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-sion-tempang
+    score: 81.91
+    status: active

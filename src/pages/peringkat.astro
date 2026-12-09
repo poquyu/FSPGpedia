@@ -1,0 +1,441 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CautionNotice from '../components/CautionNotice.astro';
+import { withBase } from '../lib/constants';
+import {
+  formatPoints,
+  getFspgTierSummary,
+  TIER_META,
+  type FspgTierCode,
+} from '../lib/fspgTier';
+import { getJemaatHref, getTotalEventsScanned } from '../lib/jemaatStats';
+
+const summary = getFspgTierSummary();
+const totalEvents = getTotalEventsScanned();
+
+const wilayahList = Array.from(
+  new Set(summary.leaderboard.map((row) => row.wilayah).filter((w) => w && w !== '—'))
+).sort((a, b) => a.localeCompare(b, 'id'));
+
+const tierCards: Array<{
+  code: Exclude<FspgTierCode, 'Unranked'>;
+  ruleText: string;
+}> = [
+  { code: 'S', ruleText: 'Top 3% & ≥ 250 poin aktif' },
+  { code: 'A', ruleText: 'Top 15% & ≥ 120 poin aktif' },
+  { code: 'B', ruleText: 'Top 45% & ≥ 40 poin aktif' },
+  { code: 'C', ruleText: 'Jemaat terdata lainnya (> 0)' },
+];
+---
+
+<BaseLayout
+  title="Peringkat & FSPGpedia Tier — FSPGpedia"
+  description={`Peringkat historis independen ${summary.totalScored} jemaat GMIM berdasarkan FSPGpedia Tier dan poin prestasi lintas edisi FSPG 2022–${summary.latestYear}.`}
+>
+  <!-- Header & Summary Band -->
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+      <nav aria-label="Breadcrumb" class="mb-3 flex items-center gap-1.5 text-xs text-slate-500">
+        <a href={withBase('/')} class="hover:text-blue-700 hover:underline">Beranda</a>
+        <span aria-hidden="true" class="text-slate-300">/</span>
+        <span class="font-semibold text-slate-800">Peringkat</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-blue-700">
+          Indeks Prestasi Historis · 2022–{summary.latestYear}
+        </p>
+        <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          Peringkat &amp; FSPGpedia Tier
+        </h1>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Pemeringkatan otomatis seluruh jemaat GMIM berdasarkan perolehan peringkat, bobot seri, dan konsistensi prestasi dari{' '}
+          <strong class="font-semibold text-slate-800 tabular-nums">{totalEvents}</strong> seri lomba terarsip (2022–{summary.latestYear}).
+        </p>
+      </div>
+
+      <!-- KPPS Official Disclaimer -->
+      <div
+        role="note"
+        class="mt-4 max-w-3xl rounded-lg border border-amber-200 bg-amber-50/80 px-3.5 py-2.5 text-xs leading-relaxed text-amber-950"
+      >
+        <strong class="font-semibold">Catatan Penting:</strong>{' '}
+        FSPGpedia Tier merupakan indeks pencapaian historis independen yang dihitung otomatis dari rekap hasil lomba terarsip, dan{' '}
+        <strong class="font-semibold">bukan merupakan penetapan Seri resmi oleh KPPS GMIM</strong>.
+        Edisi 2026 akan terus diperbarui seiring masuknya seluruh hasil resmi cabang lomba.
+      </div>
+
+      <!-- Tier Distribution Summary Cards -->
+      <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {
+          tierCards.map((tc) => {
+            const meta = TIER_META[tc.code];
+            const count = summary.tierCounts[tc.code];
+            return (
+              <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span
+                    class:list={[
+                      'inline-flex items-center rounded border px-2 py-0.5 text-xs font-extrabold',
+                      meta.badgeClass,
+                    ]}
+                  >
+                    {meta.label}
+                  </span>
+                  <span class="text-lg font-bold text-slate-900 tabular-nums">{count}</span>
+                </div>
+                <p class="mt-1.5 text-xs font-semibold text-slate-700">{meta.descriptor}</p>
+                <p class="mt-0.5 text-[11px] text-slate-500">{tc.ruleText}</p>
+              </div>
+            );
+          })
+        }
+      </div>
+
+      <!-- Methodology Accordion -->
+      <details class="mt-5 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/70">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-xs font-bold text-slate-800 hover:bg-slate-100/80 sm:text-sm [&::-webkit-details-marker]:hidden">
+          <span class="flex items-center gap-2">
+            <svg class="h-4 w-4 shrink-0 text-blue-700" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span>Bagaimana FSPGpedia Tier Dihitung?</span>
+          </span>
+          <span class="text-[11px] font-semibold text-blue-700">Buka penjelasan</span>
+        </summary>
+
+        <div class="grid grid-cols-1 gap-4 border-t border-slate-200 bg-white p-4 text-xs leading-relaxed text-slate-600 md:grid-cols-2 lg:grid-cols-4">
+          <div class="space-y-1.5">
+            <h2 class="font-bold text-slate-900">1. Poin Dasar Peringkat</h2>
+            <ul class="space-y-0.5 tabular-nums">
+              <li>Juara 1: <strong class="text-slate-900">100</strong> poin</li>
+              <li>Juara 2: <strong class="text-slate-900">75</strong> poin</li>
+              <li>Juara 3: <strong class="text-slate-900">60</strong> poin</li>
+              <li>Peringkat 4–5 (50% teratas): <strong class="text-slate-900">40</strong> poin</li>
+              <li>Peringkat 6–10 (50% teratas) / 9 Besar CCPG: <strong class="text-slate-900">25</strong> poin</li>
+              <li>Predikat Emas (di luar 10 Besar): <strong class="text-slate-900">15</strong> poin</li>
+              <li>Perak, Perunggu, atau peserta terdaftar: <strong class="text-slate-900">5</strong> poin</li>
+            </ul>
+            <div class="pt-1 text-[11px] text-slate-600">
+              <p class="font-semibold text-slate-800">Hierarki Bobot Cabang Lomba:</p>
+              <ul class="mt-0.5 space-y-0.5 tabular-nums">
+                <li>Big Choir: <strong class="text-slate-900">2,0×</strong> (Juara 1 dasar 200)</li>
+                <li>Small, Equal &amp; Male Choir: <strong class="text-slate-900">1,5×</strong> (150)</li>
+                <li>Vocal Group: <strong class="text-slate-900">1,25×</strong> (125)</li>
+                <li>Cabang lomba lainnya: <strong class="text-slate-900">0,75×</strong> (75)</li>
+              </ul>
+            </div>
+            <p class="text-[11px] text-slate-500">
+              Status Tidak Tampil, Tidak Dinilai, atau jadwal tanpa rekapan nilai mendapat 0 poin.
+            </p>
+          </div>
+
+          <div class="space-y-1.5">
+            <h2 class="font-bold text-slate-900">2. Pengali Seri &amp; Kategori</h2>
+            <ul class="space-y-0.5 tabular-nums">
+              <li>Seri S: <strong class="text-slate-900">2,5×</strong></li>
+              <li>Seri A1: <strong class="text-slate-900">2,0×</strong></li>
+              <li>Seri A (Paduan Suara, Vocal Group, Band, Teater, Tarian): <strong class="text-slate-900">1,5×</strong></li>
+              <li>Kategori Umum / Non-Seri (selain Youth Singer): <strong class="text-slate-900">1,25×</strong></li>
+              <li>Seri B &amp; CCPG Seri A / Umum: <strong class="text-slate-900">1,0×</strong></li>
+              <li>CCPG Seri B &amp; Youth Singer (Solo): <strong class="text-slate-900">0,75×</strong></li>
+            </ul>
+          </div>
+
+          <div class="space-y-1.5">
+            <h2 class="font-bold text-slate-900">3. Penyeimbang &amp; Batas Anti-Inflasi</h2>
+            <ul class="list-disc space-y-1 pl-4">
+              <li>Poin Peringkat 4–10 hanya berlaku bila peserta finis pada <strong>50% teratas</strong> peserta aktif lomba tersebut.</li>
+              <li>Lomba non-gugur dengan peserta kurang dari 6 tim mendapat faktor penyeimbang <strong>0,75×</strong>.</li>
+              <li>Jika satu jemaat mengirim lebih dari satu tim pada divisi yang sama, hanya <strong>tim terbaik</strong> yang dihitung.</li>
+              <li>Entri di luar 10 Besar dibatasi maksimal <strong>3 entri tertinggi per tahun</strong> agar keikutsertaan massal tanpa peringkat tinggi tidak mendongkrak posisi.</li>
+            </ul>
+          </div>
+
+          <div class="space-y-1.5">
+            <h2 class="font-bold text-slate-900">4. Bobot Tahun &amp; Batas Tier</h2>
+            <p>
+              <strong>Poin Aktif</strong> menggunakan pembobotan edisi terbaru terhadap FSPG {summary.latestYear}:
+            </p>
+            <ul class="space-y-0.5 tabular-nums">
+              <li>{summary.latestYear}: <strong class="text-slate-900">100%</strong> · {summary.latestYear - 1}: <strong class="text-slate-900">75%</strong></li>
+              <li>{summary.latestYear - 2}: <strong class="text-slate-900">50%</strong> · {summary.latestYear - 3} ke bawah: <strong class="text-slate-900">25%</strong></li>
+            </ul>
+            <p class="pt-1">
+              <strong>Poin Total</strong> menjumlahkan seluruh poin historis tanpa pengurangan bobot tahun. Tier ditentukan berdasarkan persentil Poin Aktif dan ambang minimum poin.
+            </p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Leaderboard Controls & Table -->
+  <div class="mx-auto max-w-7xl space-y-5 px-4 py-8 sm:px-6">
+    <!-- Filter & Search Controls -->
+    <div class="space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter FSPGpedia Tier" id="tier-filter-pills">
+        <button
+          type="button"
+          data-tier-filter="ALL"
+          aria-pressed="true"
+          class="cursor-pointer rounded-md border border-slate-900 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors"
+        >
+          Semua ({summary.totalScored})
+        </button>
+        {
+          tierCards.map((tc) => {
+            const meta = TIER_META[tc.code];
+            return (
+              <button
+                type="button"
+                data-tier-filter={tc.code}
+                aria-pressed="false"
+                class="cursor-pointer rounded-md border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-300 hover:bg-slate-100 transition-colors tabular-nums"
+              >
+                {meta.label} ({summary.tierCounts[tc.code]})
+              </button>
+            );
+          })
+        }
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 border-t border-slate-100 pt-3 md:grid-cols-12">
+        <div class="md:col-span-6">
+          <label for="peringkat-search" class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            Cari Jemaat atau Wilayah
+          </label>
+          <input
+            id="peringkat-search"
+            type="search"
+            autocomplete="off"
+            placeholder="Ketik nama jemaat atau wilayah (contoh: Logos, Tataaran, Tomohon)..."
+            class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+          />
+        </div>
+
+        <div class="md:col-span-4">
+          <label for="peringkat-wilayah" class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            Filter Wilayah
+          </label>
+          <select
+            id="peringkat-wilayah"
+            class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+          >
+            <option value="">Semua Wilayah ({wilayahList.length})</option>
+            {
+              wilayahList.map((w) => (
+                <option value={w}>{w}</option>
+              ))
+            }
+          </select>
+        </div>
+
+        <div class="flex items-end justify-between gap-2 md:col-span-2 md:flex-col md:items-end md:justify-end">
+          <span id="peringkat-count" class="text-xs font-medium text-slate-600 tabular-nums">
+            {summary.totalScored} jemaat
+          </span>
+          <button
+            type="button"
+            id="peringkat-reset"
+            class="hidden cursor-pointer text-xs font-semibold text-blue-700 hover:underline"
+          >
+            Reset Filter
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Responsive Leaderboard Table -->
+    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200 text-left text-xs sm:text-sm">
+          <thead class="bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <tr>
+              <th scope="col" class="w-16 px-3.5 py-3 text-center">Peringkat</th>
+              <th scope="col" class="min-w-[220px] px-3.5 py-3">Jemaat</th>
+              <th scope="col" class="min-w-[150px] px-3.5 py-3">Wilayah</th>
+              <th scope="col" class="w-24 px-3 py-3 text-center">Tier</th>
+              <th scope="col" class="w-32 px-3 py-3 text-center">Podium (1/2/3)</th>
+              <th scope="col" class="w-28 px-3.5 py-3 text-right">Poin Aktif</th>
+              <th scope="col" class="w-28 px-3.5 py-3 text-right">Poin Total</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100" id="peringkat-tbody">
+            {
+              summary.leaderboard.map((row) => {
+                const meta = TIER_META[row.tier];
+                const searchBlob = `${row.name} ${row.wilayah} ${row.kabupatenKota ?? ''}`.toLowerCase();
+                return (
+                  <tr
+                    data-rank-row
+                    data-tier={row.tier}
+                    data-wilayah={row.wilayah}
+                    data-search={searchBlob}
+                    class="hover:bg-blue-50/35 transition-colors"
+                  >
+                    <td class="whitespace-nowrap px-3.5 py-3 text-center font-bold tabular-nums text-slate-600">
+                      <span
+                        class:list={[
+                          'inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 text-xs font-bold',
+                          row.sinodeRank === 1
+                            ? 'bg-amber-100 text-amber-950 ring-1 ring-amber-300'
+                            : row.sinodeRank === 2
+                              ? 'bg-slate-200 text-slate-900'
+                              : row.sinodeRank === 3
+                                ? 'bg-orange-100 text-orange-950'
+                                : 'text-slate-600',
+                        ]}
+                      >
+                        {row.sinodeRank}
+                      </span>
+                    </td>
+
+                    <td class="px-3.5 py-3">
+                      <a
+                        href={getJemaatHref(row.id)}
+                        class="font-semibold text-slate-900 hover:text-blue-700 hover:underline transition-colors"
+                      >
+                        {row.name}
+                      </a>
+                      <div class="mt-0.5 text-[11px] text-slate-500 tabular-nums">
+                        {row.totalAppearances} penampilan · {row.editionsParticipated.length} edisi
+                      </div>
+                    </td>
+
+                    <td class="whitespace-nowrap px-3.5 py-3 text-slate-600">
+                      <div>{row.wilayah}</div>
+                      {row.kabupatenKota && (
+                        <div class="text-[11px] text-slate-400">{row.kabupatenKota}</div>
+                      )}
+                    </td>
+
+                    <td class="whitespace-nowrap px-3 py-3 text-center">
+                      <span
+                        class:list={[
+                          'inline-flex items-center rounded border px-2 py-0.5 text-[11px] font-extrabold',
+                          meta.badgeClass,
+                        ]}
+                      >
+                        {meta.label}
+                      </span>
+                    </td>
+
+                    <td class="whitespace-nowrap px-3 py-3 text-center tabular-nums">
+                      {row.podiums.total > 0 ? (
+                        <span class="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-semibold text-slate-700">
+                          <span class="text-amber-800 font-bold">{row.podiums.juara1}</span>
+                          <span class="text-slate-300">/</span>
+                          <span>{row.podiums.juara2}</span>
+                          <span class="text-slate-300">/</span>
+                          <span class="text-orange-800">{row.podiums.juara3}</span>
+                        </span>
+                      ) : (
+                        <span class="text-slate-300">0 / 0 / 0</span>
+                      )}
+                    </td>
+
+                    <td class="whitespace-nowrap px-3.5 py-3 text-right font-bold text-slate-900 tabular-nums">
+                      {formatPoints(row.activePoints)}
+                    </td>
+
+                    <td class="whitespace-nowrap px-3.5 py-3 text-right font-medium text-slate-500 tabular-nums">
+                      {formatPoints(row.allTimePoints)}
+                    </td>
+                  </tr>
+                );
+              })
+            }
+            <tr id="peringkat-empty-row" class="hidden">
+              <td colspan="7" class="px-4 py-10 text-center text-xs text-slate-500">
+                Tidak ada jemaat yang cocok dengan filter pencarian.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <CautionNotice />
+  </div>
+
+  <script is:inline>
+    (() => {
+      const pillsRoot = document.getElementById('tier-filter-pills');
+      const searchInput = document.getElementById('peringkat-search');
+      const wilayahSelect = document.getElementById('peringkat-wilayah');
+      const countLabel = document.getElementById('peringkat-count');
+      const resetBtn = document.getElementById('peringkat-reset');
+      const tbody = document.getElementById('peringkat-tbody');
+      const emptyRow = document.getElementById('peringkat-empty-row');
+
+      if (!pillsRoot || !searchInput || !wilayahSelect || !countLabel || !resetBtn || !tbody || !emptyRow) {
+        return;
+      }
+
+      const buttons = Array.from(pillsRoot.querySelectorAll('button[data-tier-filter]'));
+      const rows = Array.from(tbody.querySelectorAll('tr[data-rank-row]'));
+      let activeTier = 'ALL';
+
+      function updateButtonStyles() {
+        for (const btn of buttons) {
+          const val = btn.getAttribute('data-tier-filter') || 'ALL';
+          const isSelected = val === activeTier;
+          btn.setAttribute('aria-pressed', String(isSelected));
+          btn.className = isSelected
+            ? 'cursor-pointer rounded-md border border-slate-900 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors tabular-nums'
+            : 'cursor-pointer rounded-md border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-300 hover:bg-slate-100 transition-colors tabular-nums';
+        }
+      }
+
+      function applyFilters() {
+        const rawQuery = searchInput.value.trim().toLowerCase();
+        const tokens = rawQuery.split(/\s+/).filter(Boolean);
+        const selectedWilayah = wilayahSelect.value;
+
+        let visibleCount = 0;
+
+        for (const row of rows) {
+          const rowTier = row.getAttribute('data-tier') || '';
+          const rowWilayah = row.getAttribute('data-wilayah') || '';
+          const blob = row.getAttribute('data-search') || '';
+
+          const tierOk = activeTier === 'ALL' || rowTier === activeTier;
+          const wilayahOk = !selectedWilayah || rowWilayah === selectedWilayah;
+          const queryOk = tokens.every((t) => blob.includes(t));
+
+          const show = tierOk && wilayahOk && queryOk;
+          row.classList.toggle('hidden', !show);
+          if (show) visibleCount += 1;
+        }
+
+        emptyRow.classList.toggle('hidden', visibleCount > 0);
+        countLabel.textContent = `${visibleCount} jemaat`;
+        const hasFilter = activeTier !== 'ALL' || Boolean(rawQuery) || Boolean(selectedWilayah);
+        resetBtn.classList.toggle('hidden', !hasFilter);
+      }
+
+      for (const btn of buttons) {
+        btn.addEventListener('click', () => {
+          activeTier = btn.getAttribute('data-tier-filter') || 'ALL';
+          updateButtonStyles();
+          applyFilters();
+        });
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      wilayahSelect.addEventListener('change', applyFilters);
+      resetBtn.addEventListener('click', () => {
+        activeTier = 'ALL';
+        searchInput.value = '';
+        wilayahSelect.value = '';
+        updateButtonStyles();
+        applyFilters();
+      });
+    })();
+  </script>
+</BaseLayout>

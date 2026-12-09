@@ -1,0 +1,149 @@
+edition: 2023
+category: youth-singer
+seri: Umum
+dates: "3–5 November 2023"
+venue:
+  jemaat: "Wilayah Kalawat Raya"
+  wilayah: "Kalawat Raya"
+notes: "Sumber: Rekapan Hasil FSPG 2023 Kalawat Raya (10 Besar Putra & 10 Besar Putri)."
+results:
+  - nomor_urut: 4
+    group: Putra
+    peserta: "Ravael Ratumbuisang"
+    jemaat_id: gmim-yerusalem-tataaran-i
+    round_reached: Final (Juara 1)
+    score: 85.21
+    status: active
+  - nomor_urut: 18
+    group: Putra
+    peserta: "Yosua Wowor"
+    jemaat_id: gmim-bethesda-ranotana
+    round_reached: Final (Juara 2)
+    score: 85.16
+    status: active
+  - nomor_urut: 8
+    group: Putra
+    peserta: "Febryan Kojo"
+    jemaat_id: gmim-eben-haezer-bumi-beringin
+    round_reached: Final (Juara 3)
+    score: 85.12
+    status: active
+  - nomor_urut: 16
+    group: Putra
+    peserta: "Gilbert Ahmad"
+    jemaat_id: gmim-getsemani-paal-iv
+    round_reached: Final (Peringkat 4)
+    score: 84.85
+    status: active
+  - nomor_urut: 10
+    group: Putra
+    peserta: "Sandro Lalinsa"
+    jemaat_id: gmim-petra-bitung-karangria
+    round_reached: Final (Peringkat 5)
+    score: 83.88
+    status: active
+  - nomor_urut: 12
+    group: Putra
+    peserta: "Christoffel Luasunaung"
+    jemaat_id: gmim-tabur-kasih-malalayang-satu
+    round_reached: Final (Peringkat 6)
+    score: 83.84
+    status: active
+  - nomor_urut: 2
+    group: Putra
+    peserta: "Marcelino Pelealu"
+    jemaat_id: gmim-paulus-kauditan
+    round_reached: Final (Peringkat 7)
+    score: 83.75
+    status: active
+  - nomor_urut: 14
+    group: Putra
+    peserta: "Nexel Sompotan"
+    jemaat_id: gmim-alfa-omega-toulour
+    round_reached: Final (Peringkat 8)
+    score: 83.31
+    status: active
+  - nomor_urut: 6
+    group: Putra
+    peserta: "Fritzgerald Wenur"
+    jemaat_id: gmim-elim-kolongan
+    round_reached: Final (Peringkat 9)
+    score: 82.75
+    status: active
+  - nomor_urut: 20
+    group: Putra
+    peserta: "Rio Paat"
+    jemaat_id: gmim-betlehem-tataaran-i
+    round_reached: Final (Peringkat 10)
+    score: 82.17
+    status: active
+  - nomor_urut: 1
+    group: Putri
+    peserta: "Heidy Semet"
+    jemaat_id: gmim-sion-teling
+    round_reached: Final (Juara 1)
+    score: 86.19
+    status: active
+  - nomor_urut: 13
+    group: Putri
+    peserta: "Avryl Supit"
+    jemaat_id: gmim-betlehem-tataaran-i
+    round_reached: Final (Juara 2)
+    score: 85.51
+    status: active
+  - nomor_urut: 9
+    group: Putri
+    peserta: "Fenesia Kasehung"
+    jemaat_id: gmim-eklesia-sario-titiwungen
+    round_reached: Final (Juara 3)
+    score: 85.4
+    status: active
+  - nomor_urut: 17
+    group: Putri
+    peserta: "Bella Kesek"
+    jemaat_id: gmim-sion-teling
+    round_reached: Final (Peringkat 4)
+    score: 85.24
+    status: active
+  - nomor_urut: 19
+    group: Putri
+    peserta: "Amelia Sambominangan"
+    jemaat_id: gmim-karunia-sea-satu
+    round_reached: Final (Peringkat 5)
+    score: 85.18
+    status: active
+  - nomor_urut: 7
+    group: Putri
+    peserta: "Claudia Karaeng"
+    jemaat_id: gmim-petra-bitung-karangria
+    round_reached: Final (Peringkat 6)
+    score: 85.05
+    status: active
+  - nomor_urut: 15
+    group: Putri
+    peserta: "Pretty Mandagi"
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    round_reached: Final (Peringkat 7)
+    score: 84.98
+    status: active
+  - nomor_urut: 11
+    group: Putri
+    peserta: "Novita Tumilantouw"
+    jemaat_id: gmim-lembah-kasih-tataaran-ii
+    round_reached: Final (Peringkat 8)
+    score: 84.73
+    status: active
+  - nomor_urut: 5
+    group: Putri
+    peserta: "Chassy Karamoy"
+    jemaat_id: gmim-nazareth-velden-de-cappelan
+    round_reached: Final (Peringkat 9)
+    score: 84.04
+    status: active
+  - nomor_urut: 3
+    group: Putri
+    peserta: "Julie Polii"
+    jemaat_id: gmim-bukit-sion-rurukan
+    round_reached: Final (Peringkat 10)
+    score: 81.16
+    status: active

@@ -1,0 +1,87 @@
+edition: 2025
+category: tarian-kreatif
+seri: A
+dates: "24–26 Oktober 2025"
+venue:
+  jemaat: "GMIM Eben Haezer Masarang"
+  wilayah: "Tondano II"
+notes: "Peringkat resmi mengikuti NILAI FIX pada Rekapan Nilai FSPG 2025 (termasuk tambahan +2 Ibadah Pembukaan dan penalti teknis bila ada). Gunakan tombol toggle pada tabel untuk membandingkan Nilai Juri Murni."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-logos-kilu-permai
+    score: 88.1
+    raw_score: 86.1
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    score: 88.02
+    raw_score: 86.02
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-kamangta
+    score: 87.95
+    raw_score: 85.95
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-teling-bawah
+    score: 87.25
+    raw_score: 85.25
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-genezareth-pateten
+    score: 87.15
+    raw_score: 85.15
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-efrata-kanonang
+    score: 86.99
+    raw_score: 84.99
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-tataaran-ii
+    score: 86.73
+    raw_score: 84.73
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-torsina-tumumpa
+    score: 86.58
+    raw_score: 84.58
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-petra-mahakeret
+    score: 86.5
+    raw_score: 84.5
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-torsina-tumumpa
+    score: 86.24
+    raw_score: 84.24
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-paal-iv
+    score: 86.2
+    raw_score: 84.2
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-betania-teling-tingkulu
+    score: 85.9
+    raw_score: 83.9
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sinai-patmos-sea-ii
+    score: 85.5
+    raw_score: 83.5
+    status: active
+    ibadah_buka: true

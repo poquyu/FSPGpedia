@@ -1,0 +1,51 @@
+edition: 2023
+category: teater-rohani
+seri: A
+dates: "3–5 November 2023"
+venue:
+  jemaat: "Wilayah Kalawat Raya"
+  wilayah: "Kalawat Raya"
+notes: "Sumber: Rekapan Hasil FSPG 2023 Kalawat Raya. Nilai resmi mencerminkan pengurangan penalti / tidak mengikuti Ibadah Pembukaan (-2) bila ada; gunakan toggle pada tabel untuk membandingkan Nilai Juri Murni."
+results:
+  - nomor_urut: 7
+    jemaat_id: gmim-tasik-genezaret-sindulang-ii
+    score: 86.44
+    raw_score: 86.44
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-betania-teling-tingkulu
+    score: 86.33
+    raw_score: 86.33
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-yerusalem-kolongan-atas
+    score: 85.81
+    raw_score: 85.81
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-bethesda-ranotana
+    score: 85.72
+    raw_score: 85.72
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-sion-teling
+    score: 85.36
+    raw_score: 85.36
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-maranatha-karame
+    score: 85.24
+    raw_score: 86.24
+    keterangan: "Melewati Batas Waktu (-1)"
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-solafide-saptamarga-perkamil
+    score: 85.08
+    raw_score: 85.08
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-sion-perak-sorong
+    score: 84.99
+    raw_score: 85.99
+    keterangan: "Melewati Batas Waktu (-1)"
+    status: active

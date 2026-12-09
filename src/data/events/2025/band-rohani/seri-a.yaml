@@ -1,0 +1,77 @@
+edition: 2025
+category: band-rohani
+seri: A
+dates: "24–26 Oktober 2025"
+venue:
+  jemaat: "Lapangan God Bless Tondano"
+  wilayah: "Tondano II & Tondano V"
+  location: "Lapangan God Bless Tondano"
+notes: "Peringkat resmi mengikuti NILAI FIX pada Rekapan Nilai FSPG 2025 (termasuk tambahan +2 Ibadah Pembukaan dan penalti teknis bila ada). Gunakan tombol toggle pada tabel untuk membandingkan Nilai Juri Murni. Diskualifikasi: Petra Bitung Karang Ria (nilai juri 84.36, DOPPING + LEWAT WAKTU = DISKUALIFIKASI)."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-sion-perak-sorong
+    score: 87.03
+    raw_score: 85.03
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-sario-kotabaru
+    score: 86.24
+    raw_score: 84.24
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-winangun
+    score: 85.9
+    raw_score: 83.9
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-rike
+    score: 85.67
+    raw_score: 83.67
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-pinaesaan-griya-paniki-indah
+    score: 85.21
+    raw_score: 83.21
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bethel-winangun
+    score: 85.07
+    raw_score: 83.07
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bethesda-ranotana
+    score: 85.05
+    raw_score: 83.05
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-wanea
+    score: 85.04
+    raw_score: 83.04
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-betani-sindulang-singkil
+    score: 85.03
+    raw_score: 83.03
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-teling-bawah
+    score: 84.4
+    raw_score: 82.4
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-petra-bitung-karangria
+    score: null
+    status: dna
+    raw_score: 84.36
+    ibadah_buka: true
+    keterangan: "DOPPING + LEWAT WAKTU = DISKUALIFIKASI"

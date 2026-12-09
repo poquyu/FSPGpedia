@@ -1,0 +1,431 @@
+edition: 2024
+category: rebana
+seri: Umum
+dates: "27 Oktober 2024"
+venue:
+  jemaat: "GMIM Syaloom Tondegesan"
+  wilayah: "Kawangkoan"
+notes: "Peringkat resmi mengikuti nilai akhir pada Rekapan Nilai FSPG 2024 (termasuk tambahan +2 Ibadah Pembukaan dan penalti teknis bila ada). Gunakan tombol toggle pada tabel untuk membandingkan Nilai Juri Murni. Tidak tampil / tidak dinilai: Moria Kali (TIDAK TAMPIL); Petra Sawangan (TIDAK TAMPIL)."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-efrata-paal-2
+    score: 87.5
+    raw_score: 85.5
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-pniel-kairagi-i
+    score: 87.17
+    raw_score: 85.17
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-rumoong-atas-ii
+    score: 86.83
+    raw_score: 85.83
+    status: active
+    ibadah_buka: true
+    keterangan: "REMAJA"
+  - nomor_urut: null
+    jemaat_id: gmim-yerusalem-kalawat
+    score: 86.83
+    raw_score: 84.83
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-maesa-karombasan-winangun
+    score: 86.67
+    raw_score: 84.67
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bethesda-luaan
+    score: 86.47
+    raw_score: 84.47
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-betel-kembuan
+    team: "Regu B"
+    score: 86.4
+    raw_score: 84.4
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sentrum-tatelu-warukapas
+    score: 86.23
+    raw_score: 84.23
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-karmel-batu-kota
+    score: 86.2
+    raw_score: 84.2
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-bahu
+    score: 86.2
+    raw_score: 84.2
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-musafir-kleak
+    score: 86.13
+    raw_score: 84.13
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-yohanes-teling-atas
+    score: 86
+    raw_score: 84
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-marturia-roong
+    score: 85.5
+    raw_score: 83.5
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-baitel-tuutu
+    score: 85.33
+    raw_score: 83.33
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-efrata-kanonang
+    score: 85.27
+    raw_score: 83.27
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bait-el-kamasi
+    score: 85.17
+    raw_score: 83.17
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-sendangan
+    score: 85.13
+    raw_score: 83.13
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-betel-kembuan
+    team: "Regu A"
+    score: 85.07
+    raw_score: 83.07
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-anugerah-wuwuk
+    score: 85
+    raw_score: 83
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-sea
+    score: 85
+    raw_score: 83
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-el-elyon-manibang
+    score: 85
+    raw_score: 83
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-nafiri-sion-wuwuk
+    score: 84.9
+    raw_score: 83.9
+    status: active
+    ibadah_buka: true
+    keterangan: "REMAJA"
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-senduk
+    score: 84.87
+    raw_score: 82.87
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-karmel-kakenturan
+    score: 84.67
+    raw_score: 82.67
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-baitlahim-kauneran
+    score: 84.17
+    raw_score: 82.17
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-karunia-sea-satu
+    team: "Regu A"
+    score: 84.07
+    raw_score: 82.07
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-salem-katinggolan
+    score: 84
+    raw_score: 82
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-tounelet
+    score: 84
+    raw_score: 82
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-winangun
+    score: 84
+    raw_score: 82
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-karmel-mapanget
+    score: 84
+    raw_score: 82
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-lansot
+    score: 84
+    raw_score: 82
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-alfa-omega-rinegetan
+    score: 83.83
+    raw_score: 81.83
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-karunia-sea-satu
+    team: "Regu B"
+    score: 83.67
+    raw_score: 81.67
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-mahanaim-wewelen
+    score: 83.67
+    raw_score: 81.67
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-sion-tounelet-satu
+    score: 83.1
+    raw_score: 81.1
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-zaitun-sumalangka
+    score: 83
+    raw_score: 81
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-paslaten
+    score: 83
+    raw_score: 81
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-galilea-teling
+    score: 83
+    raw_score: 81
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-pergamus-sea
+    score: 83
+    raw_score: 81
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-kanaan-winenet
+    team: "Tim A"
+    score: 82.83
+    raw_score: 80.83
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-pniel-kayawu
+    score: 82.7
+    raw_score: 80.7
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-solagratia-karondoran
+    score: 82.5
+    raw_score: 80.5
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-efrata-kaneyan
+    score: 82.27
+    raw_score: 81.27
+    status: active
+    ibadah_buka: true
+    keterangan: "REMAJA"
+  - nomor_urut: null
+    jemaat_id: gmim-petra-mahakeret
+    score: 82.23
+    raw_score: 80.23
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-winangun
+    score: 82.17
+    raw_score: 80.17
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-koya
+    score: 82
+    raw_score: 80
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-kineret-urongo
+    score: 81.67
+    raw_score: 79.67
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezer-suwaan
+    score: 81.5
+    raw_score: 79.5
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-mahanaim-sawangan
+    score: 81
+    raw_score: 79
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-tandengan
+    score: 80.93
+    raw_score: 78.93
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-salomo-kairagi-satu
+    score: 80.83
+    raw_score: 78.83
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-victory-sagerat-weru-ii
+    score: 80.5
+    raw_score: 78.5
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-victory-minanga-indah
+    score: 80.07
+    raw_score: 78.07
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezer-wulauan
+    score: 79.83
+    raw_score: 77.83
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-logos-kilu-permai
+    score: 79.67
+    raw_score: 77.67
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-moria-girian-indah
+    score: 79.27
+    raw_score: 77.27
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-ayalon-karombasan
+    score: 79.23
+    raw_score: 77.23
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezer-ranomerut
+    score: 79
+    raw_score: 77
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-madidir
+    score: 78.83
+    raw_score: 76.83
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-betania-kawangkoan
+    score: 78.5
+    raw_score: 76.5
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-abraham-sawangan
+    score: 78.33
+    raw_score: 76.33
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-silo-watuliney
+    score: 78.33
+    raw_score: 76.33
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-zebaoth-paniki-bawah
+    score: 78.13
+    raw_score: 76.13
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-pniel-tuna-wawonasa
+    score: 78
+    raw_score: 77
+    status: active
+    ibadah_buka: true
+    keterangan: "REMAJA"
+  - nomor_urut: null
+    jemaat_id: gmim-kanaan-winenet
+    team: "Tim B"
+    score: 77.33
+    raw_score: 75.33
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-tabita-sarongsong-satu
+    score: 76
+    raw_score: 74
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-silian
+    score: 76
+    raw_score: 74
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-moria-kali
+    score: null
+    status: dna
+    keterangan: "TIDAK TAMPIL"
+  - nomor_urut: null
+    jemaat_id: gmim-petra-sawangan
+    score: null
+    status: dna
+    keterangan: "TIDAK TAMPIL"

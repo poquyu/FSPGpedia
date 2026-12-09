@@ -1,0 +1,216 @@
+edition: 2024
+category: vocal-group
+seri: A
+dates: "25–26 Oktober 2024"
+venue:
+  jemaat: "GMIM Daniel Kiawa"
+  wilayah: "Kawangkoan"
+notes: "Peringkat resmi mengikuti nilai akhir pada Rekapan Nilai FSPG 2024 (termasuk tambahan +2 Ibadah Pembukaan dan penalti teknis bila ada). Gunakan tombol toggle pada tabel untuk membandingkan Nilai Juri Murni."
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-kalvari-malalayang
+    score: 87.76
+    raw_score: 85.76
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-passo
+    score: 87.7
+    raw_score: 85.7
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezer-bumi-beringin
+    score: 87.66
+    raw_score: 85.66
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-baitel-tendeki
+    score: 87.58
+    raw_score: 85.58
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-filadelfia-tinoor
+    score: 87.53
+    raw_score: 85.53
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-betani-sindulang-singkil
+    score: 86.16
+    raw_score: 85.16
+    status: active
+    ibadah_buka: true
+    keterangan: "TIDAK MEMAKAI BATIK (LAKI-LAKI)"
+  - nomor_urut: null
+    jemaat_id: gmim-bethesda-mokupa
+    score: 87.1
+    raw_score: 85.1
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-syalom-dendengan-dalam
+    score: 87
+    raw_score: 85
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-kinilow-yerusalem
+    score: 86.99
+    raw_score: 84.99
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-lotta-pineleng
+    score: 86.98
+    raw_score: 84.98
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-rut-suwaan
+    score: 86.96
+    raw_score: 84.96
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-karunia-sea-satu
+    score: 86.95
+    raw_score: 84.95
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-tabita-sarongsong-satu
+    score: 86.92
+    raw_score: 84.92
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-tumaluntung
+    score: 86.87
+    raw_score: 84.87
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-tumoutou-kendis
+    score: 86.85
+    raw_score: 84.85
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-imanuel-maumbi
+    score: 86.81
+    raw_score: 84.81
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-getsemani-paal-iv
+    score: 86.83
+    raw_score: 84.83
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-siloam-tataaran-ii
+    score: 86.77
+    raw_score: 84.77
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-pniel-bahu
+    score: 86.75
+    raw_score: 84.75
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-yobel-perum-girian-weru-ii
+    score: 86.71
+    raw_score: 84.71
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-siloam-tonsea-lama
+    score: 86.6
+    raw_score: 84.6
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-baitel-eris
+    score: 86.49
+    raw_score: 84.49
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-tataaran-i
+    score: 86.45
+    raw_score: 84.45
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-paulus-kauditan
+    score: 86.4
+    raw_score: 84.4
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-kanaan-kulo
+    score: 86.15
+    raw_score: 84.15
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-adulam-bumi-nyiur-tingkulu
+    score: 86.01
+    raw_score: 84.01
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sumber-berkat-malalayang-satu
+    score: 85.93
+    raw_score: 83.93
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-lembah-kasih-tataaran-ii
+    score: 85.9
+    raw_score: 83.9
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-maranatha-kuhun
+    score: 85.85
+    raw_score: 83.85
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-alfa-omega-rinegetan
+    score: 85.73
+    raw_score: 83.73
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sion-warembungan
+    score: 85.7
+    raw_score: 83.7
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-sentrum-manado
+    score: 85.49
+    raw_score: 83.49
+    status: active
+    ibadah_buka: true
+  - nomor_urut: null
+    jemaat_id: gmim-solagratia-tikala
+    score: 83.47
+    raw_score: 84.47
+    status: active
+    ibadah_buka: true
+    keterangan: "TIDAK TAMPIL SESUAI NOMOR URUT"
+  - nomor_urut: null
+    jemaat_id: gmim-marturia-roong
+    score: 83.3
+    raw_score: 84.3
+    status: active
+    ibadah_buka: true
+    keterangan: "TAMPIL TIDAK SESUAI NOMOR URUT"

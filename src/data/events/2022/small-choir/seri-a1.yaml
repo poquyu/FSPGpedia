@@ -1,0 +1,136 @@
+edition: 2022
+category: small-choir
+seri: A1
+dates: 21–23 Oktober 2022
+venue:
+  jemaat: GMIM Golgota Bukit Ranomuut Permai
+  wilayah: Manado Timur V
+results:
+  - nomor_urut: 12
+    jemaat_id: gmim-bethel-winangun
+    score: 86.99
+    status: active
+  - nomor_urut: 23
+    jemaat_id: gmim-el-elyon-manibang
+    score: 86.27
+    status: active
+  - nomor_urut: 25
+    jemaat_id: gmim-imanuel-tolombukan
+    score: 85.25
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-syalom-karombasan
+    score: 85.01
+    status: active
+  - nomor_urut: 29
+    jemaat_id: gmim-solagratia-tikala
+    score: 84.97
+    status: active
+  - nomor_urut: 31
+    jemaat_id: gmim-logos-kilu-permai
+    score: 84.72
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-betani-sindulang-singkil
+    score: 84.63
+    status: active
+  - nomor_urut: 32
+    jemaat_id: gmim-elim-kolongan
+    score: 84.53
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-yordan-ranotana-weru
+    score: 84.48
+    status: active
+  - nomor_urut: 19
+    jemaat_id: gmim-lahai-roi-malalayang
+    score: 84.44
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-musafir-kleak
+    score: 84.35
+    status: active
+  - nomor_urut: 24
+    jemaat_id: gmim-bethel-teling-atas
+    score: 83.93
+    status: active
+  - nomor_urut: 8
+    jemaat_id: gmim-tiberias-kiniar
+    score: 83.75
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-rondor-paniki-bawah
+    score: 83.71
+    status: active
+  - nomor_urut: 18
+    jemaat_id: gmim-nazareth-tuminting
+    score: 83.42
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-baitel-ritey
+    score: 83.35
+    status: active
+  - nomor_urut: 26
+    jemaat_id: gmim-imanuel-kinali
+    score: 83.33
+    status: active
+  - nomor_urut: 30
+    jemaat_id: gmim-getsemani-paal-iv
+    score: 83.31
+    status: active
+  - nomor_urut: 28
+    jemaat_id: gmim-yobel-winangun
+    score: 83.3
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-nafiri-malalayang
+    score: 82.95
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-imanuel-rumoong-atas-ii
+    score: 82.92
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-kanaan-perum-asabri-kolongan
+    score: 82.78
+    status: active
+  - nomor_urut: 22
+    jemaat_id: gmim-bukit-hermon-malalayang
+    score: 82.74
+    status: active
+  - nomor_urut: 27
+    jemaat_id: gmim-baitani-matani
+    score: 82.34
+    status: active
+  - nomor_urut: 20
+    jemaat_id: gmim-baitel-tuutu
+    score: 82.22
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-imanuel-wawali
+    score: 81.84
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-genezareth-pateten
+    score: 81.69
+    status: active
+  - nomor_urut: 21
+    jemaat_id: gmim-haleluya-kayuuwi
+    score: 81.6
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-schwarz-sentrum-langowan
+    score: 81.43
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-viadolorosa-kairagi-ii
+    score: 81.02
+    status: active
+  - nomor_urut: 7
+    jemaat_id: gmim-syalom-esandom
+    score: 79.94
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-yerusalem-batukota
+    score: null
+    status: absent

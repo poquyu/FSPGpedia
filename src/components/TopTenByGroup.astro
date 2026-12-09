@@ -1,5 +1,6 @@
 ---
 import { formatScore, type RankedResult } from '../lib/stats';
+import { getJemaatHref, isLinkableJemaat } from '../lib/jemaatStats';
 
 interface Props {
   results: RankedResult[];
@@ -98,13 +99,25 @@ const grouped = groups.map((g) => {
                           <div class="font-semibold text-slate-900">{row.peserta}</div>
                         )}
                         <div class="flex flex-wrap items-center gap-1.5">
-                          <span
-                            class:list={[
-                              row.peserta ? 'text-xs text-slate-600' : 'font-semibold text-slate-900',
-                            ]}
-                          >
-                            {row.jemaat_name}
-                          </span>
+                          {isLinkableJemaat(row.jemaat_id) ? (
+                            <a
+                              href={getJemaatHref(row.jemaat_id)}
+                              class:list={[
+                                'hover:text-blue-700 hover:underline transition-colors',
+                                row.peserta ? 'text-xs text-slate-600' : 'font-semibold text-slate-900',
+                              ]}
+                            >
+                              {row.jemaat_name}
+                            </a>
+                          ) : (
+                            <span
+                              class:list={[
+                                row.peserta ? 'text-xs text-slate-600' : 'font-semibold text-slate-900',
+                              ]}
+                            >
+                              {row.jemaat_name}
+                            </span>
+                          )}
                           {row.team && (
                             <span class="inline-flex items-center rounded border border-slate-200 bg-slate-100 px-1.5 py-0.25 text-[10px] font-bold text-slate-600">
                               Tim {row.team}

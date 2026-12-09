@@ -1,0 +1,363 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CautionNotice from '../../components/CautionNotice.astro';
+import { withBase } from '../../lib/constants';
+import {
+  getAllJemaatProfiles,
+  getJemaatHref,
+  type JemaatProfile,
+} from '../../lib/jemaatStats';
+
+const profiles = getAllJemaatProfiles();
+
+const wilayahGroupsMap = new Map<
+  string,
+  { wilayah: string; kabupatenKota: string | null; items: JemaatProfile[] }
+>();
+
+const kabupatenSet = new Set<string>();
+
+for (const profile of profiles) {
+  if (profile.kabupatenKota) {
+    kabupatenSet.add(profile.kabupatenKota);
+  }
+  const existing = wilayahGroupsMap.get(profile.wilayah);
+  if (existing) {
+    existing.items.push(profile);
+  } else {
+    wilayahGroupsMap.set(profile.wilayah, {
+      wilayah: profile.wilayah,
+      kabupatenKota: profile.kabupatenKota,
+      items: [profile],
+    });
+  }
+}
+
+const wilayahGroups = Array.from(wilayahGroupsMap.values()).sort((a, b) =>
+  a.wilayah.localeCompare(b.wilayah, 'id')
+);
+
+const kabupatenList = Array.from(kabupatenSet).sort((a, b) =>
+  a.localeCompare(b, 'id')
+);
+
+const withHistoryCount = profiles.filter((p) => p.totalAppearances > 0).length;
+const totalPodiumJemaat = profiles.filter((p) => p.podiums.total > 0).length;
+---
+
+<BaseLayout
+  title="Direktori Jemaat GMIM — FSPGpedia"
+  description={`Direktori ${profiles.length} jemaat GMIM dari ${wilayahGroups.length} wilayah beserta rekam jejak, perolehan medali, dan status seri FSPG GMIM.`}
+>
+  <!-- Breadcrumb & Header -->
+  <section class="border-b border-slate-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+      <nav aria-label="Breadcrumb" class="mb-3 flex items-center gap-1.5 text-xs text-slate-500">
+        <a href={withBase('/')} class="hover:text-blue-700 hover:underline">Beranda</a>
+        <span aria-hidden="true" class="text-slate-300">/</span>
+        <span class="font-semibold text-slate-800">Jemaat</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          Direktori Jemaat GMIM
+        </h1>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Telusuri profil jemaat GMIM berdasarkan wilayah untuk melihat rekam jejak kompetisi, status seri terakhir, nilai tertinggi, serta perolehan podium pada FSPG GMIM.
+        </p>
+
+        <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-slate-500">
+          <span>
+            <strong class="font-semibold text-slate-800 tabular-nums">{profiles.length}</strong> Jemaat Tercatat
+          </span>
+          <span aria-hidden="true" class="text-slate-300">•</span>
+          <span>
+            <strong class="font-semibold text-slate-800 tabular-nums">{wilayahGroups.length}</strong> Wilayah GMIM
+          </span>
+          <span aria-hidden="true" class="text-slate-300">•</span>
+          <span>
+            <strong class="font-semibold text-slate-800 tabular-nums">{withHistoryCount}</strong> Jemaat Pernah Tampil
+          </span>
+          <span aria-hidden="true" class="text-slate-300">•</span>
+          <span>
+            <strong class="font-semibold text-slate-800 tabular-nums">{totalPodiumJemaat}</strong> Peraih Podium
+          </span>
+        </div>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="mt-6 space-y-3 rounded-xl border border-slate-200 bg-slate-50/80 p-4">
+        <div class="grid grid-cols-1 gap-3 md:grid-cols-12">
+          <div class="md:col-span-5">
+            <label for="dir-search" class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              Cari Jemaat atau Wilayah
+            </label>
+            <input
+              id="dir-search"
+              type="search"
+              autocomplete="off"
+              placeholder="Ketik nama jemaat atau wilayah (contoh: Logos, Sion, Tomohon)..."
+              class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+            />
+          </div>
+
+          <div class="md:col-span-4">
+            <label for="dir-wilayah" class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              Filter Wilayah
+            </label>
+            <select
+              id="dir-wilayah"
+              class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+            >
+              <option value="">Semua Wilayah ({wilayahGroups.length})</option>
+              {
+                wilayahGroups.map((group) => (
+                  <option value={group.wilayah}>
+                    {group.wilayah} ({group.items.length})
+                  </option>
+                ))
+              }
+            </select>
+          </div>
+
+          <div class="md:col-span-3">
+            <label for="dir-kabupaten" class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              Kabupaten / Kota
+            </label>
+            <select
+              id="dir-kabupaten"
+              class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+            >
+              <option value="">Semua Daerah</option>
+              {
+                kabupatenList.map((kab) => (
+                  <option value={kab}>{kab}</option>
+                ))
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 pt-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-700">
+              <input
+                id="dir-podium-only"
+                type="checkbox"
+                class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+              />
+              <span>Hanya peraih podium (Juara 1–3)</span>
+            </label>
+          </div>
+
+          <div class="flex items-center gap-3 text-xs">
+            <span id="dir-count-label" class="font-medium text-slate-600 tabular-nums">
+              Menampilkan {profiles.length} jemaat dari {wilayahGroups.length} wilayah
+            </span>
+            <button
+              type="button"
+              id="dir-reset"
+              class="hidden cursor-pointer font-semibold text-blue-700 hover:underline"
+            >
+              Reset Filter
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Directory Body Grouped by Wilayah -->
+  <div class="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
+    <div id="dir-empty" class="hidden rounded-xl border border-slate-200 bg-white px-6 py-10 text-center shadow-xs">
+      <p class="text-sm font-semibold text-slate-800">
+        Tidak ada jemaat yang cocok dengan filter pencarian.
+      </p>
+      <p class="mt-1 text-xs text-slate-500">
+        Coba ubah kata kunci atau pilih wilayah lain.
+      </p>
+    </div>
+
+    <div id="dir-groups" class="space-y-6">
+      {
+        wilayahGroups.map((group) => (
+          <section
+            data-wilayah-group={group.wilayah}
+            data-kabupaten={group.kabupatenKota ?? ''}
+            class="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5"
+          >
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-base font-bold text-slate-900">
+                  Wilayah {group.wilayah}
+                </h2>
+                {group.kabupatenKota && (
+                  <span class="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-medium text-slate-500">
+                    {group.kabupatenKota}
+                  </span>
+                )}
+              </div>
+              <span
+                data-group-count
+                class="rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600 tabular-nums"
+              >
+                {group.items.length} jemaat
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+              {group.items.map((j) => {
+                const topChoirSeri = j.latestSeriByCategory.find((s) => s.isChoir);
+                return (
+                  <a
+                    href={getJemaatHref(j.id)}
+                    data-jemaat-card
+                    data-search={`${j.name} ${j.wilayah} ${j.kabupatenKota ?? ''}`.toLowerCase()}
+                    data-has-podium={j.podiums.total > 0 ? '1' : '0'}
+                    class="group flex flex-col justify-between rounded-lg border border-slate-200 bg-slate-50/50 p-3 hover:border-blue-300 hover:bg-blue-50/40 transition-colors"
+                  >
+                    <div class="flex items-start justify-between gap-2">
+                      <span class="text-sm font-semibold text-slate-900 group-hover:text-blue-700 leading-snug">
+                        {j.name}
+                      </span>
+                      {j.podiums.juara1 > 0 && (
+                        <span class="shrink-0 rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-900 tabular-nums">
+                          {j.podiums.juara1}× Juara 1
+                        </span>
+                      )}
+                    </div>
+
+                    <div class="mt-2 flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-slate-500">
+                      <span class="tabular-nums">
+                        {j.totalAppearances > 0
+                          ? `${j.totalAppearances} penampilan${j.podiums.total > 0 ? ` · ${j.podiums.total} podium` : ''}`
+                          : 'Belum ada penampilan'}
+                      </span>
+                      {topChoirSeri && (
+                        <span class="rounded border border-slate-200 bg-white px-1.5 py-0.25 text-[10px] font-semibold text-slate-700">
+                          {topChoirSeri.categoryLabel.split(' ')[0]} · {topChoirSeri.seriLabel}
+                        </span>
+                      )}
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+
+    <CautionNotice />
+  </div>
+
+  <script is:inline>
+    (() => {
+      const searchInput = document.getElementById('dir-search');
+      const wilayahSelect = document.getElementById('dir-wilayah');
+      const kabSelect = document.getElementById('dir-kabupaten');
+      const podiumCheckbox = document.getElementById('dir-podium-only');
+      const countLabel = document.getElementById('dir-count-label');
+      const resetBtn = document.getElementById('dir-reset');
+      const emptyBox = document.getElementById('dir-empty');
+      const groupsContainer = document.getElementById('dir-groups');
+
+      if (
+        !searchInput ||
+        !wilayahSelect ||
+        !kabSelect ||
+        !podiumCheckbox ||
+        !countLabel ||
+        !resetBtn ||
+        !emptyBox ||
+        !groupsContainer
+      ) {
+        return;
+      }
+
+      const groupEls = Array.from(groupsContainer.querySelectorAll('section[data-wilayah-group]'));
+
+      // Pre-fill from URL query (?wilayah=... or ?q=...)
+      const params = new URLSearchParams(window.location.search);
+      const initialWilayah = params.get('wilayah');
+      const initialQuery = params.get('q');
+      if (initialWilayah) {
+        const hasOption = Array.from(wilayahSelect.options).some(
+          (opt) => opt.value === initialWilayah
+        );
+        if (hasOption) wilayahSelect.value = initialWilayah;
+      }
+      if (initialQuery) {
+        searchInput.value = initialQuery;
+      }
+
+      function applyFilters() {
+        const rawQuery = searchInput.value.trim().toLowerCase();
+        const tokens = rawQuery.split(/\s+/).filter(Boolean);
+        const selectedWilayah = wilayahSelect.value;
+        const selectedKab = kabSelect.value;
+        const podiumOnly = podiumCheckbox.checked;
+
+        let visibleJemaat = 0;
+        let visibleGroups = 0;
+
+        for (const groupEl of groupEls) {
+          const groupWilayah = groupEl.getAttribute('data-wilayah-group') || '';
+          const groupKab = groupEl.getAttribute('data-kabupaten') || '';
+
+          const wilayahOk = !selectedWilayah || groupWilayah === selectedWilayah;
+          const kabOk = !selectedKab || groupKab === selectedKab;
+
+          if (!wilayahOk || !kabOk) {
+            groupEl.classList.add('hidden');
+            continue;
+          }
+
+          const cards = Array.from(groupEl.querySelectorAll('a[data-jemaat-card]'));
+          let shownInGroup = 0;
+
+          for (const card of cards) {
+            const blob = card.getAttribute('data-search') || '';
+            const hasPodium = card.getAttribute('data-has-podium') === '1';
+            const queryOk = tokens.every((t) => blob.includes(t));
+            const podiumOk = !podiumOnly || hasPodium;
+            const show = queryOk && podiumOk;
+            card.classList.toggle('hidden', !show);
+            if (show) shownInGroup += 1;
+          }
+
+          if (shownInGroup > 0) {
+            groupEl.classList.remove('hidden');
+            const badge = groupEl.querySelector('[data-group-count]');
+            if (badge) badge.textContent = `${shownInGroup} jemaat`;
+            visibleGroups += 1;
+            visibleJemaat += shownInGroup;
+          } else {
+            groupEl.classList.add('hidden');
+          }
+        }
+
+        const hasActiveFilter = Boolean(
+          rawQuery || selectedWilayah || selectedKab || podiumOnly
+        );
+        resetBtn.classList.toggle('hidden', !hasActiveFilter);
+        emptyBox.classList.toggle('hidden', visibleJemaat > 0);
+        countLabel.textContent = `Menampilkan ${visibleJemaat} jemaat dari ${visibleGroups} wilayah`;
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      wilayahSelect.addEventListener('change', applyFilters);
+      kabSelect.addEventListener('change', applyFilters);
+      podiumCheckbox.addEventListener('change', applyFilters);
+      resetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        wilayahSelect.value = '';
+        kabSelect.value = '';
+        podiumCheckbox.checked = false;
+        applyFilters();
+      });
+
+      applyFilters();
+    })();
+  </script>
+</BaseLayout>

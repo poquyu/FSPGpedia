@@ -1,0 +1,56 @@
+edition: 2022
+category: tarian-kreatif
+seri: A
+dates: 21–23 Oktober 2022
+venue:
+  jemaat: GMIM Yerusalem Paal Dua
+  wilayah: Manado Timur VI
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-betlehem-tataaran-ii
+    score: 85.58
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-logos-kilu-permai
+    score: 85
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-syalom-molas
+    score: 84.67
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-nazaret-touliang-oki
+    score: 84
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-eben-haezar-talikuran
+    score: 83.92
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-zaitun-mahakeret
+    score: 83.75
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-solagratia-tikala
+    score: 83.67
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-bukit-moria-rike
+    score: 83.5
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-musafir-kleak
+    score: 83.5
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-betania-teling-tingkulu
+    score: 83.25
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-efrata-kanonang
+    score: 82.08
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-paulus-kauditan
+    score: 82
+    status: active

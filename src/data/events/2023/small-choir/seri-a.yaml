@@ -1,0 +1,167 @@
+edition: 2023
+category: small-choir
+seri: A
+dates: "3–5 November 2023"
+venue:
+  jemaat: "GMIM Yerusalem Kalawat"
+  wilayah: "Kalawat IV"
+notes: "Sumber: Rekapan Hasil FSPG 2023 Kalawat Raya. Nilai resmi mencerminkan pengurangan penalti / tidak mengikuti Ibadah Pembukaan (-2) bila ada; gunakan toggle pada tabel untuk membandingkan Nilai Juri Murni. Diskualifikasi: GMIM SION BAILANG (nilai juri 87.57, DISKUALIFIKASI); GMIM EFRATA PANDU PERTIGAAN (nilai juri 84.23, DISKUALIFIKASI)."
+results:
+  - nomor_urut: 7
+    jemaat_id: gmim-eben-haezer-bumi-beringin
+    score: 85.08
+    raw_score: 85.08
+    status: active
+  - nomor_urut: 11
+    jemaat_id: gmim-elim-pinaras
+    score: 84.75
+    raw_score: 84.75
+    status: active
+  - nomor_urut: 4
+    jemaat_id: gmim-yesus-memberkati-citraland
+    score: 84.13
+    raw_score: 84.13
+    status: active
+  - nomor_urut: 30
+    jemaat_id: gmim-mapakamang-tosuraya-selatan
+    score: 83.78
+    raw_score: 83.78
+    status: active
+  - nomor_urut: 28
+    jemaat_id: gmim-kinamang-kiawa
+    score: 83.6
+    raw_score: 83.6
+    status: active
+  - nomor_urut: 5
+    jemaat_id: gmim-golgota-tondangow
+    score: 83.39
+    raw_score: 83.39
+    status: active
+  - nomor_urut: 20
+    jemaat_id: gmim-galilea-teling
+    score: 82.67
+    raw_score: 82.67
+    status: active
+  - nomor_urut: 15
+    jemaat_id: gmim-taar-era-rumoong-atas
+    score: 82.55
+    raw_score: 82.55
+    status: active
+  - nomor_urut: 17
+    jemaat_id: gmim-eben-haezer-tombasian-bawah
+    score: 82.51
+    raw_score: 82.51
+    status: active
+  - nomor_urut: 29
+    jemaat_id: gmim-petra-sario-tumpaan
+    score: 82.35
+    raw_score: 82.35
+    status: active
+  - nomor_urut: 10
+    jemaat_id: gmim-eben-haezer-koha
+    score: 82.16
+    raw_score: 82.16
+    status: active
+  - nomor_urut: 27
+    jemaat_id: gmim-nimahesaan-pinaras
+    score: 82.01
+    raw_score: 82.01
+    status: active
+  - nomor_urut: 22
+    jemaat_id: gmim-petra-ranomuut
+    score: 82
+    raw_score: 82
+    status: active
+  - nomor_urut: 16
+    jemaat_id: gmim-getsemani-sea
+    score: 81.93
+    raw_score: 81.93
+    status: active
+  - nomor_urut: 19
+    jemaat_id: gmim-solafide-rasi-satu
+    score: 81.82
+    raw_score: 81.82
+    status: active
+  - nomor_urut: 21
+    jemaat_id: gmim-sion-winangun
+    score: 81.73
+    raw_score: 81.73
+    status: active
+  - nomor_urut: 31
+    jemaat_id: gmim-kharisma-buha-manado
+    score: 81.67
+    raw_score: 81.67
+    status: active
+  - nomor_urut: 9
+    jemaat_id: gmim-efrata-kanonang
+    score: 81.66
+    raw_score: 81.66
+    status: active
+  - nomor_urut: 14
+    jemaat_id: gmim-efrata-paal-2
+    score: 81.52
+    raw_score: 81.52
+    status: active
+  - nomor_urut: 12
+    jemaat_id: gmim-victory-minanga-indah
+    score: 81.47
+    raw_score: 81.47
+    status: active
+  - nomor_urut: 2
+    jemaat_id: gmim-sentrum-dame-tosuraya
+    score: 81.37
+    raw_score: 81.37
+    status: active
+  - nomor_urut: 26
+    jemaat_id: gmim-imanuel-walian
+    score: 81.36
+    raw_score: 81.36
+    status: active
+  - nomor_urut: 24
+    jemaat_id: gmim-anugerah-touliang
+    score: 81.28
+    raw_score: 81.28
+    status: active
+  - nomor_urut: 3
+    jemaat_id: gmim-torsina-tumumpa
+    score: 81.26
+    raw_score: 81.26
+    status: active
+  - nomor_urut: 1
+    jemaat_id: gmim-anugerah-lowu-satu
+    score: 81.17
+    raw_score: 81.17
+    status: active
+  - nomor_urut: 18
+    jemaat_id: gmim-tumpengan-sea
+    score: 80.74
+    raw_score: 80.74
+    status: active
+  - nomor_urut: 23
+    jemaat_id: gmim-zaitun-mundung
+    score: 80.31
+    raw_score: 80.31
+    status: active
+  - nomor_urut: 25
+    jemaat_id: gmim-imanuel-pinokalan-indah
+    score: 80.06
+    raw_score: 80.06
+    status: active
+  - nomor_urut: 6
+    jemaat_id: gmim-eben-haezer-winangun
+    score: 78.89
+    raw_score: 80.98
+    keterangan: "TIDAK MENGIKUTI IBADAH BUKA (-2)"
+    status: active
+  - nomor_urut: 13
+    jemaat_id: gmim-sion-bailang
+    score: null
+    raw_score: 87.57
+    keterangan: "DISKUALIFIKASI"
+    status: dna
+  - nomor_urut: 8
+    jemaat_id: gmim-efrata-pandu-pertigaan
+    score: null
+    raw_score: 84.23
+    keterangan: "DISKUALIFIKASI"
+    status: dna

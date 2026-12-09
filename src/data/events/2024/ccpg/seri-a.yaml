@@ -1,0 +1,43 @@
+edition: 2024
+category: ccpg
+seri: A
+dates: "25 Oktober 2024"
+venue:
+  jemaat: "GMIM Solafide Uner"
+  wilayah: "Kawangkoan"
+format: bracket
+score_unit: pts
+notes: "Sumber: Rekapan Nilai FSPG 2024 (Final 3 Besar). Nomor urut dan daftar lengkap peserta penyisihan belum tersedia pada dokumen rekapan."
+rounds:
+  final:
+    - placement: Champion
+      team: "Krisolit"
+      jemaat_id: gmim-yerusalem-tataaran-i
+      points: 1125
+    - placement: Runner Up 1
+      team: "Gabriel"
+      jemaat_id: gmim-victory-kairagi-weru
+      points: 600
+    - placement: Runner Up 2
+      team: "Yufigow"
+      jemaat_id: gmim-viadolorosa-kairagi-ii
+      points: 100
+results:
+  - nomor_urut: null
+    jemaat_id: gmim-yerusalem-tataaran-i
+    team: "Krisolit"
+    round_reached: Final (Champion)
+    score: 1125
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-victory-kairagi-weru
+    team: "Gabriel"
+    round_reached: Final (Runner Up 1)
+    score: 600
+    status: active
+  - nomor_urut: null
+    jemaat_id: gmim-viadolorosa-kairagi-ii
+    team: "Yufigow"
+    round_reached: Final (Runner Up 2)
+    score: 100
+    status: active
