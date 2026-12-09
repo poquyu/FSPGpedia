@@ -170,11 +170,11 @@ const predicateBadgeTone = (predicate: string | null) => {
             </h2>
           </div>
 
-          <!-- Dedicated FSPGpedia Tier & Points Section -->
+          <!-- Dedicated FSPGpedia Score & Points Section -->
           <div class="border-b border-slate-200 bg-slate-50/80 px-4 py-3.5">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                FSPGpedia Tier
+                FSPGpedia Score
               </span>
               <a
                 href={withBase('/peringkat')}
@@ -188,7 +188,7 @@ const predicateBadgeTone = (predicate: string | null) => {
               <div class="flex items-center gap-2">
                 <span
                   class:list={[
-                    'inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-extrabold tracking-wide',
+                    'inline-flex min-w-8 items-center justify-center rounded-md border px-2.5 py-1 text-xs font-extrabold tracking-wide',
                     tierMeta.badgeClass,
                   ]}
                 >
@@ -373,7 +373,7 @@ const predicateBadgeTone = (predicate: string | null) => {
         </aside>
 
         <p class="px-1 text-[11px] italic leading-relaxed text-slate-500">
-          FSPGpedia Tier merupakan indeks pencapaian historis independen yang dihitung otomatis dari rekap hasil lomba terarsip, dan bukan merupakan penetapan Seri resmi oleh KPPS GMIM.
+          FSPGpedia Score merupakan indeks pencapaian historis independen yang dihitung otomatis dari rekap hasil lomba terarsip, dan bukan merupakan penetapan Seri resmi oleh KPPS GMIM.
         </p>
       </div>
 

@@ -29,8 +29,8 @@ const tierCards: Array<{
 ---
 
 <BaseLayout
-  title="Peringkat & FSPGpedia Tier — FSPGpedia"
-  description={`Peringkat historis independen ${summary.totalScored} jemaat GMIM berdasarkan FSPGpedia Tier dan poin prestasi lintas edisi FSPG 2022–${summary.latestYear}.`}
+  title="Peringkat & FSPGpedia Score — FSPGpedia"
+  description={`Peringkat historis independen ${summary.totalScored} jemaat GMIM berdasarkan FSPGpedia Score dan poin prestasi lintas edisi FSPG 2022–${summary.latestYear}.`}
 >
   <!-- Header & Summary Band -->
   <section class="border-b border-slate-200 bg-white">
@@ -46,7 +46,7 @@ const tierCards: Array<{
           Indeks Prestasi Historis · 2022–{summary.latestYear}
         </p>
         <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-          Peringkat &amp; FSPGpedia Tier
+          Peringkat &amp; FSPGpedia Score
         </h1>
         <p class="mt-2 text-sm leading-relaxed text-slate-600">
           Pemeringkatan otomatis seluruh jemaat GMIM berdasarkan perolehan peringkat, bobot seri, dan konsistensi prestasi dari{' '}
@@ -60,7 +60,7 @@ const tierCards: Array<{
         class="mt-4 max-w-3xl rounded-lg border border-amber-200 bg-amber-50/80 px-3.5 py-2.5 text-xs leading-relaxed text-amber-950"
       >
         <strong class="font-semibold">Catatan Penting:</strong>{' '}
-        FSPGpedia Tier merupakan indeks pencapaian historis independen yang dihitung otomatis dari rekap hasil lomba terarsip, dan{' '}
+        FSPGpedia Score merupakan indeks pencapaian historis independen yang dihitung otomatis dari rekap hasil lomba terarsip, dan{' '}
         <strong class="font-semibold">bukan merupakan penetapan Seri resmi oleh KPPS GMIM</strong>.
         Edisi 2026 akan terus diperbarui seiring masuknya seluruh hasil resmi cabang lomba.
       </div>
@@ -76,7 +76,7 @@ const tierCards: Array<{
                 <div class="flex items-center justify-between gap-2">
                   <span
                     class:list={[
-                      'inline-flex items-center rounded border px-2 py-0.5 text-xs font-extrabold',
+                      'inline-flex min-w-7 items-center justify-center rounded border px-2 py-0.5 text-xs font-extrabold',
                       meta.badgeClass,
                     ]}
                   >
@@ -103,7 +103,7 @@ const tierCards: Array<{
                 clip-rule="evenodd"
               />
             </svg>
-            <span>Bagaimana FSPGpedia Tier Dihitung?</span>
+            <span>Bagaimana FSPGpedia Score Dihitung?</span>
           </span>
           <span class="text-[11px] font-semibold text-blue-700">Buka penjelasan</span>
         </summary>
@@ -157,7 +157,7 @@ const tierCards: Array<{
           </div>
 
           <div class="space-y-1.5">
-            <h2 class="font-bold text-slate-900">4. Bobot Tahun &amp; Batas Tier</h2>
+            <h2 class="font-bold text-slate-900">4. Bobot Tahun &amp; Batas Skor</h2>
             <p>
               <strong>Poin Aktif</strong> menggunakan pembobotan edisi terbaru terhadap FSPG {summary.latestYear}:
             </p>
@@ -166,7 +166,7 @@ const tierCards: Array<{
               <li>{summary.latestYear - 2}: <strong class="text-slate-900">50%</strong> · {summary.latestYear - 3} ke bawah: <strong class="text-slate-900">25%</strong></li>
             </ul>
             <p class="pt-1">
-              <strong>Poin Total</strong> menjumlahkan seluruh poin historis tanpa pengurangan bobot tahun. Tier ditentukan berdasarkan persentil Poin Aktif dan ambang minimum poin.
+              <strong>Poin Total</strong> menjumlahkan seluruh poin historis tanpa pengurangan bobot tahun. Peringkat skor (S, A, B, C) ditentukan berdasarkan persentil Poin Aktif dan ambang minimum poin.
             </p>
           </div>
         </div>
@@ -178,7 +178,7 @@ const tierCards: Array<{
   <div class="mx-auto max-w-7xl space-y-5 px-4 py-8 sm:px-6">
     <!-- Filter & Search Controls -->
     <div class="space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter FSPGpedia Tier" id="tier-filter-pills">
+      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter FSPGpedia Score" id="tier-filter-pills">
         <button
           type="button"
           data-tier-filter="ALL"
@@ -259,7 +259,7 @@ const tierCards: Array<{
               <th scope="col" class="w-16 px-3.5 py-3 text-center">Peringkat</th>
               <th scope="col" class="min-w-[220px] px-3.5 py-3">Jemaat</th>
               <th scope="col" class="min-w-[150px] px-3.5 py-3">Wilayah</th>
-              <th scope="col" class="w-24 px-3 py-3 text-center">Tier</th>
+              <th scope="col" class="w-20 px-3 py-3 text-center">Skor</th>
               <th scope="col" class="w-32 px-3 py-3 text-center">Podium (1/2/3)</th>
               <th scope="col" class="w-28 px-3.5 py-3 text-right">Poin Aktif</th>
               <th scope="col" class="w-28 px-3.5 py-3 text-right">Poin Total</th>
@@ -317,7 +317,7 @@ const tierCards: Array<{
                     <td class="whitespace-nowrap px-3 py-3 text-center">
                       <span
                         class:list={[
-                          'inline-flex items-center rounded border px-2 py-0.5 text-[11px] font-extrabold',
+                          'inline-flex min-w-7 items-center justify-center rounded border px-2 py-0.5 text-[11px] font-extrabold',
                           meta.badgeClass,
                         ]}
                       >

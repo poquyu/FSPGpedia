@@ -20,28 +20,28 @@ export interface TierMetaInfo {
 export const TIER_META: Record<FspgTierCode, TierMetaInfo> = {
   S: {
     code: 'S',
-    label: 'Tier S',
+    label: 'S',
     descriptor: 'Utama / Elite',
     badgeClass: 'border-amber-300 bg-amber-100 text-amber-950',
     pillActiveClass: 'border-amber-500 bg-amber-500 text-white',
   },
   A: {
     code: 'A',
-    label: 'Tier A',
+    label: 'A',
     descriptor: 'Unggulan',
     badgeClass: 'border-blue-300 bg-blue-100 text-blue-950',
     pillActiveClass: 'border-blue-600 bg-blue-600 text-white',
   },
   B: {
     code: 'B',
-    label: 'Tier B',
+    label: 'B',
     descriptor: 'Kompetitif',
     badgeClass: 'border-emerald-300 bg-emerald-100 text-emerald-950',
     pillActiveClass: 'border-emerald-600 bg-emerald-600 text-white',
   },
   C: {
     code: 'C',
-    label: 'Tier C',
+    label: 'C',
     descriptor: 'Berkembang',
     badgeClass: 'border-slate-300 bg-slate-100 text-slate-700',
     pillActiveClass: 'border-slate-700 bg-slate-700 text-white',
