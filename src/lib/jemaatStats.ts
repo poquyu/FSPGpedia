@@ -290,6 +290,8 @@ interface AggregationCache {
   profiles: JemaatProfile[];
   profileById: Map<string, JemaatProfile>;
   totalEventsScanned: number;
+  totalOfficialEvents: number;
+  earliestOfficialEdition: number;
   latestEdition: number;
   fieldSizeByKey: Map<string, number>;
 }
@@ -448,9 +450,15 @@ function buildAggregation(): AggregationCache {
 
   const fieldSizeByKey = new Map<string, number>();
   let latestEdition = 0;
+  let earliestOfficialEdition = Number.POSITIVE_INFINITY;
+  let totalOfficialEvents = 0;
 
   for (const { data: event } of parsedEvents) {
-    if (event.edition > latestEdition && !event.is_partial) latestEdition = event.edition;
+    if (!event.is_partial) {
+      totalOfficialEvents += 1;
+      if (event.edition > latestEdition) latestEdition = event.edition;
+      if (event.edition < earliestOfficialEdition) earliestOfficialEdition = event.edition;
+    }
     const computed = computeEventStandings(event, jemaatMap);
     if (computed.isGrouped) {
       for (const grp of ['Putra', 'Putri'] as const) {
@@ -666,6 +674,9 @@ function buildAggregation(): AggregationCache {
     profiles,
     profileById,
     totalEventsScanned: parsedEvents.length,
+    totalOfficialEvents,
+    earliestOfficialEdition:
+      Number.isFinite(earliestOfficialEdition) ? earliestOfficialEdition : latestEdition,
     latestEdition,
     fieldSizeByKey,
   };
@@ -692,6 +703,14 @@ export function getJemaatProfileBySlug(slug: string): JemaatProfile | undefined 
 
 export function getTotalEventsScanned(): number {
   return getCache().totalEventsScanned;
+}
+
+export function getOfficialEventsCount(): number {
+  return getCache().totalOfficialEvents;
+}
+
+export function getEarliestOfficialEditionYear(): number {
+  return getCache().earliestOfficialEdition;
 }
 
 export function getLatestEditionYear(): number {

@@ -8,10 +8,23 @@ import {
   TIER_META,
   type FspgTierCode,
 } from '../lib/fspgTier';
-import { getJemaatHref, getTotalEventsScanned } from '../lib/jemaatStats';
+import {
+  getEarliestOfficialEditionYear,
+  getJemaatHref,
+  getOfficialEventsCount,
+} from '../lib/jemaatStats';
+import { buildBreadcrumbJsonLd } from '../lib/seo';
 
 const summary = getFspgTierSummary();
-const totalEvents = getTotalEventsScanned();
+const officialEvents = getOfficialEventsCount();
+const earliestYear = getEarliestOfficialEditionYear();
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(
+  [
+    { name: 'Beranda', path: '/' },
+    { name: 'Peringkat & FSPGpedia Score', path: '/peringkat' },
+  ],
+  Astro.site
+);
 
 const wilayahList = Array.from(
   new Set(summary.leaderboard.map((row) => row.wilayah).filter((w) => w && w !== '—'))
@@ -29,8 +42,9 @@ const tierCards: Array<{
 ---
 
 <BaseLayout
-  title="Peringkat & FSPGpedia Score — FSPGpedia"
-  description={`Peringkat historis independen ${summary.totalScored} jemaat GMIM berdasarkan FSPGpedia Score dan poin prestasi lintas edisi FSPG 2022–${summary.latestYear}.`}
+  title={`Peringkat & FSPGpedia Score (${earliestYear}–${summary.latestYear}) — FSPGpedia`}
+  description={`Peringkat historis independen ${summary.totalScored} jemaat GMIM berdasarkan FSPGpedia Score (S/A/B/C) dan poin prestasi dari ${officialEvents} seri lomba resmi FSPG ${earliestYear}–${summary.latestYear}.`}
+  jsonLd={breadcrumbJsonLd}
 >
   <!-- Header & Summary Band -->
   <section class="border-b border-slate-200 bg-white">
@@ -43,14 +57,14 @@ const tierCards: Array<{
 
       <div class="max-w-3xl">
         <p class="text-xs font-semibold uppercase tracking-wider text-blue-700">
-          Indeks Prestasi Historis · 2022–{summary.latestYear}
+          Indeks Prestasi Historis · {earliestYear}–{summary.latestYear}
         </p>
         <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
           Peringkat &amp; FSPGpedia Score
         </h1>
         <p class="mt-2 text-sm leading-relaxed text-slate-600">
           Pemeringkatan otomatis seluruh jemaat GMIM berdasarkan perolehan peringkat, bobot seri, dan konsistensi prestasi dari{' '}
-          <strong class="font-semibold text-slate-800 tabular-nums">{totalEvents}</strong> seri lomba terarsip (2022–{summary.latestYear}).
+          <strong class="font-semibold text-slate-800 tabular-nums">{officialEvents}</strong> seri lomba resmi terarsip ({earliestYear}–{summary.latestYear}).
         </p>
       </div>
 

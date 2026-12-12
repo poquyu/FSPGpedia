@@ -20,6 +20,11 @@ import {
   getPlacementBadge,
 } from '../../lib/stats';
 import { getJemaatHref, isLinkableJemaat } from '../../lib/jemaatStats';
+import {
+  buildBreadcrumbJsonLd,
+  buildEditionEventJsonLd,
+  getEditionOgImagePath,
+} from '../../lib/seo';
 
 export async function getStaticPaths() {
   return EDITIONS.map((ed) => ({
@@ -268,11 +273,28 @@ const searchPayload = {
 const fallbackCompetitionUrl =
   activeCategories[0]?.primaryHref ?? withBase(`/${year}/small-choir/seri-s`);
 
-const pageTitle = `FSPG ${year} (${editionMeta.locationBadge}) — FSPGpedia`;
-const pageDescription = `${editionMeta.title} — “${editionMeta.theme}”. Arsip lengkap hasil lomba, juara, dan daftar peserta FSPG GMIM ${year} di ${editionMeta.hostRegion}.`;
+const pageTitle = `Hasil FSPG GMIM ${year} (${editionMeta.locationBadge}) — FSPGpedia`;
+const pageDescription = `Hasil lomba, daftar juara, nilai akhir, dan rekap medali ${editionMeta.title} (“${editionMeta.theme}”) di ${editionMeta.hostRegion}.`;
+const editionOgImage = getEditionOgImagePath(year);
+const pageJsonLd = [
+  buildBreadcrumbJsonLd(
+    [
+      { name: 'Beranda', path: '/' },
+      { name: `FSPG ${year}`, path: `/${year}` },
+    ],
+    Astro.site
+  ),
+  buildEditionEventJsonLd(editionMeta, Astro.site),
+];
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription}>
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  ogImage={editionOgImage}
+  ogImageAlt={`${editionMeta.title} — ${editionMeta.locationBadge}`}
+  jsonLd={pageJsonLd}
+>
   <!-- Main Edition Content -->
   <div class="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6 sm:py-8">
     <nav aria-label="Breadcrumb" class="-mb-4 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">

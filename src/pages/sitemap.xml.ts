@@ -60,12 +60,13 @@ export const GET: APIRoute = async ({ site }) => {
     });
   }
 
+  const buildDate = new Date().toISOString().slice(0, 10);
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...entries.map(
       (item) =>
-        `  <url><loc>${escapeXml(item.loc)}</loc><changefreq>${item.changefreq}</changefreq><priority>${item.priority}</priority></url>`
+        `  <url><loc>${escapeXml(item.loc)}</loc><lastmod>${buildDate}</lastmod><changefreq>${item.changefreq}</changefreq><priority>${item.priority}</priority></url>`
     ),
     '</urlset>',
   ].join('\n');

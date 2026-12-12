@@ -19,6 +19,7 @@ import {
   getPanduanForCompetition,
   resolveVenueLocation,
 } from '../../../lib/panduan';
+import { buildBreadcrumbJsonLd, getEditionOgImagePath } from '../../../lib/seo';
 import {
   buildJemaatMap,
   computeEventStandings,
@@ -111,9 +112,14 @@ const venueMapsUrl =
   computed?.event.venue.maps_url ?? panduan?.tier?.mapsUrl ?? null;
 const displayDates = computed?.event.dates ?? panduan?.tier?.dates ?? null;
 
-const pageTitle = isSingleDivision
-  ? `FSPG ${year} · ${categoryLabel} — FSPGpedia`
-  : `FSPG ${year} · ${categoryLabel} · ${seriLabel} — FSPGpedia`;
+const hasScoredResults = Boolean(computed && computed.results.length > 0);
+const pageTitle = hasScoredResults
+  ? isSingleDivision
+    ? `Hasil & Nilai ${categoryLabel} FSPG GMIM ${year} — FSPGpedia`
+    : `Hasil & Nilai ${categoryLabel} ${seriLabel} FSPG GMIM ${year} — FSPGpedia`
+  : isSingleDivision
+    ? `Panduan & Info ${categoryLabel} FSPG GMIM ${year} — FSPGpedia`
+    : `Panduan & Info ${categoryLabel} ${seriLabel} FSPG GMIM ${year} — FSPGpedia`;
 
 const displayHeading = isSingleDivision
   ? `${categoryLabel} (${year})`
@@ -180,11 +186,44 @@ const oneTeamCount = computed
   ? computed.participants.filter((p) => p.teams === 1).length
   : 0;
 const defaultOpenParticipants = (computed?.participants.length ?? 0) <= 30;
+const topChampion = podiumEntries.find((r) => r.rank === 1);
+const eventNameShort = isSingleDivision
+  ? `${categoryLabel} FSPG GMIM ${year}`
+  : `${categoryLabel} ${seriLabel} FSPG GMIM ${year}`;
+const pageDescription = hasScoredResults
+  ? [
+      `Hasil lomba, nilai akhir, dan klasemen ${eventNameShort}`,
+      topChampion ? `— Juara 1: ${topChampion.jemaat_name}` : '',
+      computed?.stats.activeParticipants
+        ? `(${computed.stats.activeParticipants} peserta aktif)`
+        : '',
+      hostJemaat ? `di ${hostJemaat}.` : '.',
+    ]
+      .filter(Boolean)
+      .join(' ')
+      .replace(/\s+\./g, '.')
+  : `Panduan resmi, jadwal tampil, lokasi lomba, dan informasi pelaksanaan ${eventNameShort}${hostJemaat ? ` di ${hostJemaat}` : ''}.`;
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(
+  [
+    { name: 'Beranda', path: '/' },
+    { name: `FSPG ${year}`, path: `/${year}` },
+    {
+      name: isSingleDivision ? categoryLabel : `${categoryLabel} ${seriLabel}`,
+      path: `/${year}/${categorySlug}/${seriSlug}`,
+    },
+  ],
+  Astro.site
+);
+const editionOgImage = getEditionOgImagePath(year);
 ---
 
 <BaseLayout
   title={pageTitle}
-  description={`Hasil lomba, nilai akhir, dan rekap statistik FSPG ${year} kategori ${categoryLabel} ${seriLabel}.`}
+  description={pageDescription}
+  ogImage={editionOgImage}
+  ogImageAlt={eventNameShort}
+  jsonLd={breadcrumbJsonLd}
 >
   <EditionNav
     year={year}

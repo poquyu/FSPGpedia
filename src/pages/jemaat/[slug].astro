@@ -14,6 +14,7 @@ import {
   type JemaatTierRating,
 } from '../../lib/fspgTier';
 import { formatScore } from '../../lib/stats';
+import { buildBreadcrumbJsonLd } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const profiles = getAllJemaatProfiles();
@@ -56,7 +57,7 @@ const wilayahFilterHref = withBase(
   `/jemaat?wilayah=${encodeURIComponent(profile.wilayah)}`
 );
 
-const pageTitle = `${profile.name} — FSPGpedia`;
+const pageTitle = `${profile.name} — Profil & Hasil FSPG GMIM | FSPGpedia`;
 
 const descriptionParts = [
   `${profile.name} (Wilayah ${profile.wilayah}${profile.kabupatenKota ? `, ${profile.kabupatenKota}` : ''})`,
@@ -95,9 +96,22 @@ const predicateBadgeTone = (predicate: string | null) => {
   if (predicate === 'Perunggu') return 'border-orange-200 bg-orange-50 text-orange-900';
   return 'border-slate-200 bg-slate-50 text-slate-600';
 };
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(
+  [
+    { name: 'Beranda', path: '/' },
+    { name: 'Jemaat', path: '/jemaat' },
+    { name: profile.name, path: `/jemaat/${profile.id}` },
+  ],
+  Astro.site
+);
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription}>
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  ogType="article"
+  jsonLd={breadcrumbJsonLd}
+>
   <!-- Breadcrumb Band -->
   <section class="border-b border-slate-200 bg-white">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6">

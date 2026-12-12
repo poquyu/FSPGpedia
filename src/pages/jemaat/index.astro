@@ -7,6 +7,7 @@ import {
   getJemaatHref,
   type JemaatProfile,
 } from '../../lib/jemaatStats';
+import { buildBreadcrumbJsonLd } from '../../lib/seo';
 
 const profiles = getAllJemaatProfiles();
 
@@ -43,11 +44,19 @@ const kabupatenList = Array.from(kabupatenSet).sort((a, b) =>
 
 const withHistoryCount = profiles.filter((p) => p.totalAppearances > 0).length;
 const totalPodiumJemaat = profiles.filter((p) => p.podiums.total > 0).length;
+const breadcrumbJsonLd = buildBreadcrumbJsonLd(
+  [
+    { name: 'Beranda', path: '/' },
+    { name: 'Direktori Jemaat GMIM', path: '/jemaat' },
+  ],
+  Astro.site
+);
 ---
 
 <BaseLayout
-  title="Direktori Jemaat GMIM — FSPGpedia"
-  description={`Direktori ${profiles.length} jemaat GMIM dari ${wilayahGroups.length} wilayah beserta rekam jejak, perolehan medali, dan status seri FSPG GMIM.`}
+  title="Direktori Jemaat GMIM — Profil & Rekam Jejak FSPG | FSPGpedia"
+  description={`Direktori ${profiles.length} jemaat GMIM dari ${wilayahGroups.length} wilayah beserta rekam jejak, perolehan medali, dan status seri FSPG GMIM 2019–2026.`}
+  jsonLd={breadcrumbJsonLd}
 >
   <!-- Breadcrumb & Header -->
   <section class="border-b border-slate-200 bg-white">
