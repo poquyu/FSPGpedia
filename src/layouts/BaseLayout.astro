@@ -32,14 +32,28 @@ const isHome = pathname === '/';
 
 const jsonLdBlocks: Array<Record<string, unknown>> = [];
 if (isHome) {
+  const homeUrl = new URL('/', siteOrigin).toString();
+  const logoUrl = new URL(withBase('/apple-touch-icon.png'), siteOrigin).toString();
   jsonLdBlocks.push({
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': `${homeUrl}#website`,
     name: 'FSPGpedia',
-    alternateName: 'Ensiklopedia & Arsip FSPG GMIM',
-    url: new URL('/', siteOrigin).toString(),
+    url: homeUrl,
     inLanguage: 'id-ID',
     description,
+    publisher: {
+      '@type': 'Organization',
+      '@id': `${homeUrl}#organization`,
+      name: 'FSPGpedia',
+      url: homeUrl,
+      logo: {
+        '@type': 'ImageObject',
+        url: logoUrl,
+        width: 180,
+        height: 180,
+      },
+    },
   });
 }
 if (jsonLd) {
@@ -67,8 +81,11 @@ const serializedJsonLd = jsonLdBlocks.map((block) =>
       <link rel="canonical" href={canonicalUrl} />
     )}
     <link rel="sitemap" type="application/xml" href={withBase('/sitemap.xml')} />
+    <link rel="manifest" href={withBase('/site.webmanifest')} />
     <link rel="icon" type="image/png" href={withBase('/favicon.png')} />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+    <meta name="application-name" content="FSPGpedia" />
+    <meta name="apple-mobile-web-app-title" content="FSPGpedia" />
     <meta property="og:site_name" content="FSPGpedia" />
     <meta property="og:locale" content="id_ID" />
     <meta property="og:type" content={ogType} />
@@ -93,7 +110,7 @@ const serializedJsonLd = jsonLdBlocks.map((block) =>
   <body class="min-h-screen bg-slate-50 text-slate-900 antialiased flex flex-col">
     <header class="border-b border-slate-200 bg-white">
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <a href={withBase('/')} class="flex items-center gap-2 group" aria-label="FSPGpedia — Beranda">
+        <a href={withBase('/')} class="flex items-center gap-2 group" aria-label="FSPGpedia">
           <img
             src={withBase('/images/fspgpedia-logo-horizontal.png')}
             alt="FSPGpedia"
