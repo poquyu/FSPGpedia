@@ -21,8 +21,8 @@ interface Props {
 const { year, categoryLabel, seriLabel, isSingleDivision, panduan } = Astro.props;
 const { category, tier, generalRules, driveUrl } = panduan;
 const sectionHeading = isSingleDivision
-  ? `Panduan Lomba — ${categoryLabel}`
-  : `Panduan Lomba — ${categoryLabel} (${seriLabel})`;
+  ? `Panduan lomba · ${categoryLabel}`
+  : `Panduan lomba · ${categoryLabel} (${seriLabel})`;
 ---
 
 <section
@@ -30,15 +30,15 @@ const sectionHeading = isSingleDivision
   aria-labelledby="heading-panduan"
   class="w-full min-w-0"
 >
-  <div class="w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+  <div class="w-full overflow-hidden rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7]">
     {/* Header */}
-    <div class="border-b border-slate-200 bg-slate-50/80 px-4 py-3.5 sm:px-5">
-      <div class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
+    <div class="border-b border-[#1f1b16]/10 bg-[#f7f4ee] px-5 py-4">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 id="heading-panduan" class="text-base font-bold text-slate-900">
+          <h2 id="heading-panduan" class="font-serif text-lg font-medium text-[#1f1b16]">
             {sectionHeading}
           </h2>
-          <p class="mt-0.5 text-xs leading-relaxed text-slate-600">
+          <p class="mt-1 text-xs leading-relaxed text-[#5e554a]">
             {category.summary}
           </p>
         </div>
@@ -46,36 +46,34 @@ const sectionHeading = isSingleDivision
           href={driveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex shrink-0 self-start sm:self-center items-center gap-1.5 rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-blue-800 hover:border-blue-300 hover:bg-blue-100 transition-colors"
+          class="inline-flex h-8 shrink-0 self-start sm:self-center items-center gap-2 rounded-lg border border-[#1f1b16]/12 bg-[#efe9df] px-3 text-xs font-medium text-[#1f1b16] transition-colors duration-150 hover:text-[#1d4ed8]"
         >
-          <svg class="h-3.5 w-3.5 shrink-0 text-blue-700" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-            <path
-              fill-rule="evenodd"
-              d="M4.5 2A1.5 1.5 0 003 3.5v13A1.5 1.5 0 004.5 18h11a1.5 1.5 0 001.5-1.5V7.621a1.5 1.5 0 00-.44-1.06l-4.12-4.122A1.5 1.5 0 0011.378 2H4.5zm2.25 8.5a.75.75 0 000 1.5h6.5a.75.75 0 000-1.5h-6.5zm0 3a.75.75 0 000 1.5h6.5a.75.75 0 000-1.5h-6.5z"
-              clip-rule="evenodd"
-            />
+          <svg class="h-4 w-4 shrink-0 text-[#5e554a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
           </svg>
-          <span>Buku Panduan FSPG {year}</span>
-          <span class="text-[10px] text-blue-600">↗</span>
+          <span>Buku Panduan {year}</span>
         </a>
       </div>
     </div>
 
-    <div class="divide-y divide-slate-100">
+    <div class="divide-y divide-[#1f1b16]/8">
       {/* Tier-Specific Highlight + Mandatory Song */}
       {(tier || category.mandatorySong) && (
-        <div class="grid grid-cols-1 gap-4 p-4 sm:p-5 md:grid-cols-12">
+        <div class="grid grid-cols-1 gap-4 p-5 md:grid-cols-12">
           {tier && (
             <div
               class:list={[
-                'rounded-lg border border-blue-200/80 bg-blue-50/40 p-3.5',
+                'rounded-xl border border-[#1f1b16]/8 bg-[#f7f4ee] p-4',
                 category.mandatorySong ? 'md:col-span-7' : 'md:col-span-12',
               ]}
             >
-              <h3 class="text-xs font-bold uppercase tracking-wider text-blue-900">
+              <h3 class="text-xs font-medium text-[#1f1b16]">
                 {tier.tierHighlightTitle}
               </h3>
-              <ul class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-700 list-disc pl-4">
+              <ul class="mt-2 space-y-2 text-xs leading-relaxed text-[#5e554a] list-disc pl-4">
                 {tier.tierRules.map((rule) => (
                   <li>{rule}</li>
                 ))}
@@ -86,43 +84,43 @@ const sectionHeading = isSingleDivision
           {category.mandatorySong && (
             <div
               class:list={[
-                'rounded-lg border border-slate-200 bg-slate-50/80 p-3.5',
+                'rounded-xl border border-[#1f1b16]/8 bg-[#f7f4ee] p-4',
                 tier ? 'md:col-span-5' : 'md:col-span-12',
               ]}
             >
-              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
-                Lagu Wajib
+              <h3 class="text-xs font-medium text-[#1f1b16]">
+                Lagu wajib
               </h3>
-              <dl class="mt-2 space-y-1 text-xs">
+              <dl class="mt-2 space-y-2 text-xs">
                 <div class="flex justify-between gap-2">
-                  <dt class="text-slate-500">Judul</dt>
-                  <dd class="font-semibold text-slate-900 text-right">
+                  <dt class="text-[#7b7266]">Judul</dt>
+                  <dd class="font-medium text-[#1f1b16] text-right">
                     {category.mandatorySong.title}
                   </dd>
                 </div>
                 <div class="flex justify-between gap-2">
-                  <dt class="text-slate-500">Komposer</dt>
-                  <dd class="font-medium text-slate-800 text-right">
+                  <dt class="text-[#7b7266]">Komposer</dt>
+                  <dd class="text-[#5e554a] text-right">
                     {category.mandatorySong.composer}
                   </dd>
                 </div>
                 {category.mandatorySong.key && (
                   <div class="flex justify-between gap-2">
-                    <dt class="text-slate-500">Nada Dasar</dt>
-                    <dd class="font-semibold text-slate-900 text-right">
+                    <dt class="text-[#7b7266]">Nada dasar</dt>
+                    <dd class="font-mono font-medium text-[#1f1b16] text-right">
                       {category.mandatorySong.key}
                     </dd>
                   </div>
                 )}
                 <div class="flex justify-between gap-2">
-                  <dt class="text-slate-500">Pemilik</dt>
-                  <dd class="font-medium text-slate-700 text-right">
+                  <dt class="text-[#7b7266]">Pemilik</dt>
+                  <dd class="text-[#5e554a] text-right">
                     {category.mandatorySong.owner}
                   </dd>
                 </div>
               </dl>
               {category.mandatorySong.note && (
-                <p class="mt-2 border-t border-slate-200/80 pt-2 text-[11px] leading-relaxed text-slate-600">
+                <p class="mt-3 border-t border-[#1f1b16]/8 pt-2 text-xs leading-relaxed text-[#5e554a]">
                   {category.mandatorySong.note}
                 </p>
               )}
@@ -132,13 +130,13 @@ const sectionHeading = isSingleDivision
       )}
 
       {/* Official Category Rule Sections */}
-      <div class="divide-y divide-slate-100">
+      <div class="divide-y divide-[#1f1b16]/8">
         {category.sections.map((sec) => (
-          <div class="px-4 py-4 sm:px-5">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800">
+          <div class="px-5 py-4">
+            <h3 class="text-xs font-medium text-[#1f1b16]">
               {sec.title}
             </h3>
-            <ul class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-600 list-disc pl-4 sm:text-[13px]">
+            <ul class="mt-2 space-y-2 text-xs leading-relaxed text-[#5e554a] list-disc pl-4 sm:text-sm">
               {sec.items.map((item) => (
                 <li>{item}</li>
               ))}
@@ -148,17 +146,17 @@ const sectionHeading = isSingleDivision
       </div>
 
       {/* Registration Fees & Official Prizes */}
-      <div class="grid grid-cols-1 gap-4 bg-slate-50/40 p-4 sm:p-5 md:grid-cols-2">
+      <div class="grid grid-cols-1 gap-4 bg-[#f7f4ee]/60 p-5 md:grid-cols-2">
         {/* Registration Fees */}
-        <div class="rounded-lg border border-slate-200 bg-white p-3.5">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
-            Biaya Pendaftaran
+        <div class="rounded-xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-4">
+          <h3 class="text-xs font-medium text-[#1f1b16]">
+            Biaya pendaftaran
           </h3>
-          <dl class="mt-2 divide-y divide-slate-100 text-xs">
+          <dl class="mt-2 divide-y divide-[#1f1b16]/8 text-xs">
             {category.registrationFees.map((fee) => (
-              <div class="flex items-center justify-between gap-2 py-1.5">
-                <dt class="text-slate-500">{fee.label}</dt>
-                <dd class="font-semibold text-slate-900 tabular-nums text-right">
+              <div class="flex items-center justify-between gap-2 py-2">
+                <dt class="text-[#5e554a]">{fee.label}</dt>
+                <dd class="font-mono font-medium text-[#1f1b16] tabular-nums text-right">
                   {fee.amount}
                 </dd>
               </div>
@@ -168,15 +166,15 @@ const sectionHeading = isSingleDivision
 
         {/* Prizes */}
         {tier && tier.prizes.length > 0 && (
-          <div class="rounded-lg border border-slate-200 bg-white p-3.5">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">
-              Hadiah Pemenang{isSingleDivision ? '' : ` (${seriLabel})`}
+          <div class="rounded-xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-4">
+            <h3 class="text-xs font-medium text-[#1f1b16]">
+              Hadiah pemenang{isSingleDivision ? '' : ` (${seriLabel})`}
             </h3>
-            <dl class="mt-2 divide-y divide-slate-100 text-xs">
+            <dl class="mt-2 divide-y divide-[#1f1b16]/8 text-xs">
               {tier.prizes.map((prize) => (
-                <div class="flex items-center justify-between gap-2 py-1.5">
-                  <dt class="font-semibold text-slate-700 shrink-0">{prize.rank}</dt>
-                  <dd class="font-medium text-slate-900 tabular-nums text-right">
+                <div class="flex items-center justify-between gap-2 py-2">
+                  <dt class="font-medium text-[#5e554a] shrink-0">{prize.rank}</dt>
+                  <dd class="font-mono font-medium text-[#1f1b16] tabular-nums text-right">
                     {prize.reward}
                   </dd>
                 </div>
@@ -188,27 +186,27 @@ const sectionHeading = isSingleDivision
 
       {/* Collapsible Ketentuan Umum FSPG */}
       <details class="group">
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-3 bg-slate-50/70 px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-700 hover:bg-slate-100/80 transition-colors sm:px-5">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-3 bg-[#f7f4ee] px-5 py-3 text-xs font-medium text-[#1f1b16] hover:bg-[#efe9df] transition-colors duration-150">
           <span>{generalRules.title}</span>
-          <span class="inline-flex items-center gap-1 rounded border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-semibold normal-case tracking-normal text-slate-600">
+          <span class="inline-flex items-center gap-1 rounded-md border border-[#1f1b16]/10 bg-[#fdfbf7] px-2 py-1 text-xs font-medium text-[#5e554a]">
             <span class="group-open:hidden">Lihat</span>
             <span class="hidden group-open:inline">Tutup</span>
             <svg
-              class="h-3.5 w-3.5 text-slate-400 transition-transform group-open:rotate-180"
-              viewBox="0 0 20 20"
-              fill="currentColor"
+              class="h-4 w-4 text-[#7b7266] transition-transform duration-150 group-open:rotate-180"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
               aria-hidden="true"
             >
-              <path
-                fill-rule="evenodd"
-                d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-                clip-rule="evenodd"
-              />
+              <polyline points="6 9 12 15 18 9" />
             </svg>
           </span>
         </summary>
-        <div class="border-t border-slate-100 px-4 py-4 sm:px-5">
-          <ul class="space-y-1.5 text-xs leading-relaxed text-slate-600 list-disc pl-4 sm:text-[13px]">
+        <div class="border-t border-[#1f1b16]/8 px-5 py-4">
+          <ul class="space-y-2 text-xs leading-relaxed text-[#5e554a] list-disc pl-4 sm:text-sm">
             {generalRules.items.map((item) => (
               <li>{item}</li>
             ))}

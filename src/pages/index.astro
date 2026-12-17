@@ -294,6 +294,8 @@ const competitionSearchItems: SearchCompetition[] = EDITIONS.flatMap((ed) =>
   })
 );
 
+const featuredLatest = editionCards[0];
+const heroTopLeaders = topTierLeaders.slice(0, 3);
 const searchPayload = {
   competitions: [...editionSearchItems, ...competitionSearchItems],
   jemaat: searchIndex,
@@ -304,94 +306,183 @@ const searchPayload = {
   title="FSPGpedia — Hasil Lomba, Profil Jemaat & Arsip FSPG GMIM (2019–2026)"
   description={`Arsip digital dan ensiklopedia hasil lomba, nilai akhir, panduan resmi, profil ${searchIndex.length} jemaat, dan FSPGpedia Score Festival Seni Pemuda Gereja (FSPG) GMIM 2019–2026.`}
 >
-  <!-- Hero Section -->
-  <section class="border-b border-slate-200 bg-white">
-    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
-      <div class="max-w-3xl">
-        <p class="text-xs font-semibold uppercase tracking-wider text-blue-700">
-          Syalom Sobat Obor!
-        </p>
-        <h1 class="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-          Selamat Datang di FSPGpedia
-        </h1>
-        <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-          Arsip digital hasil lomba, nilai akhir, jadwal tampil, panduan resmi, dan perolehan medali{' '}
-          <strong class="font-semibold text-slate-800">Festival Seni Pemuda Gereja (FSPG) GMIM</strong>.
-        </p>
+  {/* Hero Section: Asymmetric Almanac Frontispiece */}
+  <section class="border-b border-[#1f1b16]/10 bg-[#fdfbf7]">
+    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-16">
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        {/* Left: Editorial Headline & Instant Global Search */}
+        <div class="lg:col-span-7">
+          <p class="text-sm text-[#5e554a]">
+            Syalom Sobat Obor
+          </p>
+          <h1 class="mt-2 font-serif text-4xl font-normal tracking-[-0.02em] leading-[1.08] text-[#1f1b16] sm:text-5xl">
+            Arsip dan catatan hasil Festival Seni Pemuda Gereja GMIM
+          </h1>
+          <p class="mt-4 max-w-xl text-base leading-relaxed text-[#5e554a] sm:text-lg">
+            Rekap nilai akhir, jadwal tampil, panduan resmi, dan profil jemaat lintas edisi 2019 hingga 2026.
+          </p>
 
-        <!-- Quick Stats Strip -->
-        <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500">
-          <span>
-            <strong class="font-semibold text-slate-800 tabular-nums">{searchIndex.length}</strong> Jemaat Tercatat
-          </span>
-          <span aria-hidden="true" class="text-slate-300">•</span>
-          <span>
-            <strong class="font-semibold text-slate-800 tabular-nums">{totalWilayah}</strong> Wilayah GMIM
-          </span>
-          <span aria-hidden="true" class="text-slate-300">•</span>
-          <span>
-            <strong class="font-semibold text-slate-800 tabular-nums">{FEATURED_EDITIONS.length}</strong> Edisi Utama (2022–2026)
-          </span>
-          <span aria-hidden="true" class="text-slate-300">•</span>
-          <span>
-            <strong class="font-semibold text-slate-800 tabular-nums">{eventEntries.filter((e) => !e.data.is_partial).length}</strong> Seri Resmi Terdata
-          </span>
-        </div>
-      </div>
-
-      <!-- Global Live Search -->
-      <div class="mt-6 max-w-2xl" data-global-search-root>
-        <label for="global-jemaat-search" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-500">
-          Pencarian Cepat Edisi, Lomba, Jemaat &amp; Wilayah
-        </label>
-        <div class="relative">
-          <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
-            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path
-                fill-rule="evenodd"
-                d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z"
-                clip-rule="evenodd"
+          {/* Global Live Search */}
+          <div class="mt-6 max-w-2xl" data-global-search-root>
+            <label for="global-jemaat-search" class="sr-only">
+              Pencarian edisi, lomba, jemaat, dan wilayah
+            </label>
+            <div class="relative">
+              <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-[#7b7266]">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+              </div>
+              <input
+                id="global-jemaat-search"
+                type="search"
+                autocomplete="off"
+                placeholder="Cari jemaat, wilayah, atau lomba"
+                class="h-12 w-full rounded-lg border border-[#1f1b16]/15 bg-[#f7f4ee] pl-11 pr-14 text-sm text-[#1f1b16] placeholder:text-[#7b7266] transition-colors duration-150 focus:border-[#1d4ed8] focus:bg-[#fdfbf7] focus:outline-none sm:pr-20"
               />
-            </svg>
+              <kbd
+                aria-hidden="true"
+                id="global-search-keycap"
+                class="pointer-events-none absolute inset-y-0 right-3 my-auto hidden h-6 items-center rounded border border-[#1f1b16]/12 bg-[#fdfbf7] px-2 font-mono text-xs text-[#7b7266] sm:inline-flex"
+              >
+                /
+              </kbd>
+              <button
+                type="button"
+                id="global-search-clear"
+                class="hidden absolute inset-y-0 right-0 items-center pr-4 text-xs font-medium text-[#5e554a] hover:text-[#1f1b16]"
+              >
+                Hapus
+              </button>
+            </div>
+
+            <div
+              id="global-search-results"
+              class="hidden mt-2 overflow-hidden rounded-xl border border-[#1f1b16]/12 bg-[#fdfbf7] shadow-[0_8px_24px_rgba(31,27,22,0.08)]"
+            >
+              <div id="global-search-header" class="border-b border-[#1f1b16]/8 bg-[#f7f4ee] px-4 py-2 text-xs font-medium text-[#5e554a]"></div>
+              <ul id="global-search-list" class="max-h-80 divide-y divide-[#1f1b16]/8 overflow-y-auto"></ul>
+            </div>
           </div>
-          <input
-            id="global-jemaat-search"
-            type="search"
-            autocomplete="off"
-            placeholder="Cari tahun, lomba, jemaat, atau wilayah (contoh: FSPG 2025, Kawangkoan, CCPG, Logos)..."
-            class="w-full rounded-lg border border-slate-300 bg-slate-50 py-2.5 pl-10 pr-14 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20"
-          />
-          <button
-            type="button"
-            id="global-search-clear"
-            class="hidden absolute inset-y-0 right-0 items-center pr-3 text-xs font-medium text-slate-400 hover:text-slate-700"
-          >
-            Hapus
-          </button>
+
+          {/* Quiet Mono Archive Snapshot */}
+          <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-[#5e554a] tabular-nums">
+            <span>
+              <strong class="font-medium text-[#1f1b16]">{searchIndex.length}</strong> jemaat
+            </span>
+            <span aria-hidden="true" class="text-[#1f1b16]/20">·</span>
+            <span>
+              <strong class="font-medium text-[#1f1b16]">{totalWilayah}</strong> wilayah
+            </span>
+            <span aria-hidden="true" class="text-[#1f1b16]/20">·</span>
+            <span>
+              <strong class="font-medium text-[#1f1b16]">{FEATURED_EDITIONS.length}</strong> edisi utama
+            </span>
+            <span aria-hidden="true" class="text-[#1f1b16]/20">·</span>
+            <span>
+              <strong class="font-medium text-[#1f1b16]">{eventEntries.filter((e) => !e.data.is_partial).length}</strong> seri resmi
+            </span>
+          </div>
         </div>
 
-        <div
-          id="global-search-results"
-          class="hidden mt-2 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-md"
-        >
-          <div id="global-search-header" class="border-b border-slate-100 bg-slate-50 px-3.5 py-2 text-xs font-medium text-slate-500"></div>
-          <ul id="global-search-list" class="max-h-80 divide-y divide-slate-100 overflow-y-auto"></ul>
+        {/* Right: 2026 Frontispiece & Top-3 Sinode Snapshot */}
+        <div class="lg:col-span-5">
+          <div class="overflow-hidden rounded-2xl border border-[#1f1b16]/10 border-t-2 border-t-[#d97706] bg-[#f7f4ee]">
+            <div class="flex items-center gap-5 border-b border-[#1f1b16]/10 bg-[#f2ede3] p-5">
+              {
+                featuredLatest?.meta.logoPath && (
+                  <img
+                    src={withBase(featuredLatest.meta.logoPath)}
+                    alt={featuredLatest.meta.logoAlt ?? 'Logo Resmi FSPG 2026'}
+                    width="96"
+                    height="128"
+                    loading="eager"
+                    class="h-24 w-auto shrink-0 object-contain"
+                  />
+                )
+              }
+              <div class="min-w-0">
+                <p class="font-mono text-xs text-[#5e554a]">
+                  FSPG 2026 · {featuredLatest?.meta.locationBadge}
+                </p>
+                <p class="mt-1 font-serif text-lg font-medium leading-snug text-[#1f1b16]">
+                  “{featuredLatest?.meta.theme}”
+                </p>
+                <p class="mt-1 text-xs text-[#7b7266]">
+                  {featuredLatest?.meta.competitionDates.split('(')[0].trim()}
+                </p>
+              </div>
+            </div>
+
+            <div class="p-5">
+              <div class="flex items-center justify-between gap-2 text-xs text-[#7b7266]">
+                <span class="font-medium text-[#5e554a]">Peringkat teratas sementara</span>
+                <span class="font-mono">2019–{tierSummary.latestYear}</span>
+              </div>
+
+              <ul class="mt-3 divide-y divide-[#1f1b16]/8 rounded-xl border border-[#1f1b16]/8 bg-[#fdfbf7]">
+                {
+                  heroTopLeaders.map((row, idx) => (
+                    <li>
+                      <a
+                        href={getJemaatHref(row.id)}
+                        class:list={[
+                          'flex items-center justify-between gap-3 px-3 py-3 text-xs transition-colors duration-150 hover:bg-[#efe9df]/60',
+                          idx === 0 && 'border-l-2 border-l-[#d97706]',
+                        ]}
+                      >
+                        <div class="flex min-w-0 items-center gap-3">
+                          <span class="w-5 shrink-0 font-mono text-xs font-medium text-[#5e554a] tabular-nums">
+                            #{row.sinodeRank}
+                          </span>
+                          <div class="min-w-0">
+                            <div class="truncate font-medium text-[#1f1b16]">{row.name}</div>
+                            <div class="truncate text-xs text-[#7b7266]">Wilayah {row.wilayah}</div>
+                          </div>
+                        </div>
+                        <span class="shrink-0 font-mono text-xs font-medium text-[#1f1b16] tabular-nums">
+                          {formatPoints(row.activePoints)}
+                        </span>
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+
+              <div class="mt-4 flex flex-wrap items-center gap-3">
+                <a
+                  href={withBase('/2026')}
+                  class="inline-flex h-10 items-center gap-2 rounded-lg bg-[#1f1b16] px-4 text-xs font-medium text-[#fdfbf7] transition-colors duration-150 hover:bg-[#1d4ed8]"
+                >
+                  <span>Buka FSPG 2026</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a
+                  href={withBase('/peringkat')}
+                  class="inline-flex h-10 items-center rounded-lg border border-[#1f1b16]/12 bg-[#fdfbf7] px-4 text-xs font-medium text-[#1f1b16] transition-colors duration-150 hover:bg-[#efe9df]"
+                >
+                  Lihat peringkat
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Main Portal Content -->
-  <div class="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6">
-    <!-- 1. Archive Editions Showcase Cards (2022–2026) -->
+  {/* Main Portal Content */}
+  <div class="mx-auto max-w-7xl space-y-12 px-4 py-8 sm:px-6 sm:py-12">
+    {/* 1. Archive Editions Showcase Cards (2022–2026) */}
     <section id="edisi-arsip" aria-labelledby="heading-edisi">
       <div class="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 id="heading-edisi" class="text-lg font-bold tracking-tight text-slate-900">
-            Edisi Arsip FSPG (2022–2026)
+          <h2 id="heading-edisi" class="font-serif text-2xl font-medium tracking-tight text-[#1f1b16]">
+            Edisi arsip FSPG (2022–2026)
           </h2>
-          <p class="text-xs text-slate-500">
-            Pilih tahun penyelenggaraan untuk melihat profil edisi, tema, logo resmi, dan seluruh kategori lomba.
+          <p class="mt-1 text-xs text-[#5e554a]">
+            Pilih tahun penyelenggaraan untuk melihat profil edisi, tema, logo resmi, dan seluruh kategori lomba
           </p>
         </div>
       </div>
@@ -402,20 +493,16 @@ const searchPayload = {
             <a
               href={ed.href}
               class:list={[
-                'group relative flex flex-col overflow-hidden rounded-xl border bg-white shadow-xs transition-all hover:border-blue-300 hover:shadow-md',
-                ed.isLatest ? 'border-slate-300 ring-1 ring-slate-200/70' : 'border-slate-200',
+                'group relative flex flex-col overflow-hidden rounded-2xl border bg-[#fdfbf7] transition-colors duration-150 hover:border-[#1d4ed8]/40',
+                ed.isLatest
+                  ? 'border-[#1f1b16]/15 border-t-2 border-t-[#d97706]'
+                  : 'border-[#1f1b16]/10',
               ]}
             >
-              {ed.isLatest && (
-                <span class="absolute right-2.5 top-2.5 z-10 rounded-full bg-slate-900 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">
-                  Edisi Terbaru
-                </span>
-              )}
-
-              <!-- Logo Band -->
+              {/* Logo Band */}
               <div
                 class:list={[
-                  'flex h-40 items-center justify-center border-b border-slate-100 bg-gradient-to-b p-4',
+                  'flex h-40 items-center justify-center border-b border-[#1f1b16]/8 p-5',
                   ed.meta.accent.logoBg,
                 ]}
               >
@@ -427,19 +514,19 @@ const searchPayload = {
                       width={ed.meta.logoWidth ?? 160}
                       height={ed.meta.logoHeight ?? 160}
                       loading={ed.isLatest ? 'eager' : 'lazy'}
-                      class="max-h-32 w-auto max-w-full object-contain transition-transform duration-200 group-hover:scale-105"
+                      class="max-h-28 w-auto max-w-full object-contain"
                     />
                   ) : (
                     <div
                       class:list={[
-                        'flex h-24 w-32 flex-col items-center justify-center rounded-xl bg-gradient-to-br px-3 text-center text-white shadow-sm',
+                        'flex h-24 w-32 flex-col items-center justify-center rounded-xl px-3 text-center text-[#fdfbf7]',
                         ed.meta.accent.crestBg,
                       ]}
                     >
-                      <span class="text-[9px] font-bold uppercase tracking-[0.18em] text-white/80">
+                      <span class="text-xs font-medium text-[#efe9df]/80">
                         FSPG GMIM
                       </span>
-                      <span class="mt-0.5 text-3xl font-black leading-none tracking-tight tabular-nums">
+                      <span class="mt-1 font-mono text-2xl font-medium leading-none tabular-nums">
                         {ed.year}
                       </span>
                     </div>
@@ -447,16 +534,16 @@ const searchPayload = {
                 }
               </div>
 
-              <!-- Edition Card Body -->
+              {/* Edition Card Body */}
               <div class="flex flex-1 flex-col justify-between p-4">
                 <div>
                   <div class="flex items-center justify-between gap-2">
-                    <span class="text-base font-bold text-slate-900 group-hover:text-blue-700 tabular-nums transition-colors">
+                    <span class="font-mono text-base font-medium text-[#1f1b16] group-hover:text-[#1d4ed8] tabular-nums transition-colors duration-150">
                       FSPG {ed.year}
                     </span>
                     <span
                       class:list={[
-                        'rounded border px-1.5 py-0.5 text-[10px] font-semibold',
+                        'rounded border px-2 py-0.5 text-xs font-medium',
                         ed.meta.accent.badge,
                       ]}
                     >
@@ -464,19 +551,19 @@ const searchPayload = {
                     </span>
                   </div>
 
-                  <p class:list={['mt-1.5 text-xs font-semibold leading-snug line-clamp-2', ed.meta.accent.themeText]}>
+                  <p class:list={['mt-2 text-xs font-medium leading-snug line-clamp-2', ed.meta.accent.themeText]}>
                     “{ed.meta.theme}”
                   </p>
-                  <p class="mt-1 text-[11px] text-slate-500">
+                  <p class="mt-1 text-xs text-[#7b7266]">
                     {ed.meta.competitionDates.split('(')[0].trim()}
                   </p>
                 </div>
 
-                <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] font-semibold text-slate-600">
-                  <span class="tabular-nums">
-                    {ed.catCount} Kategori · {ed.eventCount} Seri
+                <div class="mt-4 flex items-center justify-between border-t border-[#1f1b16]/8 pt-3 text-xs text-[#5e554a]">
+                  <span class="font-mono tabular-nums">
+                    {ed.catCount} kategori · {ed.eventCount} seri
                   </span>
-                  <span class="text-blue-700 group-hover:translate-x-0.5 transition-transform">
+                  <span class="font-medium text-[#1d4ed8]">
                     Buka →
                   </span>
                 </div>
@@ -487,17 +574,17 @@ const searchPayload = {
       </div>
 
       {otherEditionCards.length > 0 && (
-        <div class="mt-4 rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
+        <div class="mt-4 rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-4">
           <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600 shrink-0">
-              Edisi Lainnya
+            <h3 class="text-xs font-medium text-[#5e554a] shrink-0">
+              Edisi lainnya
             </h3>
 
-            <div class="flex flex-wrap items-center gap-2.5">
+            <div class="flex flex-wrap items-center gap-3">
               {otherEditionCards.map((ed) => (
                 <a
                   href={ed.href}
-                  class="group flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50/80 px-3 py-2 hover:border-blue-300 hover:bg-blue-50/40 transition-colors"
+                  class="group flex items-center gap-3 rounded-xl border border-[#1f1b16]/10 bg-[#f7f4ee] px-3 py-2 transition-colors duration-150 hover:border-[#1d4ed8]/40 hover:bg-[#efe9df]"
                 >
                   {ed.meta.logoPath ? (
                     <img
@@ -511,7 +598,7 @@ const searchPayload = {
                   ) : (
                     <div
                       class:list={[
-                        'flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-gradient-to-br text-[11px] font-black tracking-tight text-white shadow-xs',
+                        'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-medium text-[#fdfbf7]',
                         ed.meta.accent.crestBg,
                       ]}
                     >
@@ -519,11 +606,11 @@ const searchPayload = {
                     </div>
                   )}
                   <div class="min-w-0">
-                    <div class="text-xs font-bold text-slate-900 group-hover:text-blue-700 tabular-nums">
+                    <div class="font-mono text-xs font-medium text-[#1f1b16] group-hover:text-[#1d4ed8] transition-colors duration-150">
                       FSPG {ed.year} · {ed.meta.locationBadge.split('·')[0].trim()}
                     </div>
-                    <div class="text-[11px] text-slate-500 tabular-nums">
-                      {ed.catCount} Kategori · Buka →
+                    <div class="text-xs text-[#7b7266] tabular-nums">
+                      {ed.catCount} kategori · Buka →
                     </div>
                   </div>
                 </a>
@@ -534,59 +621,59 @@ const searchPayload = {
       )}
     </section>
 
-    <!-- 2. Cross-Year Category Directory -->
+    {/* 2. Cross-Year Category Directory */}
     <section aria-labelledby="heading-kategori-lintas-tahun">
       <div class="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 id="heading-kategori-lintas-tahun" class="text-lg font-bold tracking-tight text-slate-900">
-            Jelajahi Berdasarkan Kategori Lomba
+          <h2 id="heading-kategori-lintas-tahun" class="font-serif text-2xl font-medium tracking-tight text-[#1f1b16]">
+            Jelajahi berdasarkan kategori lomba
           </h2>
-          <p class="text-xs text-slate-500">
-            Akses langsung tiap cabang lomba lintas edisi FSPG 2022–2026.
+          <p class="mt-1 text-xs text-[#5e554a]">
+            Akses langsung tiap cabang lomba lintas edisi FSPG 2022 hingga 2026
           </p>
         </div>
-        <span class="text-xs font-medium text-slate-500 tabular-nums">
-          {crossYearCategories.length} Kategori Lomba
+        <span class="font-mono text-xs text-[#7b7266] tabular-nums">
+          {crossYearCategories.length} kategori
         </span>
       </div>
 
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {
           crossYearCategories.map((cat) => (
-            <div class="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-xs hover:border-slate-300 transition-colors">
+            <div class="flex flex-col justify-between rounded-xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-5 transition-colors duration-150 hover:border-[#1f1b16]/20">
               <div>
                 <div class="flex items-start justify-between gap-2">
-                  <h3 class="text-base font-bold text-slate-900">
-                    <a href={cat.primaryHref} class="hover:text-blue-700 transition-colors">
+                  <h3 class="text-base font-medium text-[#1f1b16]">
+                    <a href={cat.primaryHref} class="hover:text-[#1d4ed8] transition-colors duration-150">
                       {cat.label}
                     </a>
                   </h3>
                   {cat.divisionSummary && (
-                    <span class="shrink-0 rounded bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
+                    <span class="shrink-0 rounded bg-[#efe9df] px-2 py-0.5 text-xs font-medium text-[#5e554a]">
                       {cat.divisionSummary}
                     </span>
                   )}
                 </div>
                 {cat.description && (
-                  <p class="mt-1 text-xs leading-relaxed text-slate-500 line-clamp-2">
+                  <p class="mt-2 text-xs leading-relaxed text-[#5e554a] line-clamp-2">
                     {cat.description}
                   </p>
                 )}
               </div>
 
-              <div class="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-3">
-                <span class="mr-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                  Edisi:
+              <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-[#1f1b16]/8 pt-3">
+                <span class="mr-1 text-xs text-[#7b7266]">
+                  Edisi
                 </span>
                 {
                   cat.yearLinks.map((yl) => (
                     <a
                       href={yl.href}
                       class:list={[
-                        'inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-semibold tabular-nums transition-colors',
+                        'inline-flex items-center rounded-md border px-2 py-1 font-mono text-xs font-medium tabular-nums transition-colors duration-150',
                         yl.hasData
-                          ? 'border-slate-200 bg-slate-50 text-slate-800 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700'
-                          : 'border-dashed border-slate-200 bg-white text-slate-400 hover:border-slate-300 hover:text-slate-600',
+                          ? 'border-[#1f1b16]/10 bg-[#f7f4ee] text-[#1f1b16] hover:border-[#1d4ed8]/40 hover:bg-[#efe9df] hover:text-[#1d4ed8]'
+                          : 'border-dashed border-[#1f1b16]/12 bg-transparent text-[#7b7266] hover:text-[#5e554a]',
                       ]}
                       title={
                         yl.hasData
@@ -605,62 +692,62 @@ const searchPayload = {
       </div>
     </section>
 
-    <!-- 3. FSPGpedia Score & Peringkat Jemaat (2022–2026) -->
+    {/* 3. FSPGpedia Score & Peringkat Jemaat */}
     <section aria-labelledby="heading-fspgpedia-score">
       <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h2 id="heading-fspgpedia-score" class="text-lg font-bold tracking-tight text-slate-900">
+            <h2 id="heading-fspgpedia-score" class="font-serif text-2xl font-medium tracking-tight text-[#1f1b16]">
               Peringkat &amp; FSPGpedia Score (2019–{tierSummary.latestYear})
             </h2>
-            <span class="rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-800">
+            <span class="rounded border border-[#1f1b16]/10 bg-[#efe9df] px-2 py-0.5 font-mono text-xs text-[#5e554a]">
               Top 10 Sinode
             </span>
           </div>
-          <p class="mt-0.5 text-xs text-slate-500">
-            Indeks pencapaian historis dari {tierSummary.totalScored} jemaat terdata berdasarkan peringkat, bobot cabang lomba, seri, dan edisi terbaru.
+          <p class="mt-1 text-xs text-[#5e554a]">
+            Skor indeks berdasarkan pencapaian lomba dari {tierSummary.totalScored} jemaat terdata
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
           <a
             href={withBase('/peringkat')}
-            class="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700 transition-colors"
+            class="inline-flex h-9 items-center gap-2 rounded-lg bg-[#1f1b16] px-4 text-xs font-medium text-[#fdfbf7] transition-colors duration-150 hover:bg-[#1d4ed8]"
           >
-            <span>Lihat Semua Peringkat</span>
+            <span>Lihat semua peringkat</span>
             <span aria-hidden="true">→</span>
           </a>
           <a
             href={withBase('/jemaat')}
-            class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:bg-blue-50/50 hover:text-blue-800 transition-colors"
+            class="inline-flex h-9 items-center rounded-lg border border-[#1f1b16]/12 bg-[#fdfbf7] px-4 text-xs font-medium text-[#1f1b16] transition-colors duration-150 hover:bg-[#efe9df]"
           >
-            <span>Direktori {tierSummary.totalCongregations} Jemaat</span>
+            <span>Direktori {tierSummary.totalCongregations} jemaat</span>
           </a>
         </div>
       </div>
 
-      <!-- Compact Tier Summary Strip -->
-      <div class="mb-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+      {/* Compact Tier Summary Strip */}
+      <div class="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {
           tierOrder.map((code) => {
             const meta = TIER_META[code];
             return (
               <a
                 href={withBase('/peringkat')}
-                class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 shadow-xs hover:border-blue-300 hover:bg-blue-50/30 transition-colors"
+                class="group flex items-center justify-between rounded-xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-4 transition-colors duration-150 hover:border-[#1d4ed8]/40"
               >
                 <div class="min-w-0">
                   <span
                     class:list={[
-                      'inline-flex min-w-7 items-center justify-center rounded border px-2 py-0.5 text-[11px] font-extrabold',
+                      'inline-flex min-w-7 items-center justify-center rounded border px-2 py-0.5 font-mono text-xs font-medium',
                       meta.badgeClass,
                     ]}
                   >
                     {meta.label}
                   </span>
-                  <div class="mt-1 truncate text-[11px] text-slate-500">{meta.descriptor}</div>
+                  <div class="mt-2 truncate text-xs text-[#5e554a]">{meta.descriptor}</div>
                 </div>
-                <span class="text-lg font-bold text-slate-900 tabular-nums group-hover:text-blue-700 transition-colors">
+                <span class="font-mono text-2xl font-medium text-[#1f1b16] tabular-nums group-hover:text-[#1d4ed8] transition-colors duration-150">
                   {tierSummary.tierCounts[code]}
                 </span>
               </a>
@@ -669,77 +756,82 @@ const searchPayload = {
         }
       </div>
 
-      <!-- Top 10 FSPGpedia Score Standings Table -->
-      <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+      {/* Top 10 FSPGpedia Score Standings Ledger */}
+      <div class="overflow-hidden rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7]">
         <div class="overflow-x-auto">
-          <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
-            <thead class="bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+          <table class="min-w-full divide-y divide-[#1f1b16]/10 text-left text-sm">
+            <thead class="bg-[#f7f4ee] text-xs font-medium text-[#5e554a]">
               <tr>
-                <th scope="col" class="w-12 px-4 py-3 text-center">#</th>
+                <th scope="col" class="w-12 px-4 py-3 text-center">No</th>
                 <th scope="col" class="px-4 py-3">Jemaat</th>
                 <th scope="col" class="w-20 px-3 py-3 text-center">Skor</th>
-                <th scope="col" class="w-28 px-3 py-3 text-center">Podium (1/2/3)</th>
-                <th scope="col" class="w-28 px-4 py-3 text-right">Poin Aktif</th>
-                <th scope="col" class="hidden w-28 px-4 py-3 text-right sm:table-cell">Poin Total</th>
+                <th scope="col" class="w-32 px-3 py-3 text-center">Podium (1/2/3)</th>
+                <th scope="col" class="w-28 px-4 py-3 text-right">Poin aktif</th>
+                <th scope="col" class="hidden w-28 px-4 py-3 text-right sm:table-cell">Poin total</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100">
+            <tbody class="divide-y divide-[#1f1b16]/8">
               {
                 topTierLeaders.map((row, idx) => {
                   const meta = TIER_META[row.tier];
                   return (
-                    <tr class="hover:bg-slate-50/70 transition-colors">
-                      <td class="px-4 py-3.5 text-center font-bold tabular-nums text-slate-500">
+                    <tr
+                      class:list={[
+                        'hover:bg-[#f7f4ee]/70 transition-colors duration-150',
+                        idx === 0 && 'border-l-2 border-l-[#d97706]',
+                      ]}
+                    >
+                      <td class="px-4 py-3 text-center font-mono tabular-nums text-[#5e554a]">
                         <span
                           class:list={[
-                            'inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold',
+                            'inline-flex h-6 w-6 items-center justify-center rounded text-xs font-medium',
                             idx === 0
-                              ? 'bg-amber-100 text-amber-900 ring-1 ring-amber-300'
+                              ? 'bg-amber-100/90 text-amber-950 border border-amber-600/30'
                               : idx === 1
-                                ? 'bg-slate-200 text-slate-800'
+                                ? 'bg-[#efe9df] text-[#1f1b16] border border-[#1f1b16]/15'
                                 : idx === 2
-                                  ? 'bg-orange-100 text-orange-900'
-                                  : 'text-slate-500',
+                                  ? 'bg-orange-100/80 text-orange-950 border border-orange-600/25'
+                                  : 'text-[#5e554a]',
                           ]}
                         >
                           {row.sinodeRank}
                         </span>
                       </td>
-                      <td class="px-4 py-3.5">
+                      <td class="px-4 py-3">
                         <a
                           href={getJemaatHref(row.id)}
-                          class="font-semibold text-slate-900 hover:text-blue-700 hover:underline transition-colors"
+                          class="font-medium text-[#1f1b16] hover:text-[#1d4ed8] hover:underline transition-colors duration-150"
                         >
                           {row.name}
                         </a>
-                        <div class="text-xs text-slate-500">
+                        <div class="mt-0.5 text-xs text-[#7b7266]">
                           Wilayah {row.wilayah} ·{' '}
-                          <span class="tabular-nums">
+                          <span class="font-mono tabular-nums">
                             {row.totalAppearances} penampilan · {row.editionsParticipated.length} edisi
                           </span>
                         </div>
                       </td>
-                      <td class="px-3 py-3.5 text-center">
+                      <td class="px-3 py-3 text-center">
                         <span
                           class:list={[
-                            'inline-flex min-w-7 items-center justify-center rounded border px-2 py-0.5 text-[11px] font-extrabold',
+                            'inline-flex min-w-7 items-center justify-center rounded border px-2 py-0.5 font-mono text-xs font-medium',
                             meta.badgeClass,
                           ]}
                         >
                           {meta.label}
                         </span>
                       </td>
-                      <td class="px-3 py-3.5 text-center text-xs tabular-nums text-slate-700">
-                        <span class="font-bold text-amber-800">{row.podiums.juara1}</span>
-                        <span class="mx-0.5 text-slate-300">/</span>
-                        <span class="font-semibold text-slate-700">{row.podiums.juara2}</span>
-                        <span class="mx-0.5 text-slate-300">/</span>
-                        <span class="font-semibold text-orange-800">{row.podiums.juara3}</span>
+                      <td class="px-3 py-3 text-center font-mono text-xs tabular-nums text-[#5e554a]">
+                        <span class="font-medium text-amber-900">{row.podiums.juara1}</span>
+                        <span class="mx-1 text-[#1f1b16]/25">/</span>
+                        <span>{row.podiums.juara2}</span>
+                        <span class="mx-1 text-[#1f1b16]/25">/</span>
+                        <span class="text-orange-900">{row.podiums.juara3}</span>
                       </td>
-                      <td class="px-4 py-3.5 text-right font-extrabold text-slate-900 tabular-nums">
+                      <td class="px-4 py-3 text-right font-mono font-medium text-[#1f1b16] tabular-nums">
                         {formatPoints(row.activePoints)}
                       </td>
-                      <td class="hidden px-4 py-3.5 text-right text-xs font-semibold text-slate-500 tabular-nums sm:table-cell">
+                      <td class="hidden px-4 py-3 text-right font-mono text-xs text-[#5e554a] tabular-nums sm:table-cell">
                         {formatPoints(row.allTimePoints)}
                       </td>
                     </tr>
@@ -749,13 +841,13 @@ const searchPayload = {
             </tbody>
           </table>
         </div>
-        <div class="flex flex-col items-start justify-between gap-2 border-t border-slate-100 bg-slate-50/70 px-4 py-3 text-xs sm:flex-row sm:items-center">
-          <p class="text-[11px] text-slate-500">
-            FSPGpedia Score adalah indeks pencapaian historis independen, bukan penetapan Seri resmi oleh KPPS GMIM.
+        <div class="flex flex-col items-start justify-between gap-2 border-t border-[#1f1b16]/8 bg-[#f7f4ee] px-4 py-3 text-xs sm:flex-row sm:items-center">
+          <p class="text-xs text-[#5e554a]">
+            FSPGpedia Score adalah skor indeks berdasarkan pencapaian lomba terarsip, bukan penetapan Seri resmi oleh KPPS GMIM.
           </p>
           <a
             href={withBase('/peringkat')}
-            class="shrink-0 font-semibold text-blue-700 hover:underline"
+            class="shrink-0 font-medium text-[#1d4ed8] hover:underline"
           >
             Buka klasemen lengkap ({tierSummary.totalScored} jemaat) →
           </a>
@@ -763,35 +855,35 @@ const searchPayload = {
       </div>
     </section>
 
-    <!-- 4. Ringkasan Tentang FSPGpedia & Catatan -->
+    {/* 4. Ringkasan Tentang FSPGpedia & Catatan */}
     <section aria-labelledby="heading-tentang-fspgpedia" class="space-y-4">
       <div>
-        <h2 id="heading-tentang-fspgpedia" class="text-lg font-bold tracking-tight text-slate-900">
+        <h2 id="heading-tentang-fspgpedia" class="font-serif text-2xl font-medium tracking-tight text-[#1f1b16]">
           Tentang FSPGpedia
         </h2>
-        <p class="text-xs text-slate-500">
-          Gambaran singkat mengenai cakupan arsip, sumber data, dan pembaruan informasi.
+        <p class="mt-1 text-xs text-[#5e554a]">
+          Gambaran singkat mengenai cakupan arsip, sumber data, dan pembaruan informasi
         </p>
       </div>
 
-      <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
-        <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-          <h3 class="text-sm font-bold text-slate-900">Cakupan Arsip</h3>
-          <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
-            Menghimpun rekap hasil lomba, perolehan medali, lokasi kegiatan, tautan dokumentasi, serta panduan resmi Festival Seni Pemuda Gereja (FSPG) GMIM lintas edisi (2022–2026).
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div class="rounded-xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-5">
+          <h3 class="text-sm font-medium text-[#1f1b16]">Cakupan arsip</h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#5e554a]">
+            Menghimpun rekap hasil lomba, perolehan medali, lokasi kegiatan, tautan dokumentasi, serta panduan resmi Festival Seni Pemuda Gereja (FSPG) GMIM lintas edisi (2019–2026).
           </p>
         </div>
 
-        <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-          <h3 class="text-sm font-bold text-slate-900">Sumber Data</h3>
-          <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+        <div class="rounded-xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-5">
+          <h3 class="text-sm font-medium text-[#1f1b16]">Sumber data</h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#5e554a]">
             Disusun berdasarkan buku panduan resmi, rekapan nilai lomba, serta publikasi hasil dari panitia pelaksana dan Komisi Pelayanan Pemuda Sinode (KPPS) GMIM pada tiap tahun penyelenggaraan.
           </p>
         </div>
 
-        <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-xs">
-          <h3 class="text-sm font-bold text-slate-900">Pembaruan &amp; Koreksi</h3>
-          <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+        <div class="rounded-xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-5">
+          <h3 class="text-sm font-medium text-[#1f1b16]">Pembaruan dan koreksi</h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#5e554a]">
             Arsip diperbarui secara bertahap seiring tersedianya hasil resmi. Masukan, tambahan dokumentasi, maupun koreksi data dari jemaat, panitia, dan KPPS GMIM sangat diterima.
           </p>
         </div>
@@ -813,6 +905,7 @@ const searchPayload = {
       // Global live search
       const dataEl = document.getElementById('fspg-search-index');
       const input = document.getElementById('global-jemaat-search');
+      const keycap = document.getElementById('global-search-keycap');
       const clearBtn = document.getElementById('global-search-clear');
       const panel = document.getElementById('global-search-results');
       const header = document.getElementById('global-search-header');
@@ -834,6 +927,10 @@ const searchPayload = {
         const tokens = query.split(/\s+/).filter(Boolean);
         clearBtn.classList.toggle('hidden', query.length === 0);
         clearBtn.classList.toggle('flex', query.length > 0);
+        if (keycap) {
+          keycap.classList.toggle('sm:inline-flex', query.length === 0);
+          keycap.classList.toggle('hidden', query.length > 0);
+        }
 
         if (tokens.length === 0) {
           panel.classList.add('hidden');
@@ -869,7 +966,7 @@ const searchPayload = {
 
         if (totalMatches === 0) {
           const emptyLi = document.createElement('li');
-          emptyLi.className = 'px-4 py-4 text-xs text-slate-500';
+          emptyLi.className = 'px-4 py-4 text-xs text-[#5e554a]';
           emptyLi.textContent =
             'Coba kata kunci seperti edisi (FSPG 2025, Kawangkoan), lomba (CCPG, Big Choir), jemaat (Logos, Petra), atau wilayah (Tomohon, Manado).';
           list.appendChild(emptyLi);
@@ -881,7 +978,7 @@ const searchPayload = {
           const link = document.createElement('a');
           link.href = comp.url;
           link.className =
-            'flex flex-col gap-1.5 px-4 py-3 hover:bg-blue-50/50 transition-colors sm:flex-row sm:items-center sm:justify-between';
+            'flex flex-col gap-2 px-4 py-3 hover:bg-[#efe9df]/60 transition-colors duration-150 sm:flex-row sm:items-center sm:justify-between';
 
           const left = document.createElement('div');
           left.className = 'min-w-0';
@@ -892,21 +989,21 @@ const searchPayload = {
           const typePill = document.createElement('span');
           typePill.className =
             comp.kind === 'Edisi'
-              ? 'shrink-0 rounded border border-purple-200 bg-purple-50 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-purple-700'
-              : 'shrink-0 rounded border border-blue-200 bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-blue-700';
+              ? 'shrink-0 rounded border border-amber-700/20 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-900'
+              : 'shrink-0 rounded border border-[#1f1b16]/12 bg-[#efe9df] px-2 py-0.5 text-xs font-medium text-[#5e554a]';
           typePill.textContent = comp.kind || 'Lomba';
 
           const titleEl = document.createElement('span');
           titleEl.className = comp.hasData
-            ? 'text-sm font-semibold text-slate-900'
-            : 'text-sm font-semibold text-slate-500';
+            ? 'text-sm font-medium text-[#1f1b16]'
+            : 'text-sm font-medium text-[#7b7266]';
           titleEl.textContent = comp.title;
 
           topRow.appendChild(typePill);
           topRow.appendChild(titleEl);
 
           const subEl = document.createElement('div');
-          subEl.className = 'mt-0.5 text-xs text-slate-500';
+          subEl.className = 'mt-1 text-xs text-[#7b7266]';
           subEl.textContent = comp.subtitle;
 
           left.appendChild(topRow);
@@ -916,7 +1013,7 @@ const searchPayload = {
           if (comp.badge) {
             const badgeEl = document.createElement('span');
             badgeEl.className =
-              'shrink-0 self-start rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-700 tabular-nums sm:self-center';
+              'shrink-0 self-start rounded border border-[#1f1b16]/10 bg-[#f7f4ee] px-2 py-0.5 font-mono text-xs font-medium text-[#5e554a] tabular-nums sm:self-center';
             badgeEl.textContent = comp.badge;
             link.appendChild(badgeEl);
           }
@@ -927,7 +1024,7 @@ const searchPayload = {
 
         for (const item of jemaatMatches.slice(0, 12)) {
           const li = document.createElement('li');
-          li.className = 'px-4 py-3 hover:bg-blue-50/40 transition-colors';
+          li.className = 'px-4 py-3 hover:bg-[#efe9df]/50 transition-colors duration-150';
 
           const wrapper = document.createElement('div');
           wrapper.className =
@@ -941,24 +1038,24 @@ const searchPayload = {
 
           const nameEl = document.createElement('div');
           nameEl.className =
-            'text-sm font-semibold text-slate-900 group-hover:text-blue-700';
+            'text-sm font-medium text-[#1f1b16] group-hover:text-[#1d4ed8]';
           nameEl.textContent = item.name;
 
           const wilayahEl = document.createElement('div');
-          wilayahEl.className = 'text-xs text-slate-500';
+          wilayahEl.className = 'text-xs text-[#7b7266]';
           wilayahEl.textContent = `Wilayah ${item.wilayah}`;
 
           leftLink.appendChild(nameEl);
           leftLink.appendChild(wilayahEl);
 
           const right = document.createElement('div');
-          right.className = 'flex flex-wrap items-center gap-1.5';
+          right.className = 'flex flex-wrap items-center gap-2';
 
           for (const app of item.appearances.slice(0, 4)) {
             const appLink = document.createElement('a');
             appLink.href = app.url;
             appLink.className =
-              'inline-flex items-center gap-1.5 rounded border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-medium text-slate-700 hover:border-blue-300 hover:bg-blue-50 transition-colors';
+              'inline-flex items-center gap-2 rounded border border-[#1f1b16]/10 bg-[#f7f4ee] px-2 py-1 text-xs text-[#5e554a] hover:border-[#1d4ed8]/40 hover:bg-[#efe9df] hover:text-[#1d4ed8] transition-colors duration-150';
 
             const catText = document.createElement('span');
             catText.textContent = app.seriLabel
@@ -969,7 +1066,7 @@ const searchPayload = {
             if (app.badgeText) {
               const badge = document.createElement('span');
               badge.className =
-                'rounded border border-amber-200 bg-amber-50 px-1.5 py-0.25 text-[10px] font-semibold text-amber-800 tabular-nums';
+                'rounded border border-amber-700/20 bg-amber-50 px-1.5 py-0.5 font-mono text-xs font-medium text-amber-900 tabular-nums';
               badge.textContent = app.badgeText;
               appLink.appendChild(badge);
             }
@@ -983,6 +1080,17 @@ const searchPayload = {
           list.appendChild(li);
         }
       }
+
+      document.addEventListener('keydown', (e) => {
+        if (
+          e.key === '/' &&
+          document.activeElement !== input &&
+          !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')
+        ) {
+          e.preventDefault();
+          input.focus();
+        }
+      });
 
       input.addEventListener('input', (e) => {
         renderResults(e.target.value);

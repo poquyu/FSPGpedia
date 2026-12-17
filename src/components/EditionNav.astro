@@ -31,29 +31,29 @@ const currentTier = getTierMetaForCategory(activeCategory, activeSeriSlug, year)
 const isSingleDivision = currentTiers.length <= 1;
 ---
 
-<section class="border-b border-slate-200 bg-white">
+<section class="border-b border-[#1f1b16]/10 bg-[#fdfbf7]">
   <div class="mx-auto max-w-7xl px-4 pt-3 sm:px-6">
-    <!-- Breadcrumb -->
-    <nav aria-label="Breadcrumb" class="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
-      <a href={withBase('/')} class="hover:text-blue-700 hover:underline">Beranda</a>
-      <span aria-hidden="true" class="text-slate-300">/</span>
-      <a href={withBase(`/${year}`)} class="hover:text-blue-700 hover:underline">FSPG {year}</a>
-      <span aria-hidden="true" class="text-slate-300">/</span>
+    {/* Breadcrumb */}
+    <nav aria-label="Breadcrumb" class="mb-3 flex flex-wrap items-center gap-2 text-xs text-[#7b7266]">
+      <a href={withBase('/')} class="hover:text-[#1d4ed8] hover:underline transition-colors duration-150">Beranda</a>
+      <span aria-hidden="true" class="text-[#1f1b16]/25">/</span>
+      <a href={withBase(`/${year}`)} class="font-mono hover:text-[#1d4ed8] hover:underline transition-colors duration-150">FSPG {year}</a>
+      <span aria-hidden="true" class="text-[#1f1b16]/25">/</span>
       {
         isSingleDivision ? (
-          <span class="font-semibold text-slate-800">
+          <span class="font-medium text-[#1f1b16]">
             {currentCategory?.label ?? activeCategory}
           </span>
         ) : (
           <>
             <a
               href={resolveCategoryTierHref(year, activeCategory)}
-              class="hover:text-blue-700 hover:underline"
+              class="hover:text-[#1d4ed8] hover:underline transition-colors duration-150"
             >
               {currentCategory?.label ?? activeCategory}
             </a>
-            <span aria-hidden="true" class="text-slate-300">/</span>
-            <span class="font-semibold text-slate-800">
+            <span aria-hidden="true" class="text-[#1f1b16]/25">/</span>
+            <span class="font-medium text-[#1f1b16]">
               {currentTier?.label ?? activeSeriSlug}
             </span>
           </>
@@ -61,8 +61,8 @@ const isSingleDivision = currentTiers.length <= 1;
       }
     </nav>
 
-    <!-- Row 1: All Competition Switcher Tabs -->
-    <div class="border-b border-slate-200">
+    {/* Row 1: All Competition Switcher Tabs */}
+    <div class="border-b border-[#1f1b16]/8">
       <div
         class="flex min-w-0 items-center gap-1 overflow-x-auto whitespace-nowrap pb-px"
         role="tablist"
@@ -78,12 +78,12 @@ const isSingleDivision = currentTiers.length <= 1;
                 role="tab"
                 aria-selected={isActive ? 'true' : 'false'}
                 class:list={[
-                  'inline-flex shrink-0 items-center border-b-2 px-3 py-2.5 text-sm font-medium transition-colors',
+                  'inline-flex shrink-0 items-center border-b-2 px-3 py-3 text-sm font-medium transition-colors duration-150',
                   isActive
-                    ? 'border-blue-600 text-blue-700 bg-blue-50/50 rounded-t-md'
+                    ? 'border-[#1d4ed8] text-[#1f1b16]'
                     : isPopulated
-                      ? 'border-transparent text-slate-700 hover:border-slate-300 hover:text-slate-900'
-                      : 'border-transparent text-slate-400 hover:border-slate-200 hover:text-slate-600',
+                      ? 'border-transparent text-[#5e554a] hover:border-[#1f1b16]/20 hover:text-[#1f1b16]'
+                      : 'border-transparent text-[#7b7266]/70 hover:border-[#1f1b16]/12 hover:text-[#5e554a]',
                 ]}
               >
                 <span>{cat.label}</span>
@@ -94,16 +94,16 @@ const isSingleDivision = currentTiers.length <= 1;
       </div>
     </div>
 
-    <!-- Row 2: Seri / Division Switcher Tabs (only shown when category has multiple divisions) -->
+    {/* Row 2: Seri / Division Switcher Tabs */}
     {
       !isSingleDivision && (
         <div
-          class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap py-2.5"
+          class="flex items-center gap-2 overflow-x-auto whitespace-nowrap py-3"
           role="tablist"
           aria-label="Pembagian Kategori"
         >
-          <span class="mr-1 shrink-0 text-xs font-semibold uppercase tracking-wider text-slate-400">
-            {currentCategory?.divisionLabel ?? 'Seri'}:
+          <span class="mr-1 shrink-0 text-xs font-medium text-[#7b7266]">
+            {currentCategory?.divisionLabel ?? 'Seri'}
           </span>
           {
             currentTiers.map((tier) => {
@@ -115,12 +115,12 @@ const isSingleDivision = currentTiers.length <= 1;
                   role="tab"
                   aria-selected={isActive ? 'true' : 'false'}
                   class:list={[
-                    'inline-flex shrink-0 items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors',
+                    'inline-flex h-8 shrink-0 items-center rounded-lg border px-3 text-xs font-medium transition-colors duration-150',
                     isActive
-                      ? 'border-slate-900 bg-slate-900 text-white shadow-xs'
+                      ? 'border-[#1f1b16] bg-[#1f1b16] text-[#fdfbf7]'
                       : hasData
-                        ? 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-slate-100'
-                        : 'border-slate-200 bg-slate-100/70 text-slate-400 hover:text-slate-600',
+                        ? 'border-[#1f1b16]/10 bg-[#f7f4ee] text-[#5e554a] hover:bg-[#efe9df] hover:text-[#1f1b16]'
+                        : 'border-[#1f1b16]/8 bg-transparent text-[#7b7266] hover:text-[#5e554a]',
                   ]}
                 >
                   <span>{tier.label}</span>

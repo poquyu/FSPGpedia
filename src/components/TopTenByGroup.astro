@@ -10,29 +10,19 @@ interface Props {
 
 const { results, scoreUnit, limit = 10 } = Astro.props;
 
-const groups: { key: 'Putra' | 'Putri'; title: string; accent: string; pill: string }[] = [
-  {
-    key: 'Putra',
-    title: '10 Besar Putra',
-    accent: 'border-t-blue-500',
-    pill: 'border-blue-200 bg-blue-50 text-blue-800',
-  },
-  {
-    key: 'Putri',
-    title: '10 Besar Putri',
-    accent: 'border-t-pink-500',
-    pill: 'border-pink-200 bg-pink-50 text-pink-800',
-  },
+const groups: { key: 'Putra' | 'Putri'; title: string }[] = [
+  { key: 'Putra', title: '10 Besar Putra' },
+  { key: 'Putri', title: '10 Besar Putri' },
 ];
 
 const rankTone = (rank: number | null) =>
   rank === 1
-    ? 'bg-amber-100 text-amber-900'
+    ? 'bg-amber-100/90 text-amber-950 border border-amber-600/30'
     : rank === 2
-      ? 'bg-slate-200 text-slate-800'
+      ? 'bg-[#efe9df] text-[#1f1b16] border border-[#1f1b16]/15'
       : rank === 3
-        ? 'bg-orange-100 text-orange-900'
-        : 'text-slate-700';
+        ? 'bg-orange-100/80 text-orange-950 border border-orange-600/25'
+        : 'text-[#5e554a]';
 
 const grouped = groups.map((g) => {
   const rows = results
@@ -46,27 +36,17 @@ const grouped = groups.map((g) => {
 <section id="sepuluh-besar" aria-labelledby="heading-sepuluh-besar" class="w-full min-w-0">
   <h2
     id="heading-sepuluh-besar"
-    class="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-500"
+    class="mb-3 font-serif text-lg font-medium text-[#1f1b16]"
   >
     10 Besar Youth Singer
   </h2>
   <div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
     {
       grouped.map((g) => (
-        <div
-          class:list={[
-            'w-full min-w-0 overflow-hidden rounded-xl border border-slate-200 border-t-4 bg-white shadow-xs',
-            g.accent,
-          ]}
-        >
-          <div class="flex items-center justify-between gap-2 border-b border-slate-200 bg-slate-50/70 px-4 py-3">
-            <h3 class="text-sm font-bold text-slate-900">{g.title}</h3>
-            <span
-              class:list={[
-                'rounded border px-2 py-0.5 text-[11px] font-semibold tabular-nums',
-                g.pill,
-              ]}
-            >
+        <div class="w-full min-w-0 overflow-hidden rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7]">
+          <div class="flex items-center justify-between gap-2 border-b border-[#1f1b16]/10 bg-[#f7f4ee] px-4 py-3">
+            <h3 class="text-sm font-medium text-[#1f1b16]">{g.title}</h3>
+            <span class="font-mono text-xs text-[#7b7266] tabular-nums">
               {g.rows.length > 0 ? `${g.rows.length} peserta` : 'Belum tersedia'}
             </span>
           </div>
@@ -75,36 +55,41 @@ const grouped = groups.map((g) => {
             <div class="w-full overflow-x-auto">
               <table class="w-full min-w-[420px] border-collapse text-left text-xs sm:text-sm">
                 <thead>
-                  <tr class="border-b border-slate-200 bg-slate-100/80 text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                    <th scope="col" class="w-14 px-3 py-2.5 text-center">#</th>
-                    <th scope="col" class="px-3 py-2.5">Peserta / Jemaat</th>
-                    <th scope="col" class="w-24 px-3 py-2.5 text-right">Nilai</th>
+                  <tr class="border-b border-[#1f1b16]/10 bg-[#f7f4ee]/60 text-xs font-medium text-[#5e554a]">
+                    <th scope="col" class="w-14 px-3 py-3 text-center">No</th>
+                    <th scope="col" class="px-3 py-3">Peserta dan jemaat</th>
+                    <th scope="col" class="w-24 px-3 py-3 text-right">Nilai</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100">
+                <tbody class="divide-y divide-[#1f1b16]/8">
                   {g.rows.map((row) => (
-                    <tr class="hover:bg-slate-50 transition-colors">
-                      <td class="px-3 py-2.5 text-center font-bold tabular-nums">
+                    <tr
+                      class:list={[
+                        'hover:bg-[#f7f4ee]/70 transition-colors duration-150',
+                        row.rank === 1 && 'border-l-2 border-l-[#d97706]',
+                      ]}
+                    >
+                      <td class="px-3 py-3 text-center font-mono tabular-nums">
                         <span
                           class:list={[
-                            'inline-flex h-6 min-w-6 items-center justify-center rounded px-1.5 text-xs',
+                            'inline-flex h-6 min-w-6 items-center justify-center rounded px-2 text-xs font-medium',
                             rankTone(row.rank),
                           ]}
                         >
                           {row.rank}
                         </span>
                       </td>
-                      <td class="px-3 py-2.5">
+                      <td class="px-3 py-3">
                         {row.peserta && (
-                          <div class="font-semibold text-slate-900">{row.peserta}</div>
+                          <div class="font-medium text-[#1f1b16]">{row.peserta}</div>
                         )}
-                        <div class="flex flex-wrap items-center gap-1.5">
+                        <div class="flex flex-wrap items-center gap-2">
                           {isLinkableJemaat(row.jemaat_id) ? (
                             <a
                               href={getJemaatHref(row.jemaat_id)}
                               class:list={[
-                                'hover:text-blue-700 hover:underline transition-colors',
-                                row.peserta ? 'text-xs text-slate-600' : 'font-semibold text-slate-900',
+                                'hover:text-[#1d4ed8] hover:underline transition-colors duration-150',
+                                row.peserta ? 'text-xs text-[#5e554a]' : 'font-medium text-[#1f1b16]',
                               ]}
                             >
                               {row.jemaat_name}
@@ -112,26 +97,26 @@ const grouped = groups.map((g) => {
                           ) : (
                             <span
                               class:list={[
-                                row.peserta ? 'text-xs text-slate-600' : 'font-semibold text-slate-900',
+                                row.peserta ? 'text-xs text-[#5e554a]' : 'font-medium text-[#1f1b16]',
                               ]}
                             >
                               {row.jemaat_name}
                             </span>
                           )}
                           {row.team && (
-                            <span class="inline-flex items-center rounded border border-slate-200 bg-slate-100 px-1.5 py-0.25 text-[10px] font-bold text-slate-600">
+                            <span class="inline-flex items-center rounded border border-[#1f1b16]/10 bg-[#efe9df] px-1.5 py-0.5 text-xs font-medium text-[#5e554a]">
                               Tim {row.team}
                             </span>
                           )}
                         </div>
-                        <div class="text-[11px] text-slate-500">Wilayah {row.wilayah}</div>
+                        <div class="text-xs text-[#7b7266]">Wilayah {row.wilayah}</div>
                       </td>
-                      <td class="px-3 py-2.5 text-right tabular-nums">
-                        <div class="font-bold text-slate-900">
+                      <td class="px-3 py-3 text-right font-mono tabular-nums">
+                        <div class="font-medium text-[#1f1b16]">
                           {formatScore(row.score, scoreUnit)}
                         </div>
                         {row.prelim_score !== undefined && (
-                          <div class="text-[10px] text-slate-400">
+                          <div class="text-xs text-[#7b7266]">
                             Penyisihan {formatScore(row.prelim_score, scoreUnit)}
                           </div>
                         )}
@@ -142,8 +127,8 @@ const grouped = groups.map((g) => {
               </table>
             </div>
           ) : (
-            <div class="px-4 py-8 text-center text-xs text-slate-500">
-              Data {g.title} belum tersedia.
+            <div class="px-4 py-8 text-center text-xs text-[#7b7266]">
+              Data {g.title} belum tersedia
             </div>
           )}
         </div>

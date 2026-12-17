@@ -102,32 +102,43 @@ const serializedJsonLd = jsonLdBlocks.map((block) =>
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={resolvedOgImageAlt} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+      rel="stylesheet"
+    />
     <title>{title}</title>
     {serializedJsonLd.map((schema) => (
       <script type="application/ld+json" set:html={schema} />
     ))}
   </head>
-  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased flex flex-col">
-    <header class="border-b border-slate-200 bg-white">
-      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <a href={withBase('/')} class="flex items-center gap-2 group" aria-label="FSPGpedia">
+  <body class="min-h-screen bg-[#f7f4ee] text-[#1f1b16] antialiased flex flex-col">
+    <header class="border-t-2 border-[#d97706] border-b border-[#1f1b16]/10 bg-[#fdfbf7]">
+      <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+        <a
+          href={withBase('/')}
+          class="flex items-center gap-2 rounded-lg transition-opacity duration-150 hover:opacity-85"
+          aria-label="FSPGpedia"
+        >
           <img
             src={withBase('/images/fspgpedia-logo-horizontal.png')}
             alt="FSPGpedia"
             width="128"
             height="40"
-            class="h-8 w-auto sm:h-9 transition-opacity group-hover:opacity-85"
+            class="h-8 w-auto sm:h-9"
           />
         </a>
 
-        <nav class="flex items-center gap-1 overflow-x-auto whitespace-nowrap text-xs sm:gap-1.5 sm:text-sm" aria-label="Navigasi Utama">
+        {/* Desktop Navigation */}
+        <nav class="hidden md:flex items-center gap-1 text-sm" aria-label="Navigasi Utama">
           <a
             href={withBase('/')}
             class:list={[
-              'rounded-md px-2.5 py-1.5 font-medium transition-colors',
+              'rounded-lg px-3 py-1.5 font-medium transition-colors duration-150',
               pathname === '/'
-                ? 'bg-slate-100 text-slate-900 font-semibold'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+                ? 'bg-[#efe9df] text-[#1f1b16]'
+                : 'text-[#5e554a] hover:bg-[#efe9df]/70 hover:text-[#1f1b16]',
             ]}
           >
             Beranda
@@ -135,10 +146,10 @@ const serializedJsonLd = jsonLdBlocks.map((block) =>
           <a
             href={withBase('/jemaat')}
             class:list={[
-              'rounded-md px-2.5 py-1.5 font-medium transition-colors',
+              'rounded-lg px-3 py-1.5 font-medium transition-colors duration-150',
               pathname === '/jemaat' || pathname.startsWith('/jemaat/')
-                ? 'bg-slate-100 text-slate-900 font-semibold'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+                ? 'bg-[#efe9df] text-[#1f1b16]'
+                : 'text-[#5e554a] hover:bg-[#efe9df]/70 hover:text-[#1f1b16]',
             ]}
           >
             Jemaat
@@ -146,15 +157,15 @@ const serializedJsonLd = jsonLdBlocks.map((block) =>
           <a
             href={withBase('/peringkat')}
             class:list={[
-              'rounded-md px-2.5 py-1.5 font-medium transition-colors',
+              'rounded-lg px-3 py-1.5 font-medium transition-colors duration-150',
               pathname === '/peringkat'
-                ? 'bg-slate-100 text-slate-900 font-semibold'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+                ? 'bg-[#efe9df] text-[#1f1b16]'
+                : 'text-[#5e554a] hover:bg-[#efe9df]/70 hover:text-[#1f1b16]',
             ]}
           >
             Peringkat
           </a>
-          <span aria-hidden="true" class="mx-0.5 hidden h-4 w-px bg-slate-200 sm:inline-block" />
+          <span aria-hidden="true" class="mx-2 h-4 w-px bg-[#1f1b16]/12" />
           {
             FEATURED_EDITIONS.map((ed) => {
               const yearPath = `/${ed.year}`;
@@ -163,10 +174,10 @@ const serializedJsonLd = jsonLdBlocks.map((block) =>
                 <a
                   href={withBase(yearPath)}
                   class:list={[
-                    'rounded-md px-2 py-1.5 font-medium tabular-nums transition-colors sm:px-2.5',
+                    'rounded-lg px-2.5 py-1.5 font-mono text-[13px] font-medium tabular-nums transition-colors duration-150',
                     isActive
-                      ? 'bg-slate-900 text-white font-semibold'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
+                      ? 'bg-[#1f1b16] text-[#fdfbf7]'
+                      : 'text-[#5e554a] hover:bg-[#efe9df]/70 hover:text-[#1f1b16]',
                   ]}
                 >
                   {ed.year}
@@ -175,15 +186,120 @@ const serializedJsonLd = jsonLdBlocks.map((block) =>
             })
           }
         </nav>
+
+        {/* Mobile Menu Button */}
+        <button
+          type="button"
+          id="mobile-nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          class="inline-flex md:hidden items-center gap-2 rounded-lg border border-[#1f1b16]/12 bg-[#efe9df]/70 px-3 py-1.5 text-sm font-medium text-[#1f1b16] transition-colors duration-150 hover:bg-[#efe9df]"
+        >
+          <svg
+            id="mobile-nav-icon-open"
+            class="h-4 w-4 text-[#5e554a]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg
+            id="mobile-nav-icon-close"
+            class="hidden h-4 w-4 text-[#5e554a]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6l-12 12" />
+          </svg>
+          <span>Menu</span>
+        </button>
       </div>
+
+      {/* Mobile Navigation Drawer */}
+      <nav
+        id="mobile-nav"
+        aria-label="Navigasi Mobile"
+        class="hidden md:hidden border-t border-[#1f1b16]/10 bg-[#fdfbf7] px-4 py-4"
+      >
+        <div class="space-y-1">
+          <a
+            href={withBase('/')}
+            class:list={[
+              'flex h-10 items-center rounded-lg px-3 text-sm font-medium transition-colors duration-150',
+              pathname === '/'
+                ? 'bg-[#efe9df] text-[#1f1b16]'
+                : 'text-[#5e554a] hover:bg-[#efe9df]/70 hover:text-[#1f1b16]',
+            ]}
+          >
+            Beranda
+          </a>
+          <a
+            href={withBase('/jemaat')}
+            class:list={[
+              'flex h-10 items-center rounded-lg px-3 text-sm font-medium transition-colors duration-150',
+              pathname === '/jemaat' || pathname.startsWith('/jemaat/')
+                ? 'bg-[#efe9df] text-[#1f1b16]'
+                : 'text-[#5e554a] hover:bg-[#efe9df]/70 hover:text-[#1f1b16]',
+            ]}
+          >
+            Jemaat
+          </a>
+          <a
+            href={withBase('/peringkat')}
+            class:list={[
+              'flex h-10 items-center rounded-lg px-3 text-sm font-medium transition-colors duration-150',
+              pathname === '/peringkat'
+                ? 'bg-[#efe9df] text-[#1f1b16]'
+                : 'text-[#5e554a] hover:bg-[#efe9df]/70 hover:text-[#1f1b16]',
+            ]}
+          >
+            Peringkat
+          </a>
+        </div>
+
+        <div class="mt-4 border-t border-[#1f1b16]/8 pt-4">
+          <p class="mb-2 px-1 text-xs font-medium text-[#7b7266]">Edisi utama</p>
+          <div class="grid grid-cols-5 gap-2">
+            {
+              FEATURED_EDITIONS.map((ed) => {
+                const yearPath = `/${ed.year}`;
+                const isActive = pathname === yearPath || pathname.startsWith(`${yearPath}/`);
+                return (
+                  <a
+                    href={withBase(yearPath)}
+                    class:list={[
+                      'flex h-9 items-center justify-center rounded-lg font-mono text-xs font-medium tabular-nums transition-colors duration-150',
+                      isActive
+                        ? 'bg-[#1f1b16] text-[#fdfbf7]'
+                        : 'border border-[#1f1b16]/10 bg-[#f7f4ee] text-[#5e554a] hover:bg-[#efe9df] hover:text-[#1f1b16]',
+                    ]}
+                  >
+                    {ed.year}
+                  </a>
+                );
+              })
+            }
+          </div>
+        </div>
+      </nav>
     </header>
 
     <main class="flex-1">
       <slot />
     </main>
 
-    <footer class="mt-12 border-t border-slate-200 bg-white">
-      <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <footer class="mt-16 border-t border-[#1f1b16]/10 bg-[#fdfbf7]">
+      <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 text-xs text-[#7b7266] sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p class="flex items-center gap-2">
           <img
             src={withBase('/images/fspgpedia-icon.png')}
@@ -194,37 +310,37 @@ const serializedJsonLd = jsonLdBlocks.map((block) =>
             aria-hidden="true"
           />
           <span>
-            <strong class="font-semibold text-slate-700">FSPGpedia</strong> — Festival Seni Pemuda Gereja (FSPG) GMIM.
+            <strong class="font-medium text-[#1f1b16]">FSPGpedia</strong> · Festival Seni Pemuda Gereja (FSPG) GMIM
           </span>
         </p>
 
         <div class="flex flex-col gap-1 sm:items-end">
           <p>
             Dikelola oleh{' '}
-            <strong class="font-semibold text-slate-700">William Jeremy Gigir</strong>
+            <strong class="font-medium text-[#1f1b16]">William Jeremy Gigir</strong>
           </p>
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
             <a
               href="https://www.instagram.com/williammjeremy/"
               target="_blank"
               rel="noopener noreferrer"
-              class="text-slate-600 hover:text-pink-700 hover:underline transition-colors"
+              class="text-[#5e554a] hover:text-[#1d4ed8] hover:underline transition-colors duration-150"
             >
               @williammjeremy
             </a>
-            <span aria-hidden="true" class="text-slate-300">·</span>
+            <span aria-hidden="true" class="text-[#1f1b16]/20">·</span>
             <a
               href="mailto:wiliamjeremy8912@gmail.com"
-              class="text-slate-600 hover:text-blue-700 hover:underline transition-colors"
+              class="text-[#5e554a] hover:text-[#1d4ed8] hover:underline transition-colors duration-150"
             >
               wiliamjeremy8912@gmail.com
             </a>
-            <span aria-hidden="true" class="text-slate-300">·</span>
+            <span aria-hidden="true" class="text-[#1f1b16]/20">·</span>
             <a
               href="https://wa.me/6285298306196"
               target="_blank"
               rel="noopener noreferrer"
-              class="text-slate-600 hover:text-emerald-700 hover:underline transition-colors tabular-nums"
+              class="font-mono text-[#5e554a] hover:text-[#1d4ed8] hover:underline transition-colors duration-150 tabular-nums"
             >
               0852-9830-6196
             </a>
@@ -232,5 +348,25 @@ const serializedJsonLd = jsonLdBlocks.map((block) =>
         </div>
       </div>
     </footer>
+
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById('mobile-nav-toggle');
+        var drawer = document.getElementById('mobile-nav');
+        var openIcon = document.getElementById('mobile-nav-icon-open');
+        var closeIcon = document.getElementById('mobile-nav-icon-close');
+        if (!btn || !drawer) return;
+
+        btn.addEventListener('click', function () {
+          var isHidden = drawer.classList.contains('hidden');
+          drawer.classList.toggle('hidden', !isHidden);
+          btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+          if (openIcon && closeIcon) {
+            openIcon.classList.toggle('hidden', isHidden);
+            closeIcon.classList.toggle('hidden', !isHidden);
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

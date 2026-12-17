@@ -84,17 +84,17 @@ const pageDescription = `${descriptionParts.join(' ')}.`;
 const hasPelatihColumn = profile.appearances.some((a) => Boolean(a.pelatih));
 
 const rankBadgeTone = (rank: number | null) => {
-  if (rank === 1) return 'border-amber-300 bg-amber-100 text-amber-950';
-  if (rank === 2) return 'border-slate-300 bg-slate-200 text-slate-900';
-  if (rank === 3) return 'border-orange-300 bg-orange-100 text-orange-950';
-  return 'border-slate-200 bg-slate-50 text-slate-700';
+  if (rank === 1) return 'border-amber-600/30 bg-amber-100/80 text-amber-950';
+  if (rank === 2) return 'border-[#1f1b16]/15 bg-[#efe9df] text-[#1f1b16]';
+  if (rank === 3) return 'border-orange-600/25 bg-orange-100/70 text-orange-950';
+  return 'border-[#1f1b16]/10 bg-[#f7f4ee] text-[#5e554a]';
 };
 
 const predicateBadgeTone = (predicate: string | null) => {
-  if (predicate === 'Emas') return 'border-amber-200 bg-amber-50 text-amber-900';
-  if (predicate === 'Perak') return 'border-slate-300 bg-slate-100 text-slate-700';
-  if (predicate === 'Perunggu') return 'border-orange-200 bg-orange-50 text-orange-900';
-  return 'border-slate-200 bg-slate-50 text-slate-600';
+  if (predicate === 'Emas') return 'border-amber-600/25 bg-amber-50 text-amber-950';
+  if (predicate === 'Perak') return 'border-[#1f1b16]/15 bg-[#efe9df] text-[#1f1b16]';
+  if (predicate === 'Perunggu') return 'border-orange-600/25 bg-orange-50 text-orange-950';
+  return 'border-[#1f1b16]/10 bg-[#f7f4ee] text-[#5e554a]';
 };
 const breadcrumbJsonLd = buildBreadcrumbJsonLd(
   [
@@ -112,20 +112,20 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd(
   ogType="article"
   jsonLd={breadcrumbJsonLd}
 >
-  <!-- Breadcrumb Band -->
-  <section class="border-b border-slate-200 bg-white">
+  {/* Breadcrumb Band */}
+  <section class="border-b border-[#1f1b16]/10 bg-[#fdfbf7]">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-6">
-      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
-        <a href={withBase('/')} class="hover:text-blue-700 hover:underline">Beranda</a>
-        <span aria-hidden="true" class="text-slate-300">/</span>
-        <a href={withBase('/jemaat')} class="hover:text-blue-700 hover:underline">Jemaat</a>
-        <span aria-hidden="true" class="text-slate-300">/</span>
-        <span class="font-semibold text-slate-800">{profile.name}</span>
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-[#7b7266]">
+        <a href={withBase('/')} class="hover:text-[#1d4ed8] hover:underline transition-colors duration-150">Beranda</a>
+        <span aria-hidden="true" class="text-[#1f1b16]/25">/</span>
+        <a href={withBase('/jemaat')} class="hover:text-[#1d4ed8] hover:underline transition-colors duration-150">Jemaat</a>
+        <span aria-hidden="true" class="text-[#1f1b16]/25">/</span>
+        <span class="font-medium text-[#1f1b16]">{profile.name}</span>
       </nav>
 
       <a
         href={wilayahFilterHref}
-        class="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 transition-colors"
+        class="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#1f1b16]/10 bg-[#f7f4ee] px-3 text-xs font-medium text-[#5e554a] hover:bg-[#efe9df] hover:text-[#1d4ed8] transition-colors duration-150"
       >
         <span>Wilayah {profile.wilayah}</span>
         <span aria-hidden="true">→</span>
@@ -133,126 +133,126 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd(
     </div>
   </section>
 
-  <!-- Main Encyclopedia Page -->
-  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
-    <!-- Page Title Header -->
-    <header class="mb-6 border-b border-slate-200 pb-4">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="inline-flex items-center rounded bg-slate-900 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">
-          Profil Jemaat
-        </span>
+  {/* Main Encyclopedia Page */}
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    {/* Page Title Header */}
+    <header class="mb-6 border-b border-[#1f1b16]/10 pb-5">
+      <div class="flex flex-wrap items-center gap-2 text-xs text-[#5e554a]">
+        <span class="font-medium text-[#1f1b16]">Profil jemaat</span>
+        <span aria-hidden="true" class="text-[#1f1b16]/25">·</span>
         <a
           href={wilayahFilterHref}
-          class="inline-flex items-center rounded border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-800 hover:bg-blue-100 transition-colors"
+          class="text-[#1d4ed8] hover:underline"
         >
           Wilayah {profile.wilayah}
         </a>
         {
           profile.kabupatenKota && (
-            <span class="inline-flex items-center rounded border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
-              {profile.kabupatenKota}
-            </span>
+            <>
+              <span aria-hidden="true" class="text-[#1f1b16]/25">·</span>
+              <span>{profile.kabupatenKota}</span>
+            </>
           )
         }
       </div>
-      <h1 class="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+      <h1 class="mt-2 font-serif text-3xl font-normal tracking-tight text-[#1f1b16] sm:text-4xl">
         {profile.name}
       </h1>
       {
         bioEntry?.data.summary && (
-          <p class="mt-1.5 max-w-3xl text-xs leading-relaxed text-slate-600 sm:text-sm">
+          <p class="mt-2 max-w-3xl text-sm leading-relaxed text-[#5e554a]">
             {bioEntry.data.summary}
           </p>
         )
       }
     </header>
 
-    <!-- Two-Column Encyclopedia Layout: Infobox top on mobile, right sidebar on desktop -->
+    {/* Two-Column Encyclopedia Layout */}
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-      <!-- Right-Hand Wiki Infobox Column -->
-      <div class="order-1 space-y-2.5 lg:order-2 lg:col-span-4">
+      {/* Right-Hand Wiki Infobox Column */}
+      <div class="order-1 space-y-3 lg:order-2 lg:col-span-4">
         <aside
           aria-label="Ringkasan Profil Jemaat"
-          class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs"
+          class="overflow-hidden rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7]"
         >
-          <div class="border-b border-slate-200 bg-slate-900 px-4 py-3 text-white">
-            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-300">
-              Informasi Jemaat GMIM
+          <div class="border-b border-[#1f1b16]/10 bg-[#1f1b16] px-4 py-4 text-[#fdfbf7]">
+            <p class="text-xs text-[#efe9df]/70">
+              Informasi jemaat GMIM
             </p>
-            <h2 class="mt-0.5 text-base font-bold leading-snug text-white">
+            <h2 class="mt-1 font-serif text-lg font-medium leading-snug text-[#fdfbf7]">
               {profile.name}
             </h2>
           </div>
 
-          <!-- Dedicated FSPGpedia Score & Points Section -->
-          <div class="border-b border-slate-200 bg-slate-50/80 px-4 py-3.5">
+          {/* Dedicated FSPGpedia Score & Points Section */}
+          <div class="border-b border-[#1f1b16]/10 bg-[#f7f4ee] px-4 py-4">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <span class="text-xs font-medium text-[#5e554a]">
                 FSPGpedia Score
               </span>
               <a
                 href={withBase('/peringkat')}
-                class="text-[11px] font-semibold text-blue-700 hover:underline"
+                class="text-xs font-medium text-[#1d4ed8] hover:underline"
               >
-                Lihat Peringkat →
+                Lihat peringkat →
               </a>
             </div>
 
-            <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 <span
                   class:list={[
-                    'inline-flex min-w-8 items-center justify-center rounded-md border px-2.5 py-1 text-xs font-extrabold tracking-wide',
+                    'inline-flex min-w-8 items-center justify-center rounded border px-2 py-1 font-mono text-xs font-medium',
                     tierMeta.badgeClass,
                   ]}
                 >
                   {tierRating.tierLabel}
                 </span>
-                <span class="text-xs font-medium text-slate-600">
+                <span class="text-xs font-medium text-[#5e554a]">
                   {tierRating.tierDescriptor}
                 </span>
               </div>
             </div>
 
-            <p class="mt-2 text-xs text-slate-600 tabular-nums">
+            <p class="mt-2 text-xs text-[#5e554a] tabular-nums">
               {tierRating.sinodeRank !== null ? (
                 <>
                   Peringkat Sinode:{' '}
-                  <strong class="font-bold text-slate-900">
+                  <strong class="font-mono font-medium text-[#1f1b16]">
                     #{tierRating.sinodeRank}
                   </strong>{' '}
-                  dari {tierRating.totalScoredJemaat} Jemaat Terdata
+                  dari <span class="font-mono">{tierRating.totalScoredJemaat}</span> jemaat
                 </>
               ) : (
                 <span>Belum masuk peringkat terdata</span>
               )}
             </p>
 
-            <div class="mt-2.5 grid grid-cols-2 gap-2">
-              <div class="rounded-lg border border-slate-200 bg-white px-2.5 py-2">
-                <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                  Poin Rating Aktif
+            <div class="mt-3 grid grid-cols-2 gap-2">
+              <div class="rounded-xl border border-[#1f1b16]/8 bg-[#fdfbf7] p-3">
+                <div class="text-xs text-[#7b7266]">
+                  Poin aktif
                 </div>
-                <div class="mt-0.5 text-base font-bold text-slate-900 tabular-nums">
+                <div class="mt-1 font-mono text-lg font-medium text-[#1f1b16] tabular-nums">
                   {formatPoints(tierRating.activePoints)}
                 </div>
               </div>
-              <div class="rounded-lg border border-slate-200 bg-white px-2.5 py-2">
-                <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                  Poin Sepanjang Masa
+              <div class="rounded-xl border border-[#1f1b16]/8 bg-[#fdfbf7] p-3">
+                <div class="text-xs text-[#7b7266]">
+                  Poin total
                 </div>
-                <div class="mt-0.5 text-base font-bold text-slate-700 tabular-nums">
+                <div class="mt-1 font-mono text-lg font-medium text-[#5e554a] tabular-nums">
                   {formatPoints(tierRating.allTimePoints)}
                 </div>
               </div>
             </div>
           </div>
 
-          <dl class="divide-y divide-slate-100 text-xs">
-          <div class="grid grid-cols-12 gap-2 px-4 py-2.5">
-            <dt class="col-span-5 font-semibold text-slate-500">Wilayah</dt>
-            <dd class="col-span-7 font-semibold text-slate-900">
-              <a href={wilayahFilterHref} class="text-blue-700 hover:underline">
+          <dl class="divide-y divide-[#1f1b16]/8 text-xs">
+          <div class="grid grid-cols-12 gap-2 px-4 py-3">
+            <dt class="col-span-5 text-[#7b7266]">Wilayah</dt>
+            <dd class="col-span-7 font-medium text-[#1f1b16]">
+              <a href={wilayahFilterHref} class="text-[#1d4ed8] hover:underline">
                 {profile.wilayah}
               </a>
             </dd>
@@ -260,26 +260,26 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd(
 
           {
             profile.kabupatenKota && (
-              <div class="grid grid-cols-12 gap-2 px-4 py-2.5">
-                <dt class="col-span-5 font-semibold text-slate-500">Kabupaten / Kota</dt>
-                <dd class="col-span-7 font-medium text-slate-800">
+              <div class="grid grid-cols-12 gap-2 px-4 py-3">
+                <dt class="col-span-5 text-[#7b7266]">Kabupaten / Kota</dt>
+                <dd class="col-span-7 font-medium text-[#1f1b16]">
                   {profile.kabupatenKota}
                 </dd>
               </div>
             )
           }
 
-          <div class="grid grid-cols-12 gap-2 px-4 py-2.5">
-            <dt class="col-span-5 font-semibold text-slate-500">Total Penampilan</dt>
-            <dd class="col-span-7 font-bold text-slate-900 tabular-nums">
+          <div class="grid grid-cols-12 gap-2 px-4 py-3">
+            <dt class="col-span-5 text-[#7b7266]">Total penampilan</dt>
+            <dd class="col-span-7 font-mono font-medium text-[#1f1b16] tabular-nums">
               {profile.totalAppearances} kali
               {
                 profile.editionsParticipated.length > 0 && (
-                  <div class="mt-1 flex flex-wrap gap-1">
+                  <div class="mt-2 flex flex-wrap gap-1">
                     {profile.editionsParticipated.map((yr) => (
                       <a
                         href={withBase(`/${yr}`)}
-                        class="inline-flex items-center rounded border border-slate-200 bg-slate-50 px-1.5 py-0.25 text-[10px] font-semibold text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 tabular-nums"
+                        class="inline-flex items-center rounded border border-[#1f1b16]/10 bg-[#f7f4ee] px-2 py-0.5 font-mono text-xs text-[#5e554a] hover:border-[#1d4ed8]/40 hover:bg-[#efe9df] hover:text-[#1d4ed8] tabular-nums transition-colors duration-150"
                       >
                         {yr}
                       </a>
@@ -290,24 +290,24 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd(
             </dd>
           </div>
 
-          <div class="grid grid-cols-12 gap-2 px-4 py-2.5">
-            <dt class="col-span-5 font-semibold text-slate-500">Ringkasan Podium</dt>
+          <div class="grid grid-cols-12 gap-2 px-4 py-3">
+            <dt class="col-span-5 text-[#7b7266]">Ringkasan podium</dt>
             <dd class="col-span-7">
               {
                 profile.podiums.total > 0 ? (
-                  <div class="flex flex-wrap gap-1.5 tabular-nums">
-                    <span class="inline-flex items-center rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[11px] font-bold text-amber-900">
-                      Juara 1: {profile.podiums.juara1}
+                  <div class="flex flex-wrap gap-1 font-mono tabular-nums">
+                    <span class="inline-flex items-center rounded border border-amber-600/25 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-950">
+                      J1: {profile.podiums.juara1}
                     </span>
-                    <span class="inline-flex items-center rounded border border-slate-200 bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700">
-                      Juara 2: {profile.podiums.juara2}
+                    <span class="inline-flex items-center rounded border border-[#1f1b16]/15 bg-[#efe9df] px-2 py-0.5 text-xs font-medium text-[#1f1b16]">
+                      J2: {profile.podiums.juara2}
                     </span>
-                    <span class="inline-flex items-center rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[11px] font-semibold text-orange-900">
-                      Juara 3: {profile.podiums.juara3}
+                    <span class="inline-flex items-center rounded border border-orange-600/25 bg-orange-50 px-2 py-0.5 text-xs font-medium text-orange-950">
+                      J3: {profile.podiums.juara3}
                     </span>
                   </div>
                 ) : (
-                  <span class="text-slate-400">Belum ada podium 1–3</span>
+                  <span class="text-[#7b7266]">Belum ada podium 1–3</span>
                 )
               }
             </dd>
@@ -315,21 +315,21 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd(
 
           {
             profile.medals.total > 0 && (
-              <div class="grid grid-cols-12 gap-2 px-4 py-2.5">
-                <dt class="col-span-5 font-semibold text-slate-500">Predikat Medali</dt>
-                <dd class="col-span-7 flex flex-wrap gap-1.5 tabular-nums">
+              <div class="grid grid-cols-12 gap-2 px-4 py-3">
+                <dt class="col-span-5 text-[#7b7266]">Predikat medali</dt>
+                <dd class="col-span-7 flex flex-wrap gap-1 font-mono tabular-nums">
                   {profile.medals.gold > 0 && (
-                    <span class="inline-flex items-center rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-900">
+                    <span class="inline-flex items-center rounded border border-amber-600/25 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-950">
                       Emas: {profile.medals.gold}
                     </span>
                   )}
                   {profile.medals.silver > 0 && (
-                    <span class="inline-flex items-center rounded border border-slate-200 bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-700">
+                    <span class="inline-flex items-center rounded border border-[#1f1b16]/15 bg-[#efe9df] px-2 py-0.5 text-xs font-medium text-[#1f1b16]">
                       Perak: {profile.medals.silver}
                     </span>
                   )}
                   {profile.medals.bronze > 0 && (
-                    <span class="inline-flex items-center rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[11px] font-semibold text-orange-900">
+                    <span class="inline-flex items-center rounded border border-orange-600/25 bg-orange-50 px-2 py-0.5 text-xs font-medium text-orange-950">
                       Perunggu: {profile.medals.bronze}
                     </span>
                   )}
@@ -340,15 +340,15 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd(
 
           {
             profile.highestScore && (
-              <div class="grid grid-cols-12 gap-2 px-4 py-2.5">
-                <dt class="col-span-5 font-semibold text-slate-500">Nilai Tertinggi</dt>
+              <div class="grid grid-cols-12 gap-2 px-4 py-3">
+                <dt class="col-span-5 text-[#7b7266]">Nilai tertinggi</dt>
                 <dd class="col-span-7">
-                  <div class="font-bold text-slate-900 tabular-nums">
+                  <div class="font-mono text-sm font-medium text-[#1f1b16] tabular-nums">
                     {profile.highestScore.score.toFixed(3)}
                   </div>
                   <a
                     href={profile.highestScore.eventUrl}
-                    class="mt-0.5 inline-block text-[11px] text-blue-700 hover:underline"
+                    class="mt-1 inline-block text-xs text-[#1d4ed8] hover:underline"
                   >
                     {profile.highestScore.year} · {profile.highestScore.categoryLabel}
                     {profile.highestScore.seri !== 'Umum' ? ` (${profile.highestScore.seriLabel})` : ''}
@@ -360,22 +360,22 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd(
 
           {
             profile.latestSeriByCategory.length > 0 && (
-              <div class="px-4 py-3">
-                <dt class="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  Status Seri Terakhir (KPPS)
+              <div class="p-4">
+                <dt class="mb-2 text-xs font-medium text-[#7b7266]">
+                  Status seri terakhir (KPPS)
                 </dt>
-                <dd class="space-y-1.5">
+                <dd class="space-y-2">
                   {profile.latestSeriByCategory.map((item) => (
                     <a
                       href={item.eventUrl}
-                      class="flex items-center justify-between gap-2 rounded-md border border-slate-100 bg-slate-50/80 px-2.5 py-1.5 hover:border-blue-200 hover:bg-blue-50/40 transition-colors"
+                      class="flex items-center justify-between gap-2 rounded-lg border border-[#1f1b16]/8 bg-[#f7f4ee] px-3 py-2 hover:border-[#1d4ed8]/40 hover:bg-[#efe9df]/70 transition-colors duration-150"
                     >
-                      <span class="font-medium text-slate-800">{item.categoryLabel}</span>
-                      <span class="flex items-center gap-1.5">
-                        <span class="rounded bg-slate-900 px-1.5 py-0.25 text-[10px] font-bold text-white">
+                      <span class="font-medium text-[#1f1b16]">{item.categoryLabel}</span>
+                      <span class="flex items-center gap-2">
+                        <span class="rounded bg-[#1f1b16] px-2 py-0.5 font-mono text-xs font-medium text-[#fdfbf7]">
                           {item.seriLabel}
                         </span>
-                        <span class="text-[10px] text-slate-400 tabular-nums">{item.year}</span>
+                        <span class="font-mono text-xs text-[#7b7266] tabular-nums">{item.year}</span>
                       </span>
                     </a>
                   ))}
@@ -386,73 +386,73 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd(
           </dl>
         </aside>
 
-        <p class="px-1 text-[11px] italic leading-relaxed text-slate-500">
-          FSPGpedia Score merupakan indeks pencapaian historis independen yang dihitung otomatis dari rekap hasil lomba terarsip, dan bukan merupakan penetapan Seri resmi oleh KPPS GMIM.
+        <p class="px-1 text-xs leading-relaxed text-[#7b7266]">
+          FSPGpedia Score adalah skor indeks berdasarkan pencapaian lomba terarsip, bukan penetapan Seri resmi oleh KPPS GMIM.
         </p>
       </div>
 
-      <!-- Left-Hand Main Article Body -->
+      {/* Left-Hand Main Article Body */}
       <div class="order-2 space-y-6 lg:order-1 lg:col-span-8">
-        <!-- Optional Narrative Bio (only rendered when Markdown bio exists) -->
+        {/* Optional Narrative Bio */}
         {
           BioContent && (
-            <article class="rounded-xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
-              <div class="space-y-3 text-sm leading-relaxed text-slate-700 [&_h2]:mt-5 [&_h2]:text-base [&_h2]:font-bold [&_h2]:text-slate-900 [&_h3]:mt-4 [&_h3]:text-sm [&_h3]:font-bold [&_h3]:text-slate-900 [&_strong]:font-semibold [&_strong]:text-slate-900 [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-5 [&_a]:font-medium [&_a]:text-blue-700 [&_a]:underline">
+            <article class="rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-6">
+              <div class="space-y-3 text-sm leading-relaxed text-[#5e554a] [&_h2]:mt-5 [&_h2]:font-serif [&_h2]:text-lg [&_h2]:font-medium [&_h2]:text-[#1f1b16] [&_h3]:mt-4 [&_h3]:text-sm [&_h3]:font-medium [&_h3]:text-[#1f1b16] [&_strong]:font-medium [&_strong]:text-[#1f1b16] [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-5 [&_a]:font-medium [&_a]:text-[#1d4ed8] [&_a]:underline">
                 <BioContent />
               </div>
             </article>
           )
         }
 
-        <!-- Compact Achievement Summary Strip -->
+        {/* Compact Achievement Summary Strip */}
         <section aria-label="Ringkasan Statistik FSPG">
           <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs">
-              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <div class="rounded-xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-4">
+              <p class="text-xs text-[#7b7266]">
                 Penampilan
               </p>
-              <p class="mt-1 text-2xl font-bold text-slate-900 tabular-nums">
+              <p class="mt-2 font-mono text-2xl font-medium text-[#1f1b16] tabular-nums">
                 {profile.totalAppearances}
               </p>
-              <p class="mt-0.5 text-[11px] text-slate-500">
+              <p class="mt-1 text-xs text-[#5e554a]">
                 {profile.editionsParticipated.length > 0
                   ? `${profile.editionsParticipated.length} edisi FSPG`
                   : 'Belum terdata'}
               </p>
             </div>
 
-            <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs">
-              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <div class="rounded-xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-4">
+              <p class="text-xs text-[#7b7266]">
                 Juara 1–3
               </p>
-              <p class="mt-1 text-2xl font-bold text-slate-900 tabular-nums">
+              <p class="mt-2 font-mono text-2xl font-medium text-[#1f1b16] tabular-nums">
                 {profile.podiums.total}
               </p>
-              <p class="mt-0.5 text-[11px] text-slate-500 tabular-nums">
+              <p class="mt-1 font-mono text-xs text-[#5e554a] tabular-nums">
                 {profile.podiums.juara1}× Juara 1
               </p>
             </div>
 
-            <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs">
-              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+            <div class="rounded-xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-4">
+              <p class="text-xs text-[#7b7266]">
                 Medali Emas
               </p>
-              <p class="mt-1 text-2xl font-bold text-amber-700 tabular-nums">
+              <p class="mt-2 font-mono text-2xl font-medium text-amber-800 tabular-nums">
                 {profile.medals.gold}
               </p>
-              <p class="mt-0.5 text-[11px] text-slate-500 tabular-nums">
+              <p class="mt-1 font-mono text-xs text-[#5e554a] tabular-nums">
                 {profile.medals.silver} Perak · {profile.medals.bronze} Perunggu
               </p>
             </div>
 
-            <div class="rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs">
-              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Nilai Tertinggi
+            <div class="rounded-xl border border-[#1f1b16]/10 bg-[#fdfbf7] p-4">
+              <p class="text-xs text-[#7b7266]">
+                Nilai tertinggi
               </p>
-              <p class="mt-1 text-2xl font-bold text-blue-700 tabular-nums">
+              <p class="mt-2 font-mono text-2xl font-medium text-[#1d4ed8] tabular-nums">
                 {profile.highestScore ? profile.highestScore.score.toFixed(2) : '—'}
               </p>
-              <p class="mt-0.5 truncate text-[11px] text-slate-500" title={profile.highestScore ? `${profile.highestScore.year} · ${profile.highestScore.categoryLabel}` : undefined}>
+              <p class="mt-1 truncate text-xs text-[#5e554a]" title={profile.highestScore ? `${profile.highestScore.year} · ${profile.highestScore.categoryLabel}` : undefined}>
                 {profile.highestScore
                   ? `${profile.highestScore.year} · ${profile.highestScore.categoryLabel}`
                   : 'Skala 0–100'}
@@ -461,14 +461,14 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd(
           </div>
         </section>
 
-        <!-- Riwayat Kompetisi FSPG Table -->
+        {/* Riwayat Kompetisi FSPG Ledger */}
         <section aria-labelledby="heading-riwayat-kompetisi">
           <div class="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 id="heading-riwayat-kompetisi" class="text-base font-bold tracking-tight text-slate-900 sm:text-lg">
-                Riwayat Kompetisi FSPG
+              <h2 id="heading-riwayat-kompetisi" class="font-serif text-xl font-medium tracking-tight text-[#1f1b16]">
+                Riwayat kompetisi FSPG
               </h2>
-              <p class="text-xs text-slate-500">
+              <p class="mt-1 text-xs text-[#5e554a]">
                 Diurutkan dari edisi terbaru. Klik kategori lomba untuk membuka klasemen lengkap.
               </p>
             </div>
@@ -485,7 +485,7 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd(
                     type="button"
                     data-year-filter="all"
                     aria-pressed="true"
-                    class="cursor-pointer rounded-md border border-slate-900 bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white transition-colors"
+                    class="cursor-pointer rounded-lg border border-[#1f1b16] bg-[#1f1b16] px-3 py-1 text-xs font-medium text-[#fdfbf7] transition-colors duration-150"
                   >
                     Semua
                   </button>
@@ -494,7 +494,7 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd(
                       type="button"
                       data-year-filter={String(yr)}
                       aria-pressed="false"
-                      class="cursor-pointer rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:bg-blue-50 tabular-nums transition-colors"
+                      class="cursor-pointer rounded-lg border border-[#1f1b16]/12 bg-[#fdfbf7] px-3 py-1 font-mono text-xs font-medium text-[#5e554a] hover:bg-[#efe9df] hover:text-[#1f1b16] tabular-nums transition-colors duration-150"
                     >
                       {yr}
                     </button>
@@ -506,39 +506,39 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd(
 
           {
             profile.appearances.length > 0 ? (
-              <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+              <div class="overflow-hidden rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7]">
                 <div class="overflow-x-auto">
-                  <table class="min-w-full divide-y divide-slate-200 text-left text-xs sm:text-sm">
-                    <thead class="bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <table class="min-w-full divide-y divide-[#1f1b16]/10 text-left text-xs sm:text-sm">
+                    <thead class="bg-[#f7f4ee] text-xs font-medium text-[#5e554a]">
                       <tr>
-                        <th scope="col" class="w-16 px-3.5 py-3">Tahun</th>
-                        <th scope="col" class="px-3.5 py-3">Kategori &amp; Seri</th>
+                        <th scope="col" class="w-16 px-4 py-3">Tahun</th>
+                        <th scope="col" class="px-4 py-3">Kategori &amp; Seri</th>
                         <th scope="col" class="w-24 px-3 py-3 text-center">Peringkat</th>
                         <th scope="col" class="w-24 px-3 py-3 text-right">Nilai</th>
                         <th scope="col" class="w-28 px-3 py-3 text-center">Predikat</th>
                         <th scope="col" class="w-20 px-3 py-3 text-right">Poin</th>
                         {hasPelatihColumn && (
-                          <th scope="col" class="px-3.5 py-3">Pelatih</th>
+                          <th scope="col" class="px-4 py-3">Pelatih</th>
                         )}
-                        <th scope="col" class="px-3.5 py-3">Lokasi / Sesi</th>
+                        <th scope="col" class="px-4 py-3">Lokasi / Sesi</th>
                       </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100" id="riwayat-kompetisi-body">
+                    <tbody class="divide-y divide-[#1f1b16]/8" id="riwayat-kompetisi-body">
                       {profile.appearances.map((app, appIdx) => {
                         const pt = tierRating.appearanceScores[appIdx];
                         return (
                         <tr
                           data-edition={String(app.edition)}
-                          class="hover:bg-blue-50/30 transition-colors"
+                          class="hover:bg-[#f7f4ee]/70 transition-colors duration-150"
                         >
-                          <td class="whitespace-nowrap px-3.5 py-3 font-bold tabular-nums text-slate-900">
-                            <a href={withBase(`/${app.edition}`)} class="hover:text-blue-700 hover:underline">
+                          <td class="whitespace-nowrap px-4 py-3 font-mono font-medium tabular-nums text-[#1f1b16]">
+                            <a href={withBase(`/${app.edition}`)} class="hover:text-[#1d4ed8] hover:underline">
                               {app.edition}
                             </a>
                             {app.isPartial && (
-                              <div class="mt-0.5">
+                              <div class="mt-1">
                                 <span
-                                  class="inline-flex items-center rounded border border-amber-200 bg-amber-50 px-1.5 py-0.25 text-[10px] font-semibold text-amber-800"
+                                  class="inline-flex items-center rounded border border-amber-700/20 bg-amber-50 px-1.5 py-0.5 text-xs font-medium text-amber-900"
                                   title="Data parsial (bukan rekapan resmi KPPS)"
                                 >
                                   Parsial
@@ -547,17 +547,17 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd(
                             )}
                           </td>
 
-                          <td class="px-3.5 py-3">
+                          <td class="px-4 py-3">
                             <a
                               href={app.eventUrl}
-                              class="font-semibold text-blue-700 hover:text-blue-900 hover:underline"
+                              class="font-medium text-[#1d4ed8] hover:text-[#1e40af] hover:underline"
                             >
                               {app.categoryLabel}
                               {!app.isSingleDivision ? ` · ${app.seriLabel}` : ''}
                             </a>
-                            <div class="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
+                            <div class="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#7b7266]">
                               {app.group && (
-                                <span class="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.25 font-semibold text-slate-700">
+                                <span class="rounded border border-[#1f1b16]/10 bg-[#f7f4ee] px-1.5 py-0.5 font-medium text-[#5e554a]">
                                   {app.group}
                                 </span>
                               )}
@@ -566,110 +566,110 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd(
                                 <span>{app.team.startsWith('Tim') ? app.team : `Tim ${app.team}`}</span>
                               )}
                               {app.isRegisteredOnly && app.teamsCount && (
-                                <span>Terdaftar ({app.teamsCount} Tim)</span>
+                                <span class="font-mono">Terdaftar ({app.teamsCount} tim)</span>
                               )}
                             </div>
                           </td>
 
-                          <td class="whitespace-nowrap px-3 py-3 text-center tabular-nums">
+                          <td class="whitespace-nowrap px-3 py-3 text-center font-mono tabular-nums">
                             {app.rank !== null ? (
                               <span
                                 class:list={[
-                                  'inline-flex items-center justify-center rounded border px-2 py-0.5 text-xs font-bold',
+                                  'inline-flex items-center justify-center rounded border px-2 py-0.5 text-xs font-medium',
                                   rankBadgeTone(app.rank),
                                 ]}
                               >
                                 {app.rank <= 3 ? `Juara ${app.rank}` : `#${app.rank}`}
                               </span>
                             ) : app.placementLabel ? (
-                              <span class="inline-flex items-center rounded border border-blue-200 bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-800">
+                              <span class="inline-flex items-center rounded border border-blue-700/25 bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-900">
                                 {app.placementLabel}
                               </span>
                             ) : (
-                              <span class="text-slate-400">—</span>
+                              <span class="text-[#7b7266]">—</span>
                             )}
                           </td>
 
-                          <td class="whitespace-nowrap px-3 py-3 text-right font-bold tabular-nums text-slate-900">
+                          <td class="whitespace-nowrap px-3 py-3 text-right font-mono font-medium tabular-nums text-[#1f1b16]">
                             {app.score !== null ? formatScore(app.score, app.scoreUnit) : '—'}
                           </td>
 
                           <td class="whitespace-nowrap px-3 py-3 text-center">
                             {app.status === 'absent' ? (
-                              <span class="inline-flex items-center rounded border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-500">
-                                Tidak Tampil
+                              <span class="inline-flex items-center rounded border border-[#1f1b16]/10 bg-[#efe9df] px-2 py-0.5 text-xs font-medium text-[#5e554a]">
+                                Tidak tampil
                               </span>
                             ) : app.status === 'dna' ? (
-                              <span class="inline-flex items-center rounded border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
-                                Tidak Dinilai
+                              <span class="inline-flex items-center rounded border border-red-700/20 bg-red-50 px-2 py-0.5 text-xs font-medium text-red-900">
+                                Tidak dinilai
                               </span>
                             ) : app.predicate ? (
                               <span
                                 class:list={[
-                                  'inline-flex items-center rounded border px-2 py-0.5 text-[11px] font-semibold',
+                                  'inline-flex items-center rounded border px-2 py-0.5 text-xs font-medium',
                                   predicateBadgeTone(app.predicate),
                                 ]}
                               >
                                 {app.predicate}
                               </span>
                             ) : app.isRegisteredOnly ? (
-                              <span class="inline-flex items-center rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                              <span class="inline-flex items-center rounded border border-[#1f1b16]/10 bg-[#f7f4ee] px-2 py-0.5 text-xs text-[#5e554a]">
                                 Peserta
                               </span>
                             ) : app.isPartial ? (
                               <span
-                                class="inline-flex items-center rounded border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800"
+                                class="inline-flex items-center rounded border border-amber-700/20 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-900"
                                 title="Data parsial non-KPPS"
                               >
                                 Non-KPPS
                               </span>
                             ) : (
-                              <span class="text-slate-400">—</span>
+                              <span class="text-[#7b7266]">—</span>
                             )}
                           </td>
 
-                          <td class="whitespace-nowrap px-3 py-3 text-right tabular-nums">
+                          <td class="whitespace-nowrap px-3 py-3 text-right font-mono tabular-nums">
                             {pt && pt.counted ? (
                               <div
                                 title={`Poin dasar ${pt.basePoints} × Seri ${pt.seriMultiplier}x${pt.fieldGuardMultiplier < 1 ? ` × Guard ${pt.fieldGuardMultiplier}x` : ''} = ${formatPoints(pt.rawPoints)} (Aktif ${Math.round(pt.recencyWeight * 100)}%: ${formatPoints(pt.activePoints)})`}
                               >
-                                <div class="font-bold text-blue-700">
+                                <div class="font-medium text-[#1d4ed8]">
                                   +{formatPoints(pt.activePoints)}
                                 </div>
                                 {pt.recencyWeight < 1 && (
-                                  <div class="text-[10px] text-slate-400">
+                                  <div class="text-xs text-[#7b7266]">
                                     ({formatPoints(pt.rawPoints)})
                                   </div>
                                 )}
                               </div>
                             ) : pt?.excludeReason === 'duplicate-event' ? (
                               <span
-                                class="text-xs text-slate-400"
+                                class="text-xs text-[#7b7266]"
                                 title="Diambil satu tim dengan poin tertinggi per lomba"
                               >
                                 —
                               </span>
                             ) : pt?.excludeReason === 'non-top10-cap' ? (
                               <span
-                                class="text-xs text-slate-400"
+                                class="text-xs text-[#7b7266]"
                                 title="Melebihi batas 3 entri non-10 Besar per tahun"
                               >
                                 —
                               </span>
                             ) : (
-                              <span class="text-xs text-slate-300">0</span>
+                              <span class="text-xs text-[#7b7266]/60">0</span>
                             )}
                           </td>
 
                           {hasPelatihColumn && (
-                            <td class="px-3.5 py-3 text-xs text-slate-700">
-                              {app.pelatih ?? <span class="text-slate-300">—</span>}
+                            <td class="px-4 py-3 text-xs text-[#5e554a]">
+                              {app.pelatih ?? <span class="text-[#7b7266]/60">—</span>}
                             </td>
                           )}
 
-                          <td class="px-3.5 py-3 text-xs text-slate-600">
-                            <div class="font-medium text-slate-800">{app.venueJemaat}</div>
-                            <div class="text-[11px] text-slate-500">
+                          <td class="px-4 py-3 text-xs text-[#5e554a]">
+                            <div class="font-medium text-[#1f1b16]">{app.venueJemaat}</div>
+                            <div class="text-xs text-[#7b7266]">
                               {app.session ? `${app.dates} · Sesi ${app.session}` : app.dates}
                             </div>
                           </td>
@@ -681,22 +681,22 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd(
                 </div>
               </div>
             ) : (
-              <div class="rounded-xl border border-slate-200 bg-white px-5 py-8 text-center shadow-xs">
-                <p class="text-sm font-semibold text-slate-700">
+              <div class="rounded-2xl border border-[#1f1b16]/10 bg-[#fdfbf7] px-5 py-8 text-center">
+                <p class="text-sm font-medium text-[#1f1b16]">
                   Belum ada catatan penampilan lomba FSPG terdata
                 </p>
-                <p class="mt-1 text-xs text-slate-500">
-                  Data riwayat lomba akan muncul otomatis saat jemaat ini tercatat pada hasil resmi FSPG GMIM.
+                <p class="mt-1 text-xs text-[#7b7266]">
+                  Data riwayat lomba akan muncul otomatis saat jemaat ini tercatat pada hasil resmi FSPG GMIM
                 </p>
               </div>
             )
           }
         </section>
 
-        <!-- Attribution Footer + Caution Notice -->
+        {/* Attribution Footer + Caution Notice */}
         <section class="space-y-3">
-          <div class="rounded-xl border border-slate-200 bg-slate-100/70 px-4 py-3 text-xs leading-relaxed text-slate-600">
-            <strong class="font-semibold text-slate-800">Sumber &amp; Atribusi Data:</strong>{' '}
+          <div class="rounded-xl border border-[#1f1b16]/10 bg-[#efe9df]/60 px-4 py-3 text-xs leading-relaxed text-[#5e554a]">
+            <strong class="font-medium text-[#1f1b16]">Sumber dan atribusi data:</strong>{' '}
             Rekam jejak kompetisi pada halaman ini dihimpun dari rekapan nilai resmi Komisi Pelayanan Pemuda Sinode (KPPS) GMIM dan dokumentasi panitia pelaksana FSPG GMIM pada tiap edisi.
           </div>
 
@@ -722,8 +722,8 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd(
             const active = b === btn;
             b.setAttribute('aria-pressed', String(active));
             b.className = active
-              ? 'cursor-pointer rounded-md border border-slate-900 bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white tabular-nums transition-colors'
-              : 'cursor-pointer rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:bg-blue-50 tabular-nums transition-colors';
+              ? 'cursor-pointer rounded-lg border border-[#1f1b16] bg-[#1f1b16] px-3 py-1 font-mono text-xs font-medium text-[#fdfbf7] tabular-nums transition-colors duration-150'
+              : 'cursor-pointer rounded-lg border border-[#1f1b16]/12 bg-[#fdfbf7] px-3 py-1 font-mono text-xs font-medium text-[#5e554a] hover:bg-[#efe9df] hover:text-[#1f1b16] tabular-nums transition-colors duration-150';
           });
 
           rows.forEach((row) => {

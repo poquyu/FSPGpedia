@@ -1,12 +1,60 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
 @layer base {
+  :root {
+    --bg-page: #f7f4ee;
+    --bg-card: #fdfbf7;
+    --bg-raised: #efe9df;
+    --bg-mount: #f2ede3;
+    --ink-primary: #1f1b16;
+    --ink-secondary: #5e554a;
+    --ink-muted: #7b7266;
+    --border-hairline: rgba(31, 27, 22, 0.1);
+    --border-subtle: rgba(31, 27, 22, 0.06);
+    --accent: #1d4ed8;
+    --accent-hover: #1e40af;
+    --obor: #d97706;
+    --ease-almanac: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
   html {
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
     scroll-behavior: smooth;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+}
+
+.almanac-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+}
+
+.almanac-inset {
+  background-color: var(--bg-raised);
+  border: 1px solid var(--border-subtle);
+}
+
+.obor-rule-top {
+  border-top: 2px solid var(--obor);
+}
+
+.mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
